@@ -22,6 +22,7 @@ Partial Class FrmLaporanOwner
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -83,6 +84,7 @@ Partial Class FrmLaporanOwner
         Me.lblJudul = New System.Windows.Forms.Label()
         Me.pnlHeader = New System.Windows.Forms.Panel()
         Me.lblUser = New System.Windows.Forms.Label()
+        Me.ContextMenuStrip1 = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.pnlSidebar.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlBody.SuspendLayout()
@@ -216,19 +218,19 @@ Partial Class FrmLaporanOwner
         Me.tabLaporan.Controls.Add(Me.tpMetode)
         Me.tabLaporan.Controls.Add(Me.tpPersediaan)
         Me.tabLaporan.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.tabLaporan.Location = New System.Drawing.Point(20, 107)
+        Me.tabLaporan.Location = New System.Drawing.Point(20, 99)
         Me.tabLaporan.Name = "tabLaporan"
         Me.tabLaporan.SelectedIndex = 0
-        Me.tabLaporan.Size = New System.Drawing.Size(1104, 519)
+        Me.tabLaporan.Size = New System.Drawing.Size(1104, 532)
         Me.tabLaporan.TabIndex = 3
         '
         'tpPenjualan
         '
         Me.tpPenjualan.Controls.Add(Me.dgvPenjualan)
-        Me.tpPenjualan.Location = New System.Drawing.Point(4, 37)
+        Me.tpPenjualan.Location = New System.Drawing.Point(4, 32)
         Me.tpPenjualan.Name = "tpPenjualan"
         Me.tpPenjualan.Padding = New System.Windows.Forms.Padding(3)
-        Me.tpPenjualan.Size = New System.Drawing.Size(1096, 478)
+        Me.tpPenjualan.Size = New System.Drawing.Size(1096, 496)
         Me.tpPenjualan.TabIndex = 0
         Me.tpPenjualan.Text = "Penjualan"
         Me.tpPenjualan.UseVisualStyleBackColor = True
@@ -259,7 +261,7 @@ Partial Class FrmLaporanOwner
         Me.dgvPenjualan.RowHeadersWidth = 62
         Me.dgvPenjualan.RowTemplate.Height = 28
         Me.dgvPenjualan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvPenjualan.Size = New System.Drawing.Size(1090, 472)
+        Me.dgvPenjualan.Size = New System.Drawing.Size(1090, 490)
         Me.dgvPenjualan.TabIndex = 0
         '
         'clmNoNota
@@ -300,10 +302,10 @@ Partial Class FrmLaporanOwner
         'tpLaba
         '
         Me.tpLaba.Controls.Add(Me.dgvLaba)
-        Me.tpLaba.Location = New System.Drawing.Point(4, 37)
+        Me.tpLaba.Location = New System.Drawing.Point(4, 32)
         Me.tpLaba.Name = "tpLaba"
         Me.tpLaba.Padding = New System.Windows.Forms.Padding(3)
-        Me.tpLaba.Size = New System.Drawing.Size(1096, 478)
+        Me.tpLaba.Size = New System.Drawing.Size(1096, 496)
         Me.tpLaba.TabIndex = 1
         Me.tpLaba.Text = "Laba Kotor"
         Me.tpLaba.UseVisualStyleBackColor = True
@@ -334,7 +336,7 @@ Partial Class FrmLaporanOwner
         Me.dgvLaba.RowHeadersWidth = 62
         Me.dgvLaba.RowTemplate.Height = 28
         Me.dgvLaba.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvLaba.Size = New System.Drawing.Size(1090, 472)
+        Me.dgvLaba.Size = New System.Drawing.Size(1090, 490)
         Me.dgvLaba.TabIndex = 1
         '
         'DataGridViewTextBoxColumn1
@@ -375,10 +377,10 @@ Partial Class FrmLaporanOwner
         'tpPerBarang
         '
         Me.tpPerBarang.Controls.Add(Me.dgvPerBarang)
-        Me.tpPerBarang.Location = New System.Drawing.Point(4, 37)
+        Me.tpPerBarang.Location = New System.Drawing.Point(4, 32)
         Me.tpPerBarang.Name = "tpPerBarang"
         Me.tpPerBarang.Padding = New System.Windows.Forms.Padding(3)
-        Me.tpPerBarang.Size = New System.Drawing.Size(1096, 478)
+        Me.tpPerBarang.Size = New System.Drawing.Size(1096, 496)
         Me.tpPerBarang.TabIndex = 2
         Me.tpPerBarang.Text = "Penjualan per Barang"
         Me.tpPerBarang.UseVisualStyleBackColor = True
@@ -409,7 +411,7 @@ Partial Class FrmLaporanOwner
         Me.dgvPerBarang.RowHeadersWidth = 62
         Me.dgvPerBarang.RowTemplate.Height = 28
         Me.dgvPerBarang.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvPerBarang.Size = New System.Drawing.Size(1090, 472)
+        Me.dgvPerBarang.Size = New System.Drawing.Size(1090, 490)
         Me.dgvPerBarang.TabIndex = 2
         '
         'clmKode
@@ -450,10 +452,10 @@ Partial Class FrmLaporanOwner
         'tpMetode
         '
         Me.tpMetode.Controls.Add(Me.dvgMetode)
-        Me.tpMetode.Location = New System.Drawing.Point(4, 37)
+        Me.tpMetode.Location = New System.Drawing.Point(4, 32)
         Me.tpMetode.Name = "tpMetode"
         Me.tpMetode.Padding = New System.Windows.Forms.Padding(3)
-        Me.tpMetode.Size = New System.Drawing.Size(1096, 478)
+        Me.tpMetode.Size = New System.Drawing.Size(1096, 496)
         Me.tpMetode.TabIndex = 3
         Me.tpMetode.Text = "Rekap Metode Pembayaran"
         Me.tpMetode.UseVisualStyleBackColor = True
@@ -484,7 +486,7 @@ Partial Class FrmLaporanOwner
         Me.dvgMetode.RowHeadersWidth = 62
         Me.dvgMetode.RowTemplate.Height = 28
         Me.dvgMetode.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dvgMetode.Size = New System.Drawing.Size(1090, 472)
+        Me.dvgMetode.Size = New System.Drawing.Size(1090, 490)
         Me.dvgMetode.TabIndex = 3
         '
         'clmMetodePembayaran
@@ -511,10 +513,10 @@ Partial Class FrmLaporanOwner
         'tpPersediaan
         '
         Me.tpPersediaan.Controls.Add(Me.dgvPersediaan)
-        Me.tpPersediaan.Location = New System.Drawing.Point(4, 37)
+        Me.tpPersediaan.Location = New System.Drawing.Point(4, 32)
         Me.tpPersediaan.Name = "tpPersediaan"
         Me.tpPersediaan.Padding = New System.Windows.Forms.Padding(3)
-        Me.tpPersediaan.Size = New System.Drawing.Size(1096, 478)
+        Me.tpPersediaan.Size = New System.Drawing.Size(1096, 496)
         Me.tpPersediaan.TabIndex = 4
         Me.tpPersediaan.Text = "Persediaan"
         Me.tpPersediaan.UseVisualStyleBackColor = True
@@ -545,7 +547,7 @@ Partial Class FrmLaporanOwner
         Me.dgvPersediaan.RowHeadersWidth = 62
         Me.dgvPersediaan.RowTemplate.Height = 28
         Me.dgvPersediaan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvPersediaan.Size = New System.Drawing.Size(1090, 472)
+        Me.dgvPersediaan.Size = New System.Drawing.Size(1090, 490)
         Me.dgvPersediaan.TabIndex = 3
         '
         'DataGridViewTextBoxColumn3
@@ -603,9 +605,9 @@ Partial Class FrmLaporanOwner
         Me.lblRingkasan.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.lblRingkasan.Font = New System.Drawing.Font("Segoe UI", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblRingkasan.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(58, Byte), Integer))
-        Me.lblRingkasan.Location = New System.Drawing.Point(20, 626)
+        Me.lblRingkasan.Location = New System.Drawing.Point(20, 631)
         Me.lblRingkasan.Name = "lblRingkasan"
-        Me.lblRingkasan.Size = New System.Drawing.Size(425, 30)
+        Me.lblRingkasan.Size = New System.Drawing.Size(370, 25)
         Me.lblRingkasan.TabIndex = 2
         Me.lblRingkasan.Text = "Jumlah Nota: 2 | Total Penjulan: Rp 340.000"
         Me.lblRingkasan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -619,7 +621,7 @@ Partial Class FrmLaporanOwner
         Me.pnlFilter.Controls.Add(Me.dtpAwal)
         Me.pnlFilter.Controls.Add(Me.lblDari)
         Me.pnlFilter.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlFilter.Location = New System.Drawing.Point(20, 55)
+        Me.pnlFilter.Location = New System.Drawing.Point(20, 47)
         Me.pnlFilter.Name = "pnlFilter"
         Me.pnlFilter.Size = New System.Drawing.Size(1104, 52)
         Me.pnlFilter.TabIndex = 1
@@ -652,7 +654,7 @@ Partial Class FrmLaporanOwner
         Me.dtpAkhir.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpAkhir.Location = New System.Drawing.Point(260, 10)
         Me.dtpAkhir.Name = "dtpAkhir"
-        Me.dtpAkhir.Size = New System.Drawing.Size(120, 34)
+        Me.dtpAkhir.Size = New System.Drawing.Size(120, 30)
         Me.dtpAkhir.TabIndex = 3
         '
         'lblSampai
@@ -660,7 +662,7 @@ Partial Class FrmLaporanOwner
         Me.lblSampai.AutoSize = True
         Me.lblSampai.Location = New System.Drawing.Point(190, 14)
         Me.lblSampai.Name = "lblSampai"
-        Me.lblSampai.Size = New System.Drawing.Size(77, 28)
+        Me.lblSampai.Size = New System.Drawing.Size(66, 23)
         Me.lblSampai.TabIndex = 2
         Me.lblSampai.Text = "Sampai"
         '
@@ -669,7 +671,7 @@ Partial Class FrmLaporanOwner
         Me.dtpAwal.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpAwal.Location = New System.Drawing.Point(50, 10)
         Me.dtpAwal.Name = "dtpAwal"
-        Me.dtpAwal.Size = New System.Drawing.Size(120, 34)
+        Me.dtpAwal.Size = New System.Drawing.Size(120, 30)
         Me.dtpAwal.TabIndex = 1
         '
         'lblDari
@@ -677,7 +679,7 @@ Partial Class FrmLaporanOwner
         Me.lblDari.AutoSize = True
         Me.lblDari.Location = New System.Drawing.Point(0, 14)
         Me.lblDari.Name = "lblDari"
-        Me.lblDari.Size = New System.Drawing.Size(48, 28)
+        Me.lblDari.Size = New System.Drawing.Size(41, 23)
         Me.lblDari.TabIndex = 0
         Me.lblDari.Text = "Dari"
         '
@@ -688,7 +690,7 @@ Partial Class FrmLaporanOwner
         Me.lblJudul.Font = New System.Drawing.Font("Segoe UI", 16.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblJudul.Location = New System.Drawing.Point(20, 10)
         Me.lblJudul.Name = "lblJudul"
-        Me.lblJudul.Size = New System.Drawing.Size(440, 45)
+        Me.lblJudul.Size = New System.Drawing.Size(377, 37)
         Me.lblJudul.TabIndex = 0
         Me.lblJudul.Text = "Laporan Penjualan dan Laba"
         Me.lblJudul.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -714,9 +716,15 @@ Partial Class FrmLaporanOwner
         Me.lblUser.Text = "Owner | Owner"
         Me.lblUser.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
+        'ContextMenuStrip1
+        '
+        Me.ContextMenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
+        Me.ContextMenuStrip1.Size = New System.Drawing.Size(61, 4)
+        '
         'FrmLaporanOwner
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(11.0!, 28.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 23.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(243, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(242, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(1344, 712)
@@ -806,4 +814,5 @@ Partial Class FrmLaporanOwner
     Friend WithEvents clmHargaBeli As DataGridViewTextBoxColumn
     Friend WithEvents clmHargaJual As DataGridViewTextBoxColumn
     Friend WithEvents clmStok As DataGridViewTextBoxColumn
+    Friend WithEvents ContextMenuStrip1 As ContextMenuStrip
 End Class
