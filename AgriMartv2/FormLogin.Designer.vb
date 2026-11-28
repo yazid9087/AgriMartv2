@@ -1,9 +1,8 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FormLogin
     Inherits System.Windows.Forms.Form
 
-    'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -14,18 +13,18 @@ Partial Class FormLogin
         End Try
     End Sub
 
-    'Required by the Windows Form Designer
     Private components As System.ComponentModel.IContainer
 
-    'NOTE: The following procedure is required by the Windows Form Designer
-    'It can be modified using the Windows Form Designer.  
-    'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormLogin))
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.lblIkonUsername = New System.Windows.Forms.Label()
+        Me.lblIkonPassword = New System.Windows.Forms.Label()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.btnMasuk = New System.Windows.Forms.Button()
         Me.chkTampilkanPassword = New System.Windows.Forms.CheckBox()
         Me.lblUsername = New System.Windows.Forms.Label()
@@ -34,11 +33,11 @@ Partial Class FormLogin
         Me.lblPassword = New System.Windows.Forms.Label()
         Me.lblDeskripsi = New System.Windows.Forms.Label()
         Me.txtKataSandi = New System.Windows.Forms.TextBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel1.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
         Me.Panel3.SuspendLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -49,6 +48,18 @@ Partial Class FormLogin
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(450, 640)
         Me.Panel1.TabIndex = 0
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PictureBox1.Image = Global.AgriMartv2.My.Resources.Resources.logo_agrimart
+        Me.PictureBox1.InitialImage = Nothing
+        Me.PictureBox1.Location = New System.Drawing.Point(0, 0)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(450, 640)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox1.TabIndex = 0
+        Me.PictureBox1.TabStop = False
         '
         'Panel2
         '
@@ -61,6 +72,9 @@ Partial Class FormLogin
         '
         'Panel3
         '
+        Me.Panel3.Controls.Add(Me.lblIkonUsername)
+        Me.Panel3.Controls.Add(Me.lblIkonPassword)
+        Me.Panel3.Controls.Add(Me.PictureBox2)
         Me.Panel3.Controls.Add(Me.btnMasuk)
         Me.Panel3.Controls.Add(Me.chkTampilkanPassword)
         Me.Panel3.Controls.Add(Me.lblUsername)
@@ -74,10 +88,47 @@ Partial Class FormLogin
         Me.Panel3.Size = New System.Drawing.Size(515, 489)
         Me.Panel3.TabIndex = 0
         '
+        'lblIkonUsername
+        '
+        Me.lblIkonUsername.BackColor = System.Drawing.Color.Transparent
+        Me.lblIkonUsername.Font = New System.Drawing.Font("Segoe MDL2 Assets", 14.0!)
+        Me.lblIkonUsername.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        Me.lblIkonUsername.Location = New System.Drawing.Point(41, 150)
+        Me.lblIkonUsername.Name = "lblIkonUsername"
+        Me.lblIkonUsername.Size = New System.Drawing.Size(25, 25)
+        Me.lblIkonUsername.TabIndex = 15
+        Me.lblIkonUsername.Text = ""
+        Me.lblIkonUsername.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'lblIkonPassword
+        '
+        Me.lblIkonPassword.BackColor = System.Drawing.Color.Transparent
+        Me.lblIkonPassword.Font = New System.Drawing.Font("Segoe MDL2 Assets", 14.0!)
+        Me.lblIkonPassword.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        Me.lblIkonPassword.Location = New System.Drawing.Point(41, 228)
+        Me.lblIkonPassword.Name = "lblIkonPassword"
+        Me.lblIkonPassword.Size = New System.Drawing.Size(25, 25)
+        Me.lblIkonPassword.TabIndex = 16
+        Me.lblIkonPassword.Text = ""
+        Me.lblIkonPassword.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), System.Drawing.Image)
+        Me.PictureBox2.Location = New System.Drawing.Point(42, 150)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(25, 25)
+        Me.PictureBox2.TabIndex = 14
+        Me.PictureBox2.TabStop = False
+        Me.PictureBox2.Visible = False
+        '
         'btnMasuk
         '
         Me.btnMasuk.BackColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        Me.btnMasuk.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnMasuk.FlatAppearance.BorderSize = 0
+        Me.btnMasuk.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(CType(CType(16, Byte), Integer), CType(CType(65, Byte), Integer), CType(CType(34, Byte), Integer))
+        Me.btnMasuk.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(CType(CType(32, Byte), Integer), CType(CType(105, Byte), Integer), CType(CType(58, Byte), Integer))
         Me.btnMasuk.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnMasuk.Font = New System.Drawing.Font("Segoe UI", 11.0!, System.Drawing.FontStyle.Bold)
         Me.btnMasuk.ForeColor = System.Drawing.Color.White
@@ -85,7 +136,7 @@ Partial Class FormLogin
         Me.btnMasuk.Name = "btnMasuk"
         Me.btnMasuk.Size = New System.Drawing.Size(437, 46)
         Me.btnMasuk.TabIndex = 11
-        Me.btnMasuk.Text = "MASUK "
+        Me.btnMasuk.Text = "MASUK"
         Me.btnMasuk.UseVisualStyleBackColor = False
         '
         'chkTampilkanPassword
@@ -101,7 +152,7 @@ Partial Class FormLogin
         '
         Me.lblUsername.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
         Me.lblUsername.ForeColor = System.Drawing.Color.FromArgb(CType(CType(37, Byte), Integer), CType(CType(58, Byte), Integer), CType(CType(43, Byte), Integer))
-        Me.lblUsername.Location = New System.Drawing.Point(41, 152)
+        Me.lblUsername.Location = New System.Drawing.Point(69, 151)
         Me.lblUsername.Name = "lblUsername"
         Me.lblUsername.Size = New System.Drawing.Size(200, 25)
         Me.lblUsername.TabIndex = 8
@@ -130,7 +181,7 @@ Partial Class FormLogin
         '
         Me.lblPassword.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
         Me.lblPassword.ForeColor = System.Drawing.Color.FromArgb(CType(CType(37, Byte), Integer), CType(CType(58, Byte), Integer), CType(CType(43, Byte), Integer))
-        Me.lblPassword.Location = New System.Drawing.Point(41, 229)
+        Me.lblPassword.Location = New System.Drawing.Point(69, 229)
         Me.lblPassword.Name = "lblPassword"
         Me.lblPassword.Size = New System.Drawing.Size(200, 25)
         Me.lblPassword.TabIndex = 10
@@ -155,17 +206,6 @@ Partial Class FormLogin
         Me.txtKataSandi.TabIndex = 11
         Me.txtKataSandi.UseSystemPasswordChar = True
         '
-        'PictureBox1
-        '
-        Me.PictureBox1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.PictureBox1.Image = Global.AgriMartv2.My.Resources.Resources.logo_agrimart
-        Me.PictureBox1.Location = New System.Drawing.Point(0, 0)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(450, 640)
-        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
-        Me.PictureBox1.TabIndex = 0
-        Me.PictureBox1.TabStop = False
-        '
         'FormLogin
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 23.0!)
@@ -182,24 +222,29 @@ Partial Class FormLogin
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "AgriMart - Login"
         Me.Panel1.ResumeLayout(False)
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel2.ResumeLayout(False)
         Me.Panel3.ResumeLayout(False)
         Me.Panel3.PerformLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
 
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents PictureBox1 As PictureBox
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents Panel3 As Panel
-    Friend WithEvents chkTampilkanPassword As CheckBox
-    Friend WithEvents lblUsername As Label
-    Friend WithEvents lblJudulLogin As Label
-    Friend WithEvents txtNamaPengguna As TextBox
-    Friend WithEvents lblPassword As Label
-    Friend WithEvents lblDeskripsi As Label
-    Friend WithEvents txtKataSandi As TextBox
-    Friend WithEvents btnMasuk As Button
+    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
+    Friend WithEvents Panel2 As System.Windows.Forms.Panel
+    Friend WithEvents Panel3 As System.Windows.Forms.Panel
+    Friend WithEvents chkTampilkanPassword As System.Windows.Forms.CheckBox
+    Friend WithEvents lblUsername As System.Windows.Forms.Label
+    Friend WithEvents lblJudulLogin As System.Windows.Forms.Label
+    Friend WithEvents txtNamaPengguna As System.Windows.Forms.TextBox
+    Friend WithEvents lblPassword As System.Windows.Forms.Label
+    Friend WithEvents lblDeskripsi As System.Windows.Forms.Label
+    Friend WithEvents txtKataSandi As System.Windows.Forms.TextBox
+    Friend WithEvents btnMasuk As System.Windows.Forms.Button
+    Friend WithEvents PictureBox2 As System.Windows.Forms.PictureBox
+    Friend WithEvents lblIkonUsername As System.Windows.Forms.Label
+    Friend WithEvents lblIkonPassword As System.Windows.Forms.Label
+
 End Class

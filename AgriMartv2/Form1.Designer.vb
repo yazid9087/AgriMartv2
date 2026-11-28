@@ -41,7 +41,7 @@ Partial Class Form1
         'PictureBox1
         '
         Me.PictureBox1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.PictureBox1.Image = Global.AgriMartv2.My.Resources.Resources.logo_agrimart
+        Me.PictureBox1.Image = Global.AgriMartv2.My.Resources.Resources.ic_logo
         Me.PictureBox1.Location = New System.Drawing.Point(0, 0)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(450, 640)

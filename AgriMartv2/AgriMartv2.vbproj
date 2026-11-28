@@ -14,6 +14,7 @@
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -67,6 +68,9 @@
       <HintPath>..\packages\MySql.Data.26.10.0\lib\net48\MySql.Data.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Resources.Extensions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Resources.Extensions.6.0.0\lib\net461\System.Resources.Extensions.dll</HintPath>
+    </Reference>
     <Reference Include="System.Buffers, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Buffers.4.6.0\lib\net462\System.Buffers.dll</HintPath>
     </Reference>
@@ -136,6 +140,12 @@
       <DependentUpon>Form1.vb</DependentUpon>
     </Compile>
     <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="formUtamaAdmin.Designer.vb">
+      <DependentUpon>formUtamaAdmin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="formUtamaAdmin.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmPembayaran.Designer.vb">
@@ -214,6 +224,9 @@
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="formUtamaAdmin.resx">
+      <DependentUpon>formUtamaAdmin.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmBarangMasuk.resx">
       <DependentUpon>FrmBarangMasuk.vb</DependentUpon>
     </EmbeddedResource>
@@ -263,6 +276,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\kasir.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ikon akun.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo agrimart1.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>
