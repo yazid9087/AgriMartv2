@@ -135,29 +135,16 @@
     <Compile Include="Dashboard.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Database.vb" />
-    <Compile Include="Form1.Designer.vb">
-      <DependentUpon>Form1.vb</DependentUpon>
+    <Compile Include="formPratinjauLaporan.Designer.vb">
+      <DependentUpon>formPratinjauLaporan.vb</DependentUpon>
     </Compile>
-    <Compile Include="Form1.vb">
+    <Compile Include="formPratinjauLaporan.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="formUtamaAdmin.Designer.vb">
       <DependentUpon>formUtamaAdmin.vb</DependentUpon>
     </Compile>
     <Compile Include="formUtamaAdmin.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmPembayaran.Designer.vb">
-      <DependentUpon>FrmPembayaran.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmPembayaran.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRiwayatPenjualan.Designer.vb">
-      <DependentUpon>FrmRiwayatPenjualan.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRiwayatPenjualan.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmUtamaKasir.Designer.vb">
@@ -176,12 +163,6 @@
       <DependentUpon>FrmUtamaOwner.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmUtamaOwner.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmDataBarang.Designer.vb">
-      <DependentUpon>FrmDataBarang.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmDataBarang.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmLaporanOwner.Designer.vb">
@@ -218,9 +199,6 @@
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.vb</DependentUpon>
     </EmbeddedResource>
@@ -230,17 +208,8 @@
     <EmbeddedResource Include="FrmBarangMasuk.resx">
       <DependentUpon>FrmBarangMasuk.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmDataBarang.resx">
-      <DependentUpon>FrmDataBarang.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmLaporanOwner.resx">
       <DependentUpon>FrmLaporanOwner.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmPembayaran.resx">
-      <DependentUpon>FrmPembayaran.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRiwayatPenjualan.resx">
-      <DependentUpon>FrmRiwayatPenjualan.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmUtamaKasir.resx">
       <DependentUpon>FrmUtamaKasir.vb</DependentUpon>
@@ -282,6 +251,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\logo agrimart1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo agri.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo agri 1.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

@@ -1,598 +1,1091 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
-Partial Class FrmUtamaKasir
-    Inherits System.Windows.Forms.Form
+﻿Imports System.Drawing
+Imports System.Windows.Forms
 
-    'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()>
-    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
-        Try
-            If disposing AndAlso components IsNot Nothing Then
-                components.Dispose()
-            End If
-        Finally
-            MyBase.Dispose(disposing)
-        End Try
-    End Sub
+Namespace AgriMartv2
+    <Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+    Partial Class FrmUtamaKasir
+        Inherits Form
+        Private components As System.ComponentModel.IContainer
 
-    'Required by the Windows Form Designer
-    Private components As System.ComponentModel.IContainer
+        Protected Overrides Sub Dispose(disposing As Boolean)
+            Try
+                If disposing AndAlso components IsNot Nothing Then components.Dispose()
+            Finally
+                MyBase.Dispose(disposing)
+            End Try
+        End Sub
 
-    'NOTE: The following procedure is required by the Windows Form Designer
-    'It can be modified using the Windows Form Designer.  
-    'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()>
-    Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmUtamaKasir))
-        Me.pnlHeader = New System.Windows.Forms.Panel()
-        Me.btnLogout = New System.Windows.Forms.Button()
-        Me.lblNamaKasir = New System.Windows.Forms.Label()
-        Me.lblNamaAplikasi = New System.Windows.Forms.Label()
-        Me.splitUtama = New System.Windows.Forms.SplitContainer()
-        Me.dgvBarang = New System.Windows.Forms.DataGridView()
-        Me.KodeBarang = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.NamaBarang = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Kategori = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Satuan = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.HargaJual = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Stok = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.pnlFilterBarang = New System.Windows.Forms.Panel()
-        Me.cmbKategori = New System.Windows.Forms.ComboBox()
-        Me.lblKategori = New System.Windows.Forms.Label()
-        Me.txtCariBarang = New System.Windows.Forms.TextBox()
-        Me.lblCariBarang = New System.Windows.Forms.Label()
-        Me.dgvKeranjang = New System.Windows.Forms.DataGridView()
-        Me.KeranjangKodeBarang = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.KeranjangNamaBarang = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.KeranjangJumlah = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.KeranjangHarga = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.KeranjangSubtotal = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.KeranjangHapus = New System.Windows.Forms.DataGridViewButtonColumn()
-        Me.pnlPembayaran = New System.Windows.Forms.Panel()
-        Me.cmbMetodePembayaran = New System.Windows.Forms.ComboBox()
-        Me.lblMetodePembayaran = New System.Windows.Forms.Label()
-        Me.btnBayar = New System.Windows.Forms.Button()
-        Me.lblNominalKembalian = New System.Windows.Forms.Label()
-        Me.txtUangBayar = New System.Windows.Forms.TextBox()
-        Me.lblNominalTotalBelanja = New System.Windows.Forms.Label()
-        Me.lblKembalian = New System.Windows.Forms.Label()
-        Me.lblUangBayar = New System.Windows.Forms.Label()
-        Me.lblTotalBelanja = New System.Windows.Forms.Label()
-        Me.pnlHeaderKeranjang = New System.Windows.Forms.Panel()
-        Me.lblHeaderKeranjang = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.pnlHeader.SuspendLayout()
-        CType(Me.splitUtama, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.splitUtama.Panel1.SuspendLayout()
-        Me.splitUtama.Panel2.SuspendLayout()
-        Me.splitUtama.SuspendLayout()
-        CType(Me.dgvBarang, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlFilterBarang.SuspendLayout()
-        CType(Me.dgvKeranjang, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlPembayaran.SuspendLayout()
-        Me.pnlHeaderKeranjang.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'pnlHeader
-        '
-        Me.pnlHeader.BackColor = System.Drawing.Color.FromArgb(CType(CType(28, Byte), Integer), CType(CType(83, Byte), Integer), CType(CType(56, Byte), Integer))
-        Me.pnlHeader.Controls.Add(Me.btnLogout)
-        Me.pnlHeader.Controls.Add(Me.lblNamaKasir)
-        Me.pnlHeader.Controls.Add(Me.lblNamaAplikasi)
-        Me.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlHeader.Location = New System.Drawing.Point(0, 0)
-        Me.pnlHeader.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.pnlHeader.Name = "pnlHeader"
-        Me.pnlHeader.Size = New System.Drawing.Size(1169, 67)
-        Me.pnlHeader.TabIndex = 0
-        '
-        'btnLogout
-        '
-        Me.btnLogout.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnLogout.BackColor = System.Drawing.Color.White
-        Me.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnLogout.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnLogout.ForeColor = System.Drawing.Color.DarkGreen
-        Me.btnLogout.Location = New System.Drawing.Point(1035, 22)
-        Me.btnLogout.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.btnLogout.Name = "btnLogout"
-        Me.btnLogout.Size = New System.Drawing.Size(113, 39)
-        Me.btnLogout.TabIndex = 2
-        Me.btnLogout.Text = "Logout"
-        Me.btnLogout.UseVisualStyleBackColor = False
-        '
-        'lblNamaKasir
-        '
-        Me.lblNamaKasir.Anchor = System.Windows.Forms.AnchorStyles.Right
-        Me.lblNamaKasir.AutoSize = True
-        Me.lblNamaKasir.BackColor = System.Drawing.Color.Transparent
-        Me.lblNamaKasir.Font = New System.Drawing.Font("Segoe UI", 10.125!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNamaKasir.ForeColor = System.Drawing.Color.White
-        Me.lblNamaKasir.Location = New System.Drawing.Point(907, 31)
-        Me.lblNamaKasir.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblNamaKasir.Name = "lblNamaKasir"
-        Me.lblNamaKasir.Size = New System.Drawing.Size(97, 23)
-        Me.lblNamaKasir.TabIndex = 1
-        Me.lblNamaKasir.Text = "Kasir: acad"
-        '
-        'lblNamaAplikasi
-        '
-        Me.lblNamaAplikasi.AutoSize = True
-        Me.lblNamaAplikasi.BackColor = System.Drawing.Color.Transparent
-        Me.lblNamaAplikasi.Font = New System.Drawing.Font("Segoe UI", 16.125!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNamaAplikasi.ForeColor = System.Drawing.Color.White
-        Me.lblNamaAplikasi.Location = New System.Drawing.Point(13, 13)
-        Me.lblNamaAplikasi.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblNamaAplikasi.Name = "lblNamaAplikasi"
-        Me.lblNamaAplikasi.Size = New System.Drawing.Size(247, 37)
-        Me.lblNamaAplikasi.TabIndex = 0
-        Me.lblNamaAplikasi.Text = "" & Global.Microsoft.VisualBasic.ChrW(9) & "TOKO PERTANIAN"
-        Me.lblNamaAplikasi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'splitUtama
-        '
-        Me.splitUtama.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.splitUtama.Location = New System.Drawing.Point(0, 67)
-        Me.splitUtama.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.splitUtama.Name = "splitUtama"
-        '
-        'splitUtama.Panel1
-        '
-        Me.splitUtama.Panel1.Controls.Add(Me.dgvBarang)
-        Me.splitUtama.Panel1.Controls.Add(Me.pnlFilterBarang)
-        '
-        'splitUtama.Panel2
-        '
-        Me.splitUtama.Panel2.Controls.Add(Me.dgvKeranjang)
-        Me.splitUtama.Panel2.Controls.Add(Me.pnlPembayaran)
-        Me.splitUtama.Panel2.Controls.Add(Me.pnlHeaderKeranjang)
-        Me.splitUtama.Size = New System.Drawing.Size(1169, 440)
-        Me.splitUtama.SplitterDistance = 433
-        Me.splitUtama.SplitterWidth = 3
-        Me.splitUtama.TabIndex = 1
-        '
-        'dgvBarang
-        '
-        Me.dgvBarang.AllowUserToAddRows = False
-        Me.dgvBarang.AllowUserToDeleteRows = False
-        Me.dgvBarang.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvBarang.BackgroundColor = System.Drawing.Color.White
-        Me.dgvBarang.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.dgvBarang.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle1.BackColor = System.Drawing.Color.Green
-        DataGridViewCellStyle1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle1.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvBarang.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
-        Me.dgvBarang.ColumnHeadersHeight = 35
-        Me.dgvBarang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.dgvBarang.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.KodeBarang, Me.NamaBarang, Me.Kategori, Me.Satuan, Me.HargaJual, Me.Stok})
-        Me.dgvBarang.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.dgvBarang.EnableHeadersVisualStyles = False
-        Me.dgvBarang.GridColor = System.Drawing.Color.Gainsboro
-        Me.dgvBarang.Location = New System.Drawing.Point(0, 77)
-        Me.dgvBarang.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.dgvBarang.MultiSelect = False
-        Me.dgvBarang.Name = "dgvBarang"
-        Me.dgvBarang.ReadOnly = True
-        Me.dgvBarang.RowHeadersVisible = False
-        Me.dgvBarang.RowHeadersWidth = 82
-        Me.dgvBarang.RowTemplate.Height = 33
-        Me.dgvBarang.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvBarang.Size = New System.Drawing.Size(433, 363)
-        Me.dgvBarang.TabIndex = 0
-        '
-        'KodeBarang
-        '
-        Me.KodeBarang.DataPropertyName = "kode_barang"
-        Me.KodeBarang.HeaderText = "" & Global.Microsoft.VisualBasic.ChrW(9) & "Kode Barang"
-        Me.KodeBarang.MinimumWidth = 10
-        Me.KodeBarang.Name = "KodeBarang"
-        Me.KodeBarang.ReadOnly = True
-        '
-        'NamaBarang
-        '
-        Me.NamaBarang.DataPropertyName = "nama_barang"
-        Me.NamaBarang.HeaderText = "Nama Barang"
-        Me.NamaBarang.MinimumWidth = 10
-        Me.NamaBarang.Name = "NamaBarang"
-        Me.NamaBarang.ReadOnly = True
-        '
-        'Kategori
-        '
-        Me.Kategori.DataPropertyName = "kategori"
-        Me.Kategori.HeaderText = "Kategori"
-        Me.Kategori.MinimumWidth = 10
-        Me.Kategori.Name = "Kategori"
-        Me.Kategori.ReadOnly = True
-        '
-        'Satuan
-        '
-        Me.Satuan.DataPropertyName = "satuan"
-        Me.Satuan.HeaderText = "Satuan"
-        Me.Satuan.MinimumWidth = 10
-        Me.Satuan.Name = "Satuan"
-        Me.Satuan.ReadOnly = True
-        '
-        'HargaJual
-        '
-        Me.HargaJual.DataPropertyName = "" & Global.Microsoft.VisualBasic.ChrW(9) & "harga_jual"
-        Me.HargaJual.HeaderText = "Harga Jual"
-        Me.HargaJual.MinimumWidth = 10
-        Me.HargaJual.Name = "HargaJual"
-        Me.HargaJual.ReadOnly = True
-        '
-        'Stok
-        '
-        Me.Stok.DataPropertyName = "" & Global.Microsoft.VisualBasic.ChrW(9) & "stok"
-        Me.Stok.HeaderText = "Stok"
-        Me.Stok.MinimumWidth = 10
-        Me.Stok.Name = "Stok"
-        Me.Stok.ReadOnly = True
-        '
-        'pnlFilterBarang
-        '
-        Me.pnlFilterBarang.Controls.Add(Me.cmbKategori)
-        Me.pnlFilterBarang.Controls.Add(Me.lblKategori)
-        Me.pnlFilterBarang.Controls.Add(Me.txtCariBarang)
-        Me.pnlFilterBarang.Controls.Add(Me.lblCariBarang)
-        Me.pnlFilterBarang.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlFilterBarang.Location = New System.Drawing.Point(0, 0)
-        Me.pnlFilterBarang.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.pnlFilterBarang.Name = "pnlFilterBarang"
-        Me.pnlFilterBarang.Size = New System.Drawing.Size(433, 77)
-        Me.pnlFilterBarang.TabIndex = 1
-        '
-        'cmbKategori
-        '
-        Me.cmbKategori.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbKategori.Font = New System.Drawing.Font("Segoe UI", 10.125!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cmbKategori.FormattingEnabled = True
-        Me.cmbKategori.Location = New System.Drawing.Point(124, 39)
-        Me.cmbKategori.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.cmbKategori.Name = "cmbKategori"
-        Me.cmbKategori.Size = New System.Drawing.Size(309, 31)
-        Me.cmbKategori.TabIndex = 3
-        '
-        'lblKategori
-        '
-        Me.lblKategori.AutoSize = True
-        Me.lblKategori.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.lblKategori.Location = New System.Drawing.Point(36, 44)
-        Me.lblKategori.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblKategori.Name = "lblKategori"
-        Me.lblKategori.Size = New System.Drawing.Size(66, 20)
-        Me.lblKategori.TabIndex = 2
-        Me.lblKategori.Text = "Kategori"
-        '
-        'txtCariBarang
-        '
-        Me.txtCariBarang.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.txtCariBarang.Location = New System.Drawing.Point(124, 6)
-        Me.txtCariBarang.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.txtCariBarang.Name = "txtCariBarang"
-        Me.txtCariBarang.Size = New System.Drawing.Size(309, 30)
-        Me.txtCariBarang.TabIndex = 1
-        '
-        'lblCariBarang
-        '
-        Me.lblCariBarang.AutoSize = True
-        Me.lblCariBarang.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCariBarang.Location = New System.Drawing.Point(16, 10)
-        Me.lblCariBarang.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblCariBarang.Name = "lblCariBarang"
-        Me.lblCariBarang.Size = New System.Drawing.Size(90, 20)
-        Me.lblCariBarang.TabIndex = 0
-        Me.lblCariBarang.Text = "Cari Barang"
-        '
-        'dgvKeranjang
-        '
-        Me.dgvKeranjang.AllowUserToAddRows = False
-        Me.dgvKeranjang.AllowUserToDeleteRows = False
-        Me.dgvKeranjang.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvKeranjang.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells
-        Me.dgvKeranjang.BackgroundColor = System.Drawing.Color.White
-        Me.dgvKeranjang.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.dgvKeranjang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.dgvKeranjang.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.KeranjangKodeBarang, Me.KeranjangNamaBarang, Me.KeranjangJumlah, Me.KeranjangHarga, Me.KeranjangSubtotal, Me.KeranjangHapus})
-        Me.dgvKeranjang.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.dgvKeranjang.Location = New System.Drawing.Point(0, 77)
-        Me.dgvKeranjang.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.dgvKeranjang.MultiSelect = False
-        Me.dgvKeranjang.Name = "dgvKeranjang"
-        Me.dgvKeranjang.ReadOnly = True
-        Me.dgvKeranjang.RowHeadersVisible = False
-        Me.dgvKeranjang.RowHeadersWidth = 82
-        Me.dgvKeranjang.RowTemplate.Height = 33
-        Me.dgvKeranjang.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvKeranjang.Size = New System.Drawing.Size(733, 194)
-        Me.dgvKeranjang.TabIndex = 1
-        '
-        'KeranjangKodeBarang
-        '
-        Me.KeranjangKodeBarang.HeaderText = "Kode Barang"
-        Me.KeranjangKodeBarang.MinimumWidth = 10
-        Me.KeranjangKodeBarang.Name = "KeranjangKodeBarang"
-        Me.KeranjangKodeBarang.ReadOnly = True
-        '
-        'KeranjangNamaBarang
-        '
-        Me.KeranjangNamaBarang.HeaderText = "Nama Barang"
-        Me.KeranjangNamaBarang.MinimumWidth = 10
-        Me.KeranjangNamaBarang.Name = "KeranjangNamaBarang"
-        Me.KeranjangNamaBarang.ReadOnly = True
-        '
-        'KeranjangJumlah
-        '
-        Me.KeranjangJumlah.HeaderText = "" & Global.Microsoft.VisualBasic.ChrW(9) & "Jumlah"
-        Me.KeranjangJumlah.MinimumWidth = 10
-        Me.KeranjangJumlah.Name = "KeranjangJumlah"
-        Me.KeranjangJumlah.ReadOnly = True
-        '
-        'KeranjangHarga
-        '
-        Me.KeranjangHarga.HeaderText = "Harga"
-        Me.KeranjangHarga.MinimumWidth = 10
-        Me.KeranjangHarga.Name = "KeranjangHarga"
-        Me.KeranjangHarga.ReadOnly = True
-        '
-        'KeranjangSubtotal
-        '
-        Me.KeranjangSubtotal.HeaderText = "Subtotal"
-        Me.KeranjangSubtotal.MinimumWidth = 10
-        Me.KeranjangSubtotal.Name = "KeranjangSubtotal"
-        Me.KeranjangSubtotal.ReadOnly = True
-        '
-        'KeranjangHapus
-        '
-        Me.KeranjangHapus.HeaderText = "" & Global.Microsoft.VisualBasic.ChrW(9) & "Aksi"
-        Me.KeranjangHapus.MinimumWidth = 10
-        Me.KeranjangHapus.Name = "KeranjangHapus"
-        Me.KeranjangHapus.ReadOnly = True
-        Me.KeranjangHapus.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.KeranjangHapus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.KeranjangHapus.Text = "Hapus"
-        Me.KeranjangHapus.UseColumnTextForButtonValue = True
-        '
-        'pnlPembayaran
-        '
-        Me.pnlPembayaran.BackColor = System.Drawing.Color.White
-        Me.pnlPembayaran.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.pnlPembayaran.Controls.Add(Me.cmbMetodePembayaran)
-        Me.pnlPembayaran.Controls.Add(Me.lblMetodePembayaran)
-        Me.pnlPembayaran.Controls.Add(Me.btnBayar)
-        Me.pnlPembayaran.Controls.Add(Me.lblNominalKembalian)
-        Me.pnlPembayaran.Controls.Add(Me.txtUangBayar)
-        Me.pnlPembayaran.Controls.Add(Me.lblNominalTotalBelanja)
-        Me.pnlPembayaran.Controls.Add(Me.lblKembalian)
-        Me.pnlPembayaran.Controls.Add(Me.lblUangBayar)
-        Me.pnlPembayaran.Controls.Add(Me.lblTotalBelanja)
-        Me.pnlPembayaran.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.pnlPembayaran.Location = New System.Drawing.Point(0, 271)
-        Me.pnlPembayaran.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.pnlPembayaran.Name = "pnlPembayaran"
-        Me.pnlPembayaran.Size = New System.Drawing.Size(733, 169)
-        Me.pnlPembayaran.TabIndex = 2
-        '
-        'cmbMetodePembayaran
-        '
-        Me.cmbMetodePembayaran.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cmbMetodePembayaran.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbMetodePembayaran.FormattingEnabled = True
-        Me.cmbMetodePembayaran.Items.AddRange(New Object() {"Tunai", "Qris"})
-        Me.cmbMetodePembayaran.Location = New System.Drawing.Point(591, 31)
-        Me.cmbMetodePembayaran.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.cmbMetodePembayaran.Name = "cmbMetodePembayaran"
-        Me.cmbMetodePembayaran.Size = New System.Drawing.Size(121, 24)
-        Me.cmbMetodePembayaran.TabIndex = 8
-        '
-        'lblMetodePembayaran
-        '
-        Me.lblMetodePembayaran.AutoSize = True
-        Me.lblMetodePembayaran.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold)
-        Me.lblMetodePembayaran.Location = New System.Drawing.Point(14, 32)
-        Me.lblMetodePembayaran.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblMetodePembayaran.Name = "lblMetodePembayaran"
-        Me.lblMetodePembayaran.Size = New System.Drawing.Size(179, 20)
-        Me.lblMetodePembayaran.TabIndex = 7
-        Me.lblMetodePembayaran.Text = "" & Global.Microsoft.VisualBasic.ChrW(9) & "Metode Pembayaran"
-        '
-        'btnBayar
-        '
-        Me.btnBayar.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnBayar.BackColor = System.Drawing.Color.Green
-        Me.btnBayar.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.875!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnBayar.ForeColor = System.Drawing.Color.White
-        Me.btnBayar.Location = New System.Drawing.Point(591, 124)
-        Me.btnBayar.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.btnBayar.Name = "btnBayar"
-        Me.btnBayar.Size = New System.Drawing.Size(120, 36)
-        Me.btnBayar.TabIndex = 6
-        Me.btnBayar.Text = "BAYAR"
-        Me.btnBayar.UseVisualStyleBackColor = False
-        '
-        'lblNominalKembalian
-        '
-        Me.lblNominalKembalian.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblNominalKembalian.AutoSize = True
-        Me.lblNominalKembalian.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.125!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNominalKembalian.ForeColor = System.Drawing.Color.ForestGreen
-        Me.lblNominalKembalian.Location = New System.Drawing.Point(587, 99)
-        Me.lblNominalKembalian.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblNominalKembalian.Name = "lblNominalKembalian"
-        Me.lblNominalKembalian.Size = New System.Drawing.Size(42, 20)
-        Me.lblNominalKembalian.TabIndex = 5
-        Me.lblNominalKembalian.Text = "" & Global.Microsoft.VisualBasic.ChrW(9) & "Rp0"
-        '
-        'txtUangBayar
-        '
-        Me.txtUangBayar.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtUangBayar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtUangBayar.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.125!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtUangBayar.Location = New System.Drawing.Point(591, 65)
-        Me.txtUangBayar.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.txtUangBayar.Name = "txtUangBayar"
-        Me.txtUangBayar.Size = New System.Drawing.Size(121, 27)
-        Me.txtUangBayar.TabIndex = 4
-        Me.txtUangBayar.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'lblNominalTotalBelanja
-        '
-        Me.lblNominalTotalBelanja.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblNominalTotalBelanja.AutoSize = True
-        Me.lblNominalTotalBelanja.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.125!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNominalTotalBelanja.ForeColor = System.Drawing.Color.ForestGreen
-        Me.lblNominalTotalBelanja.Location = New System.Drawing.Point(587, 1)
-        Me.lblNominalTotalBelanja.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblNominalTotalBelanja.Name = "lblNominalTotalBelanja"
-        Me.lblNominalTotalBelanja.Size = New System.Drawing.Size(42, 20)
-        Me.lblNominalTotalBelanja.TabIndex = 3
-        Me.lblNominalTotalBelanja.Tag = "" & Global.Microsoft.VisualBasic.ChrW(9)
-        Me.lblNominalTotalBelanja.Text = "" & Global.Microsoft.VisualBasic.ChrW(9) & "Rp0"
-        '
-        'lblKembalian
-        '
-        Me.lblKembalian.AutoSize = True
-        Me.lblKembalian.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.125!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblKembalian.ForeColor = System.Drawing.Color.Black
-        Me.lblKembalian.Location = New System.Drawing.Point(14, 99)
-        Me.lblKembalian.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblKembalian.Name = "lblKembalian"
-        Me.lblKembalian.Size = New System.Drawing.Size(96, 20)
-        Me.lblKembalian.TabIndex = 2
-        Me.lblKembalian.Text = "Kembalian"
-        '
-        'lblUangBayar
-        '
-        Me.lblUangBayar.AutoSize = True
-        Me.lblUangBayar.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.125!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblUangBayar.ForeColor = System.Drawing.Color.Black
-        Me.lblUangBayar.Location = New System.Drawing.Point(14, 70)
-        Me.lblUangBayar.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblUangBayar.Name = "lblUangBayar"
-        Me.lblUangBayar.Size = New System.Drawing.Size(107, 20)
-        Me.lblUangBayar.TabIndex = 1
-        Me.lblUangBayar.Text = "Uang Bayar"
-        '
-        'lblTotalBelanja
-        '
-        Me.lblTotalBelanja.AutoSize = True
-        Me.lblTotalBelanja.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.125!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalBelanja.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalBelanja.Location = New System.Drawing.Point(14, 1)
-        Me.lblTotalBelanja.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblTotalBelanja.Name = "lblTotalBelanja"
-        Me.lblTotalBelanja.Size = New System.Drawing.Size(120, 20)
-        Me.lblTotalBelanja.TabIndex = 0
-        Me.lblTotalBelanja.Text = "Total Belanja"
-        '
-        'pnlHeaderKeranjang
-        '
-        Me.pnlHeaderKeranjang.BackColor = System.Drawing.Color.FromArgb(CType(CType(28, Byte), Integer), CType(CType(83, Byte), Integer), CType(CType(56, Byte), Integer))
-        Me.pnlHeaderKeranjang.Controls.Add(Me.lblHeaderKeranjang)
-        Me.pnlHeaderKeranjang.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlHeaderKeranjang.Location = New System.Drawing.Point(0, 0)
-        Me.pnlHeaderKeranjang.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.pnlHeaderKeranjang.Name = "pnlHeaderKeranjang"
-        Me.pnlHeaderKeranjang.Size = New System.Drawing.Size(733, 77)
-        Me.pnlHeaderKeranjang.TabIndex = 0
-        '
-        'lblHeaderKeranjang
-        '
-        Me.lblHeaderKeranjang.AutoSize = True
-        Me.lblHeaderKeranjang.BackColor = System.Drawing.Color.Transparent
-        Me.lblHeaderKeranjang.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblHeaderKeranjang.ForeColor = System.Drawing.Color.White
-        Me.lblHeaderKeranjang.Location = New System.Drawing.Point(13, 14)
-        Me.lblHeaderKeranjang.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblHeaderKeranjang.Name = "lblHeaderKeranjang"
-        Me.lblHeaderKeranjang.Size = New System.Drawing.Size(223, 28)
-        Me.lblHeaderKeranjang.TabIndex = 1
-        Me.lblHeaderKeranjang.Text = "KERANJANG BELANJA"
-        '
-        'TableLayoutPanel1
-        '
-        Me.TableLayoutPanel1.ColumnCount = 2
-        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.Location = New System.Drawing.Point(708, 81)
-        Me.TableLayoutPanel1.Name = "TableLayoutPanel1"
-        Me.TableLayoutPanel1.RowCount = 2
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.Size = New System.Drawing.Size(200, 100)
-        Me.TableLayoutPanel1.TabIndex = 6
-        '
-        'FrmUtamaKasir
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1169, 507)
-        Me.Controls.Add(Me.splitUtama)
-        Me.Controls.Add(Me.pnlHeader)
-        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.MinimumSize = New System.Drawing.Size(673, 433)
-        Me.Name = "FrmUtamaKasir"
-        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Toko Pertanian - Kasir"
-        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
-        Me.pnlHeader.ResumeLayout(False)
-        Me.pnlHeader.PerformLayout()
-        Me.splitUtama.Panel1.ResumeLayout(False)
-        Me.splitUtama.Panel2.ResumeLayout(False)
-        CType(Me.splitUtama, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.splitUtama.ResumeLayout(False)
-        CType(Me.dgvBarang, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlFilterBarang.ResumeLayout(False)
-        Me.pnlFilterBarang.PerformLayout()
-        CType(Me.dgvKeranjang, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlPembayaran.ResumeLayout(False)
-        Me.pnlPembayaran.PerformLayout()
-        Me.pnlHeaderKeranjang.ResumeLayout(False)
-        Me.pnlHeaderKeranjang.PerformLayout()
-        Me.ResumeLayout(False)
+        <System.Diagnostics.DebuggerStepThrough()>
+        Private Sub InitializeComponent()
+            tlpRoot = New TableLayoutPanel()
+            pnlAppHeader = New TableLayoutPanel()
+            lblLogo = New Label()
+            lblBrand = New Label()
+            lblUser = New Label()
+            pnlTitle = New TableLayoutPanel()
+            lblTitle = New Label()
+            lblSubtitle = New Label()
+            pnlStatus = New TableLayoutPanel()
+            lblStatus = New Label()
+            lblNamaForm = New Label()
+            pnlInfo = New TableLayoutPanel()
+            lblNoNota = New Label()
+            txtNoNota = New TextBox()
+            lblTanggal = New Label()
+            txtTanggal = New TextBox()
+            lblKasir = New Label()
+            txtKasir = New TextBox()
+            tlpArea = New TableLayoutPanel()
+            tlpMain = New TableLayoutPanel()
+            tlpProduk = New TableLayoutPanel()
+            tlpProdukTitle = New Label()
+            pnlCari = New TableLayoutPanel()
+            txtCariBarang = New TextBox()
+            cmbKategori = New ComboBox()
+            dgvBarang = New DataGridView()
+            pnlProdukFooter = New TableLayoutPanel()
+            lblTerpilih = New Label()
+            pnlTambah = New TableLayoutPanel()
+            lblJumlah = New Label()
+            numJumlah = New NumericUpDown()
+            btnTambahKeranjang = New Button()
+            lblHintStok = New Label()
+            tlpKeranjang = New TableLayoutPanel()
+            tlpKeranjangTitle = New Label()
+            lblJenisBarang = New Label()
+            dgvKeranjang = New DataGridView()
+            pnlAksiKeranjang = New TableLayoutPanel()
+            btnUbahJumlah = New Button()
+            btnHapusItem = New Button()
+            pnlUnit = New TableLayoutPanel()
+            lblTotalBarangCaption = New Label()
+            lblTotalBarang = New Label()
+            pnlTotal = New TableLayoutPanel()
+            pnlTotalCaption = New Label()
+            lblTotalBelanja = New Label()
+            pnlFooterKeranjang = New TableLayoutPanel()
+            btnKosongkan = New Button()
+            btnCheckout = New Button()
+            pnlSidebar = New Panel()
+            btnKeluar = New Button()
+            btnMenuRiwayat = New Button()
+            tlpRoot.SuspendLayout()
+            pnlAppHeader.SuspendLayout()
+            pnlTitle.SuspendLayout()
+            pnlStatus.SuspendLayout()
+            pnlInfo.SuspendLayout()
+            tlpArea.SuspendLayout()
+            tlpMain.SuspendLayout()
+            tlpProduk.SuspendLayout()
+            pnlCari.SuspendLayout()
+            CType(dgvBarang, System.ComponentModel.ISupportInitialize).BeginInit()
+            pnlProdukFooter.SuspendLayout()
+            pnlTambah.SuspendLayout()
+            CType(numJumlah, System.ComponentModel.ISupportInitialize).BeginInit()
+            tlpKeranjang.SuspendLayout()
+            CType(dgvKeranjang, System.ComponentModel.ISupportInitialize).BeginInit()
+            pnlAksiKeranjang.SuspendLayout()
+            pnlUnit.SuspendLayout()
+            pnlTotal.SuspendLayout()
+            pnlFooterKeranjang.SuspendLayout()
+            pnlSidebar.SuspendLayout()
+            SuspendLayout()
+            ' 
+            ' tlpRoot
+            ' 
+            tlpRoot.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            tlpRoot.BackColor = Color.FromArgb(CByte(241), CByte(247), CByte(245))
+            tlpRoot.ColumnCount = 1
+            tlpRoot.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            tlpRoot.Controls.Add(pnlAppHeader, 0, 0)
+            tlpRoot.Controls.Add(pnlTitle, 0, 1)
+            tlpRoot.Controls.Add(pnlStatus, 0, 4)
+            tlpRoot.Controls.Add(pnlInfo, 0, 2)
+            tlpRoot.Controls.Add(tlpArea, 0, 3)
+            tlpRoot.Dock = DockStyle.Fill
+            tlpRoot.Location = New Point(0, 0)
+            tlpRoot.Margin = New Padding(0)
+            tlpRoot.Name = "tlpRoot"
+            tlpRoot.RowCount = 5
+            tlpRoot.RowStyles.Add(New RowStyle())
+            tlpRoot.RowStyles.Add(New RowStyle())
+            tlpRoot.RowStyles.Add(New RowStyle())
+            tlpRoot.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            tlpRoot.RowStyles.Add(New RowStyle())
+            tlpRoot.Size = New Size(1280, 760)
+            tlpRoot.TabIndex = 0
+            ' 
+            ' pnlAppHeader
+            ' 
+            pnlAppHeader.AutoSize = True
+            pnlAppHeader.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlAppHeader.BackColor = Color.White
+            pnlAppHeader.ColumnCount = 3
+            pnlAppHeader.ColumnStyles.Add(New ColumnStyle())
+            pnlAppHeader.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            pnlAppHeader.ColumnStyles.Add(New ColumnStyle())
+            pnlAppHeader.Controls.Add(lblLogo, 0, 0)
+            pnlAppHeader.Controls.Add(lblBrand, 1, 0)
+            pnlAppHeader.Controls.Add(lblUser, 2, 0)
+            pnlAppHeader.Dock = DockStyle.Fill
+            pnlAppHeader.Location = New Point(0, 0)
+            pnlAppHeader.Margin = New Padding(0)
+            pnlAppHeader.Name = "pnlAppHeader"
+            pnlAppHeader.RowCount = 1
+            pnlAppHeader.RowStyles.Add(New RowStyle())
+            pnlAppHeader.RowStyles.Add(New RowStyle(SizeType.Absolute, 20.0F))
+            pnlAppHeader.Size = New Size(1280, 59)
+            pnlAppHeader.TabIndex = 0
+            ' 
+            ' lblLogo
+            ' 
+            lblLogo.AutoSize = True
+            lblLogo.Dock = DockStyle.Fill
+            lblLogo.Font = New Font("Segoe UI", 22.0F)
+            lblLogo.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblLogo.Location = New Point(6, 6)
+            lblLogo.Margin = New Padding(6)
+            lblLogo.Name = "lblLogo"
+            lblLogo.Padding = New Padding(0, 3, 0, 3)
+            lblLogo.Size = New Size(45, 47)
+            lblLogo.TabIndex = 0
+            lblLogo.Text = "❧"
+            lblLogo.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' lblBrand
+            ' 
+            lblBrand.AutoSize = True
+            lblBrand.Font = New Font("Segoe UI", 18.0F, FontStyle.Bold)
+            lblBrand.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblBrand.Location = New Point(63, 6)
+            lblBrand.Margin = New Padding(6)
+            lblBrand.Name = "lblBrand"
+            lblBrand.Padding = New Padding(0, 3, 0, 3)
+            lblBrand.Size = New Size(221, 38)
+            lblBrand.TabIndex = 1
+            lblBrand.Text = "TOKO PERTANIAN"
+            lblBrand.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' lblUser
+            ' 
+            lblUser.AutoSize = True
+            lblUser.Dock = DockStyle.Fill
+            lblUser.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            lblUser.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblUser.Location = New Point(1175, 6)
+            lblUser.Margin = New Padding(6)
+            lblUser.Name = "lblUser"
+            lblUser.Padding = New Padding(0, 3, 0, 3)
+            lblUser.Size = New Size(99, 47)
+            lblUser.TabIndex = 2
+            lblUser.Text = "Kasir: Rasyad"
+            lblUser.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' pnlTitle
+            ' 
+            pnlTitle.AutoSize = True
+            pnlTitle.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlTitle.BackColor = Color.FromArgb(CByte(241), CByte(247), CByte(245))
+            pnlTitle.ColumnCount = 1
+            pnlTitle.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            pnlTitle.Controls.Add(lblTitle, 0, 0)
+            pnlTitle.Controls.Add(lblSubtitle, 0, 1)
+            pnlTitle.Dock = DockStyle.Fill
+            pnlTitle.Location = New Point(0, 59)
+            pnlTitle.Margin = New Padding(0)
+            pnlTitle.Name = "pnlTitle"
+            pnlTitle.RowCount = 2
+            pnlTitle.RowStyles.Add(New RowStyle())
+            pnlTitle.RowStyles.Add(New RowStyle())
+            pnlTitle.RowStyles.Add(New RowStyle(SizeType.Absolute, 20.0F))
+            pnlTitle.Size = New Size(1280, 92)
+            pnlTitle.TabIndex = 1
+            ' 
+            ' lblTitle
+            ' 
+            lblTitle.AutoSize = True
+            lblTitle.Dock = DockStyle.Fill
+            lblTitle.Font = New Font("Segoe UI", 20.0F, FontStyle.Bold)
+            lblTitle.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblTitle.Location = New Point(6, 6)
+            lblTitle.Margin = New Padding(6)
+            lblTitle.Name = "lblTitle"
+            lblTitle.Padding = New Padding(0, 3, 0, 3)
+            lblTitle.Size = New Size(1268, 43)
+            lblTitle.TabIndex = 0
+            lblTitle.Text = "Form Utama Kasir"
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' lblSubtitle
+            ' 
+            lblSubtitle.AutoSize = True
+            lblSubtitle.Dock = DockStyle.Fill
+            lblSubtitle.Font = New Font("Segoe UI", 10.0F)
+            lblSubtitle.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblSubtitle.Location = New Point(6, 61)
+            lblSubtitle.Margin = New Padding(6)
+            lblSubtitle.Name = "lblSubtitle"
+            lblSubtitle.Padding = New Padding(0, 3, 0, 3)
+            lblSubtitle.Size = New Size(1268, 25)
+            lblSubtitle.TabIndex = 1
+            lblSubtitle.Text = "Pilih barang dan susun keranjang penjualan"
+            lblSubtitle.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' pnlStatus
+            ' 
+            pnlStatus.AutoSize = True
+            pnlStatus.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlStatus.BackColor = Color.White
+            pnlStatus.ColumnCount = 2
+            pnlStatus.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 75.0F))
+            pnlStatus.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
+            pnlStatus.Controls.Add(lblStatus, 0, 0)
+            pnlStatus.Controls.Add(lblNamaForm, 1, 0)
+            pnlStatus.Dock = DockStyle.Fill
+            pnlStatus.Location = New Point(0, 729)
+            pnlStatus.Margin = New Padding(0)
+            pnlStatus.Name = "pnlStatus"
+            pnlStatus.RowCount = 1
+            pnlStatus.RowStyles.Add(New RowStyle())
+            pnlStatus.Size = New Size(1280, 31)
+            pnlStatus.TabIndex = 2
+            ' 
+            ' lblStatus
+            ' 
+            lblStatus.AutoSize = True
+            lblStatus.Dock = DockStyle.Fill
+            lblStatus.Font = New Font("Segoe UI", 8.0F)
+            lblStatus.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblStatus.Location = New Point(6, 6)
+            lblStatus.Margin = New Padding(6)
+            lblStatus.Name = "lblStatus"
+            lblStatus.Padding = New Padding(0, 3, 0, 3)
+            lblStatus.Size = New Size(948, 19)
+            lblStatus.TabIndex = 0
+            lblStatus.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' lblNamaForm
+            ' 
+            lblNamaForm.AutoSize = True
+            lblNamaForm.Dock = DockStyle.Fill
+            lblNamaForm.Font = New Font("Segoe UI", 8.0F)
+            lblNamaForm.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblNamaForm.Location = New Point(966, 6)
+            lblNamaForm.Margin = New Padding(6)
+            lblNamaForm.Name = "lblNamaForm"
+            lblNamaForm.Padding = New Padding(0, 3, 0, 3)
+            lblNamaForm.Size = New Size(308, 19)
+            lblNamaForm.TabIndex = 1
+            lblNamaForm.Text = "FrmUtamaKasir"
+            lblNamaForm.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' pnlInfo
+            ' 
+            pnlInfo.AutoSize = True
+            pnlInfo.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlInfo.BackColor = Color.White
+            pnlInfo.ColumnCount = 6
+            pnlInfo.ColumnStyles.Add(New ColumnStyle())
+            pnlInfo.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 34.0F))
+            pnlInfo.ColumnStyles.Add(New ColumnStyle())
+            pnlInfo.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 33.0F))
+            pnlInfo.ColumnStyles.Add(New ColumnStyle())
+            pnlInfo.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 33.0F))
+            pnlInfo.Controls.Add(lblNoNota, 0, 0)
+            pnlInfo.Controls.Add(txtNoNota, 1, 0)
+            pnlInfo.Controls.Add(lblTanggal, 2, 0)
+            pnlInfo.Controls.Add(txtTanggal, 3, 0)
+            pnlInfo.Controls.Add(lblKasir, 4, 0)
+            pnlInfo.Controls.Add(txtKasir, 5, 0)
+            pnlInfo.Dock = DockStyle.Fill
+            pnlInfo.Location = New Point(0, 151)
+            pnlInfo.Margin = New Padding(0)
+            pnlInfo.Name = "pnlInfo"
+            pnlInfo.RowCount = 1
+            pnlInfo.RowStyles.Add(New RowStyle())
+            pnlInfo.Size = New Size(1280, 39)
+            pnlInfo.TabIndex = 3
+            ' 
+            ' lblNoNota
+            ' 
+            lblNoNota.AutoSize = True
+            lblNoNota.Dock = DockStyle.Fill
+            lblNoNota.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+            lblNoNota.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblNoNota.Location = New Point(6, 6)
+            lblNoNota.Margin = New Padding(6)
+            lblNoNota.Name = "lblNoNota"
+            lblNoNota.Padding = New Padding(0, 3, 0, 3)
+            lblNoNota.Size = New Size(56, 27)
+            lblNoNota.TabIndex = 0
+            lblNoNota.Text = "No. Nota"
+            lblNoNota.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' txtNoNota
+            ' 
+            txtNoNota.Dock = DockStyle.Fill
+            txtNoNota.Font = New Font("Segoe UI", 9.0F)
+            txtNoNota.Location = New Point(74, 8)
+            txtNoNota.Margin = New Padding(6, 8, 6, 8)
+            txtNoNota.Name = "txtNoNota"
+            txtNoNota.ReadOnly = True
+            txtNoNota.Size = New Size(363, 23)
+            txtNoNota.TabIndex = 1
+            txtNoNota.Text = "TRX-20261108-003"
+            ' 
+            ' lblTanggal
+            ' 
+            lblTanggal.AutoSize = True
+            lblTanggal.Dock = DockStyle.Fill
+            lblTanggal.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+            lblTanggal.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblTanggal.Location = New Point(449, 6)
+            lblTanggal.Margin = New Padding(6)
+            lblTanggal.Name = "lblTanggal"
+            lblTanggal.Padding = New Padding(0, 3, 0, 3)
+            lblTanggal.Size = New Size(49, 27)
+            lblTanggal.TabIndex = 2
+            lblTanggal.Text = "Tanggal"
+            lblTanggal.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' txtTanggal
+            ' 
+            txtTanggal.Dock = DockStyle.Fill
+            txtTanggal.Font = New Font("Segoe UI", 9.0F)
+            txtTanggal.Location = New Point(510, 8)
+            txtTanggal.Margin = New Padding(6, 8, 6, 8)
+            txtTanggal.Name = "txtTanggal"
+            txtTanggal.ReadOnly = True
+            txtTanggal.Size = New Size(352, 23)
+            txtTanggal.TabIndex = 3
+            txtTanggal.Text = "08 November 2026"
+            ' 
+            ' lblKasir
+            ' 
+            lblKasir.AutoSize = True
+            lblKasir.Dock = DockStyle.Fill
+            lblKasir.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+            lblKasir.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblKasir.Location = New Point(874, 6)
+            lblKasir.Margin = New Padding(6)
+            lblKasir.Name = "lblKasir"
+            lblKasir.Padding = New Padding(0, 3, 0, 3)
+            lblKasir.Size = New Size(34, 27)
+            lblKasir.TabIndex = 4
+            lblKasir.Text = "Kasir"
+            lblKasir.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' txtKasir
+            ' 
+            txtKasir.Dock = DockStyle.Fill
+            txtKasir.Font = New Font("Segoe UI", 9.0F)
+            txtKasir.Location = New Point(920, 8)
+            txtKasir.Margin = New Padding(6, 8, 6, 8)
+            txtKasir.Name = "txtKasir"
+            txtKasir.ReadOnly = True
+            txtKasir.Size = New Size(354, 23)
+            txtKasir.TabIndex = 5
+            txtKasir.Text = "kasir"
+            ' 
+            ' tlpArea
+            ' 
+            tlpArea.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            tlpArea.BackColor = Color.FromArgb(CByte(241), CByte(247), CByte(245))
+            tlpArea.ColumnCount = 2
+            tlpArea.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 17.8125F))
+            tlpArea.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 82.1875F))
+            tlpArea.Controls.Add(tlpMain, 1, 0)
+            tlpArea.Controls.Add(pnlSidebar, 0, 0)
+            tlpArea.Dock = DockStyle.Fill
+            tlpArea.Location = New Point(0, 190)
+            tlpArea.Margin = New Padding(0)
+            tlpArea.Name = "tlpArea"
+            tlpArea.RowCount = 1
+            tlpArea.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            tlpArea.Size = New Size(1280, 539)
+            tlpArea.TabIndex = 4
+            ' 
+            ' tlpMain
+            ' 
+            tlpMain.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            tlpMain.BackColor = Color.FromArgb(CByte(241), CByte(247), CByte(245))
+            tlpMain.ColumnCount = 2
+            tlpMain.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 55.0F))
+            tlpMain.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 45.0F))
+            tlpMain.Controls.Add(tlpProduk, 0, 0)
+            tlpMain.Controls.Add(tlpKeranjang, 1, 0)
+            tlpMain.Dock = DockStyle.Fill
+            tlpMain.Location = New Point(228, 0)
+            tlpMain.Margin = New Padding(0)
+            tlpMain.Name = "tlpMain"
+            tlpMain.RowCount = 1
+            tlpMain.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            tlpMain.Size = New Size(1052, 539)
+            tlpMain.TabIndex = 1
+            ' 
+            ' tlpProduk
+            ' 
+            tlpProduk.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            tlpProduk.BackColor = Color.White
+            tlpProduk.ColumnCount = 1
+            tlpProduk.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            tlpProduk.Controls.Add(tlpProdukTitle, 0, 0)
+            tlpProduk.Controls.Add(pnlCari, 0, 1)
+            tlpProduk.Controls.Add(dgvBarang, 0, 2)
+            tlpProduk.Controls.Add(pnlProdukFooter, 0, 3)
+            tlpProduk.Dock = DockStyle.Fill
+            tlpProduk.Location = New Point(0, 0)
+            tlpProduk.Margin = New Padding(0)
+            tlpProduk.Name = "tlpProduk"
+            tlpProduk.RowCount = 4
+            tlpProduk.RowStyles.Add(New RowStyle())
+            tlpProduk.RowStyles.Add(New RowStyle())
+            tlpProduk.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            tlpProduk.RowStyles.Add(New RowStyle())
+            tlpProduk.Size = New Size(578, 539)
+            tlpProduk.TabIndex = 0
+            ' 
+            ' tlpProdukTitle
+            ' 
+            tlpProdukTitle.AutoSize = True
+            tlpProdukTitle.BackColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            tlpProdukTitle.Dock = DockStyle.Fill
+            tlpProdukTitle.Font = New Font("Segoe UI", 13.0F, FontStyle.Bold)
+            tlpProdukTitle.ForeColor = Color.White
+            tlpProdukTitle.Location = New Point(6, 6)
+            tlpProdukTitle.Margin = New Padding(6)
+            tlpProdukTitle.Name = "tlpProdukTitle"
+            tlpProdukTitle.Padding = New Padding(0, 3, 0, 3)
+            tlpProdukTitle.Size = New Size(566, 31)
+            tlpProdukTitle.TabIndex = 0
+            tlpProdukTitle.Text = "Daftar Barang"
+            tlpProdukTitle.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' pnlCari
+            ' 
+            pnlCari.AutoSize = True
+            pnlCari.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlCari.BackColor = Color.White
+            pnlCari.ColumnCount = 2
+            pnlCari.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 65.0F))
+            pnlCari.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 35.0F))
+            pnlCari.Controls.Add(txtCariBarang, 0, 0)
+            pnlCari.Controls.Add(cmbKategori, 1, 0)
+            pnlCari.Dock = DockStyle.Fill
+            pnlCari.Location = New Point(0, 43)
+            pnlCari.Margin = New Padding(0)
+            pnlCari.Name = "pnlCari"
+            pnlCari.RowCount = 1
+            pnlCari.RowStyles.Add(New RowStyle())
+            pnlCari.Size = New Size(578, 41)
+            pnlCari.TabIndex = 1
+            ' 
+            ' txtCariBarang
+            ' 
+            txtCariBarang.Dock = DockStyle.Fill
+            txtCariBarang.Font = New Font("Segoe UI", 10.0F)
+            txtCariBarang.Location = New Point(6, 8)
+            txtCariBarang.Margin = New Padding(6, 8, 6, 8)
+            txtCariBarang.Name = "txtCariBarang"
+            txtCariBarang.Size = New Size(363, 25)
+            txtCariBarang.TabIndex = 0
+            ' 
+            ' cmbKategori
+            ' 
+            cmbKategori.Dock = DockStyle.Fill
+            cmbKategori.DropDownStyle = ComboBoxStyle.DropDownList
+            cmbKategori.Font = New Font("Segoe UI", 9.0F)
+            cmbKategori.Location = New Point(381, 8)
+            cmbKategori.Margin = New Padding(6, 8, 6, 8)
+            cmbKategori.Name = "cmbKategori"
+            cmbKategori.Size = New Size(191, 23)
+            cmbKategori.TabIndex = 1
+            ' 
+            ' dgvBarang
+            ' 
+            dgvBarang.AllowUserToAddRows = False
+            dgvBarang.AllowUserToDeleteRows = False
+            dgvBarang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            dgvBarang.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+            dgvBarang.BackgroundColor = Color.White
+            dgvBarang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+            dgvBarang.Dock = DockStyle.Fill
+            dgvBarang.Font = New Font("Segoe UI", 9.0F)
+            dgvBarang.Location = New Point(6, 90)
+            dgvBarang.Margin = New Padding(6)
+            dgvBarang.MultiSelect = False
+            dgvBarang.Name = "dgvBarang"
+            dgvBarang.ReadOnly = True
+            dgvBarang.RowHeadersVisible = False
+            dgvBarang.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            dgvBarang.Size = New Size(566, 320)
+            dgvBarang.TabIndex = 2
+            ' 
+            ' pnlProdukFooter
+            ' 
+            pnlProdukFooter.AutoSize = True
+            pnlProdukFooter.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlProdukFooter.BackColor = Color.White
+            pnlProdukFooter.ColumnCount = 1
+            pnlProdukFooter.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            pnlProdukFooter.Controls.Add(lblTerpilih, 0, 0)
+            pnlProdukFooter.Controls.Add(pnlTambah, 0, 1)
+            pnlProdukFooter.Controls.Add(lblHintStok, 0, 2)
+            pnlProdukFooter.Dock = DockStyle.Fill
+            pnlProdukFooter.Location = New Point(0, 416)
+            pnlProdukFooter.Margin = New Padding(0)
+            pnlProdukFooter.Name = "pnlProdukFooter"
+            pnlProdukFooter.RowCount = 3
+            pnlProdukFooter.RowStyles.Add(New RowStyle())
+            pnlProdukFooter.RowStyles.Add(New RowStyle())
+            pnlProdukFooter.RowStyles.Add(New RowStyle())
+            pnlProdukFooter.Size = New Size(578, 123)
+            pnlProdukFooter.TabIndex = 3
+            ' 
+            ' lblTerpilih
+            ' 
+            lblTerpilih.AutoSize = True
+            lblTerpilih.Dock = DockStyle.Fill
+            lblTerpilih.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            lblTerpilih.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblTerpilih.Location = New Point(6, 6)
+            lblTerpilih.Margin = New Padding(6)
+            lblTerpilih.Name = "lblTerpilih"
+            lblTerpilih.Padding = New Padding(0, 3, 0, 3)
+            lblTerpilih.Size = New Size(566, 25)
+            lblTerpilih.TabIndex = 0
+            lblTerpilih.Text = "Terpilih: Pupuk Urea 50 kg"
+            lblTerpilih.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' pnlTambah
+            ' 
+            pnlTambah.AutoSize = True
+            pnlTambah.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlTambah.BackColor = Color.White
+            pnlTambah.ColumnCount = 3
+            pnlTambah.ColumnStyles.Add(New ColumnStyle())
+            pnlTambah.ColumnStyles.Add(New ColumnStyle())
+            pnlTambah.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            pnlTambah.Controls.Add(lblJumlah, 0, 0)
+            pnlTambah.Controls.Add(numJumlah, 1, 0)
+            pnlTambah.Controls.Add(btnTambahKeranjang, 2, 0)
+            pnlTambah.Dock = DockStyle.Fill
+            pnlTambah.Location = New Point(0, 37)
+            pnlTambah.Margin = New Padding(0)
+            pnlTambah.Name = "pnlTambah"
+            pnlTambah.RowCount = 1
+            pnlTambah.RowStyles.Add(New RowStyle())
+            pnlTambah.Size = New Size(578, 55)
+            pnlTambah.TabIndex = 1
+            ' 
+            ' lblJumlah
+            ' 
+            lblJumlah.AutoSize = True
+            lblJumlah.Dock = DockStyle.Fill
+            lblJumlah.Font = New Font("Segoe UI", 10.0F)
+            lblJumlah.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblJumlah.Location = New Point(6, 6)
+            lblJumlah.Margin = New Padding(6)
+            lblJumlah.Name = "lblJumlah"
+            lblJumlah.Padding = New Padding(0, 3, 0, 3)
+            lblJumlah.Size = New Size(52, 43)
+            lblJumlah.TabIndex = 0
+            lblJumlah.Text = "Jumlah"
+            lblJumlah.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' numJumlah
+            ' 
+            numJumlah.Dock = DockStyle.Fill
+            numJumlah.Font = New Font("Segoe UI", 10.0F)
+            numJumlah.Location = New Point(70, 8)
+            numJumlah.Margin = New Padding(6, 8, 6, 8)
+            numJumlah.Maximum = New Decimal(New Integer() {99999, 0, 0, 0})
+            numJumlah.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
+            numJumlah.MinimumSize = New Size(64, 0)
+            numJumlah.Name = "numJumlah"
+            numJumlah.Size = New Size(120, 25)
+            numJumlah.TabIndex = 1
+            numJumlah.Value = New Decimal(New Integer() {2, 0, 0, 0})
+            ' 
+            ' btnTambahKeranjang
+            ' 
+            btnTambahKeranjang.AutoSize = True
+            btnTambahKeranjang.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            btnTambahKeranjang.BackColor = Color.FromArgb(CByte(0), CByte(137), CByte(69))
+            btnTambahKeranjang.Dock = DockStyle.Fill
+            btnTambahKeranjang.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnTambahKeranjang.FlatStyle = FlatStyle.Flat
+            btnTambahKeranjang.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            btnTambahKeranjang.ForeColor = Color.White
+            btnTambahKeranjang.Location = New Point(202, 6)
+            btnTambahKeranjang.Margin = New Padding(6)
+            btnTambahKeranjang.MinimumSize = New Size(0, 36)
+            btnTambahKeranjang.Name = "btnTambahKeranjang"
+            btnTambahKeranjang.Padding = New Padding(8, 6, 8, 6)
+            btnTambahKeranjang.Size = New Size(370, 43)
+            btnTambahKeranjang.TabIndex = 2
+            btnTambahKeranjang.Text = "Tambah ke Keranjang"
+            btnTambahKeranjang.UseMnemonic = False
+            btnTambahKeranjang.UseVisualStyleBackColor = False
+            ' 
+            ' lblHintStok
+            ' 
+            lblHintStok.AutoSize = True
+            lblHintStok.Dock = DockStyle.Fill
+            lblHintStok.Font = New Font("Segoe UI", 8.0F)
+            lblHintStok.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblHintStok.Location = New Point(6, 98)
+            lblHintStok.Margin = New Padding(6)
+            lblHintStok.Name = "lblHintStok"
+            lblHintStok.Padding = New Padding(0, 3, 0, 3)
+            lblHintStok.Size = New Size(566, 19)
+            lblHintStok.TabIndex = 2
+            lblHintStok.Text = "Jumlah pembelian tidak boleh melebihi stok."
+            lblHintStok.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' tlpKeranjang
+            ' 
+            tlpKeranjang.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            tlpKeranjang.BackColor = Color.White
+            tlpKeranjang.ColumnCount = 1
+            tlpKeranjang.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            tlpKeranjang.Controls.Add(tlpKeranjangTitle, 0, 0)
+            tlpKeranjang.Controls.Add(lblJenisBarang, 0, 1)
+            tlpKeranjang.Controls.Add(dgvKeranjang, 0, 2)
+            tlpKeranjang.Controls.Add(pnlAksiKeranjang, 0, 3)
+            tlpKeranjang.Controls.Add(pnlUnit, 0, 4)
+            tlpKeranjang.Controls.Add(pnlTotal, 0, 5)
+            tlpKeranjang.Controls.Add(pnlFooterKeranjang, 0, 6)
+            tlpKeranjang.Dock = DockStyle.Fill
+            tlpKeranjang.Location = New Point(578, 0)
+            tlpKeranjang.Margin = New Padding(0)
+            tlpKeranjang.Name = "tlpKeranjang"
+            tlpKeranjang.RowCount = 7
+            tlpKeranjang.RowStyles.Add(New RowStyle())
+            tlpKeranjang.RowStyles.Add(New RowStyle())
+            tlpKeranjang.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            tlpKeranjang.RowStyles.Add(New RowStyle())
+            tlpKeranjang.RowStyles.Add(New RowStyle())
+            tlpKeranjang.RowStyles.Add(New RowStyle())
+            tlpKeranjang.RowStyles.Add(New RowStyle())
+            tlpKeranjang.Size = New Size(474, 539)
+            tlpKeranjang.TabIndex = 1
+            ' 
+            ' tlpKeranjangTitle
+            ' 
+            tlpKeranjangTitle.AutoSize = True
+            tlpKeranjangTitle.BackColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            tlpKeranjangTitle.Dock = DockStyle.Fill
+            tlpKeranjangTitle.Font = New Font("Segoe UI", 13.0F, FontStyle.Bold)
+            tlpKeranjangTitle.ForeColor = Color.White
+            tlpKeranjangTitle.Location = New Point(6, 6)
+            tlpKeranjangTitle.Margin = New Padding(6)
+            tlpKeranjangTitle.Name = "tlpKeranjangTitle"
+            tlpKeranjangTitle.Padding = New Padding(0, 3, 0, 3)
+            tlpKeranjangTitle.Size = New Size(462, 31)
+            tlpKeranjangTitle.TabIndex = 0
+            tlpKeranjangTitle.Text = "Keranjang"
+            tlpKeranjangTitle.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' lblJenisBarang
+            ' 
+            lblJenisBarang.AutoSize = True
+            lblJenisBarang.Dock = DockStyle.Fill
+            lblJenisBarang.Font = New Font("Segoe UI", 9.0F)
+            lblJenisBarang.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblJenisBarang.Location = New Point(6, 49)
+            lblJenisBarang.Margin = New Padding(6)
+            lblJenisBarang.Name = "lblJenisBarang"
+            lblJenisBarang.Padding = New Padding(0, 3, 0, 3)
+            lblJenisBarang.Size = New Size(462, 21)
+            lblJenisBarang.TabIndex = 1
+            lblJenisBarang.Text = "3 jenis barang"
+            lblJenisBarang.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' dgvKeranjang
+            ' 
+            dgvKeranjang.AllowUserToAddRows = False
+            dgvKeranjang.AllowUserToDeleteRows = False
+            dgvKeranjang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            dgvKeranjang.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+            dgvKeranjang.BackgroundColor = Color.White
+            dgvKeranjang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+            dgvKeranjang.Dock = DockStyle.Fill
+            dgvKeranjang.Font = New Font("Segoe UI", 9.0F)
+            dgvKeranjang.Location = New Point(6, 82)
+            dgvKeranjang.Margin = New Padding(6)
+            dgvKeranjang.MultiSelect = False
+            dgvKeranjang.Name = "dgvKeranjang"
+            dgvKeranjang.ReadOnly = True
+            dgvKeranjang.RowHeadersVisible = False
+            dgvKeranjang.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            dgvKeranjang.Size = New Size(462, 249)
+            dgvKeranjang.TabIndex = 2
+            ' 
+            ' pnlAksiKeranjang
+            ' 
+            pnlAksiKeranjang.AutoSize = True
+            pnlAksiKeranjang.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlAksiKeranjang.BackColor = Color.White
+            pnlAksiKeranjang.ColumnCount = 2
+            pnlAksiKeranjang.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50.0F))
+            pnlAksiKeranjang.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50.0F))
+            pnlAksiKeranjang.Controls.Add(btnUbahJumlah, 0, 0)
+            pnlAksiKeranjang.Controls.Add(btnHapusItem, 1, 0)
+            pnlAksiKeranjang.Dock = DockStyle.Fill
+            pnlAksiKeranjang.Location = New Point(0, 337)
+            pnlAksiKeranjang.Margin = New Padding(0)
+            pnlAksiKeranjang.Name = "pnlAksiKeranjang"
+            pnlAksiKeranjang.RowCount = 1
+            pnlAksiKeranjang.RowStyles.Add(New RowStyle())
+            pnlAksiKeranjang.Size = New Size(474, 55)
+            pnlAksiKeranjang.TabIndex = 3
+            ' 
+            ' btnUbahJumlah
+            ' 
+            btnUbahJumlah.AutoSize = True
+            btnUbahJumlah.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            btnUbahJumlah.BackColor = Color.White
+            btnUbahJumlah.Dock = DockStyle.Fill
+            btnUbahJumlah.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnUbahJumlah.FlatStyle = FlatStyle.Flat
+            btnUbahJumlah.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            btnUbahJumlah.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnUbahJumlah.Location = New Point(6, 6)
+            btnUbahJumlah.Margin = New Padding(6)
+            btnUbahJumlah.MinimumSize = New Size(0, 36)
+            btnUbahJumlah.Name = "btnUbahJumlah"
+            btnUbahJumlah.Padding = New Padding(8, 6, 8, 6)
+            btnUbahJumlah.Size = New Size(225, 43)
+            btnUbahJumlah.TabIndex = 0
+            btnUbahJumlah.Text = "Ubah Jumlah"
+            btnUbahJumlah.UseMnemonic = False
+            btnUbahJumlah.UseVisualStyleBackColor = False
+            ' 
+            ' btnHapusItem
+            ' 
+            btnHapusItem.AutoSize = True
+            btnHapusItem.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            btnHapusItem.BackColor = Color.White
+            btnHapusItem.Dock = DockStyle.Fill
+            btnHapusItem.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnHapusItem.FlatStyle = FlatStyle.Flat
+            btnHapusItem.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            btnHapusItem.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnHapusItem.Location = New Point(243, 6)
+            btnHapusItem.Margin = New Padding(6)
+            btnHapusItem.MinimumSize = New Size(0, 36)
+            btnHapusItem.Name = "btnHapusItem"
+            btnHapusItem.Padding = New Padding(8, 6, 8, 6)
+            btnHapusItem.Size = New Size(225, 43)
+            btnHapusItem.TabIndex = 1
+            btnHapusItem.Text = "Hapus Item"
+            btnHapusItem.UseMnemonic = False
+            btnHapusItem.UseVisualStyleBackColor = False
+            ' 
+            ' pnlUnit
+            ' 
+            pnlUnit.AutoSize = True
+            pnlUnit.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlUnit.BackColor = Color.White
+            pnlUnit.ColumnCount = 2
+            pnlUnit.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 75.0F))
+            pnlUnit.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
+            pnlUnit.Controls.Add(lblTotalBarangCaption, 0, 0)
+            pnlUnit.Controls.Add(lblTotalBarang, 1, 0)
+            pnlUnit.Dock = DockStyle.Fill
+            pnlUnit.Location = New Point(0, 392)
+            pnlUnit.Margin = New Padding(0)
+            pnlUnit.Name = "pnlUnit"
+            pnlUnit.RowCount = 1
+            pnlUnit.RowStyles.Add(New RowStyle())
+            pnlUnit.Size = New Size(474, 37)
+            pnlUnit.TabIndex = 4
+            ' 
+            ' lblTotalBarangCaption
+            ' 
+            lblTotalBarangCaption.AutoSize = True
+            lblTotalBarangCaption.Dock = DockStyle.Fill
+            lblTotalBarangCaption.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            lblTotalBarangCaption.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblTotalBarangCaption.Location = New Point(6, 6)
+            lblTotalBarangCaption.Margin = New Padding(6)
+            lblTotalBarangCaption.Name = "lblTotalBarangCaption"
+            lblTotalBarangCaption.Padding = New Padding(0, 3, 0, 3)
+            lblTotalBarangCaption.Size = New Size(343, 25)
+            lblTotalBarangCaption.TabIndex = 0
+            lblTotalBarangCaption.Text = "Total Barang"
+            lblTotalBarangCaption.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' lblTotalBarang
+            ' 
+            lblTotalBarang.AutoSize = True
+            lblTotalBarang.Dock = DockStyle.Fill
+            lblTotalBarang.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            lblTotalBarang.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblTotalBarang.Location = New Point(361, 6)
+            lblTotalBarang.Margin = New Padding(6)
+            lblTotalBarang.Name = "lblTotalBarang"
+            lblTotalBarang.Padding = New Padding(0, 3, 0, 3)
+            lblTotalBarang.Size = New Size(107, 25)
+            lblTotalBarang.TabIndex = 1
+            lblTotalBarang.Text = "4"
+            lblTotalBarang.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' pnlTotal
+            ' 
+            pnlTotal.AutoSize = True
+            pnlTotal.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlTotal.BackColor = Color.FromArgb(CByte(241), CByte(247), CByte(245))
+            pnlTotal.ColumnCount = 2
+            pnlTotal.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 40.0F))
+            pnlTotal.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 60.0F))
+            pnlTotal.Controls.Add(pnlTotalCaption, 0, 0)
+            pnlTotal.Controls.Add(lblTotalBelanja, 1, 0)
+            pnlTotal.Dock = DockStyle.Fill
+            pnlTotal.Location = New Point(0, 429)
+            pnlTotal.Margin = New Padding(0)
+            pnlTotal.Name = "pnlTotal"
+            pnlTotal.RowCount = 1
+            pnlTotal.RowStyles.Add(New RowStyle())
+            pnlTotal.Size = New Size(474, 55)
+            pnlTotal.TabIndex = 5
+            ' 
+            ' pnlTotalCaption
+            ' 
+            pnlTotalCaption.AutoSize = True
+            pnlTotalCaption.Dock = DockStyle.Fill
+            pnlTotalCaption.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
+            pnlTotalCaption.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            pnlTotalCaption.Location = New Point(6, 6)
+            pnlTotalCaption.Margin = New Padding(6)
+            pnlTotalCaption.Name = "pnlTotalCaption"
+            pnlTotalCaption.Padding = New Padding(0, 3, 0, 3)
+            pnlTotalCaption.Size = New Size(177, 43)
+            pnlTotalCaption.TabIndex = 0
+            pnlTotalCaption.Text = "Total Belanja"
+            pnlTotalCaption.TextAlign = ContentAlignment.MiddleLeft
+            ' 
+            ' lblTotalBelanja
+            ' 
+            lblTotalBelanja.AutoSize = True
+            lblTotalBelanja.Dock = DockStyle.Fill
+            lblTotalBelanja.Font = New Font("Segoe UI", 20.0F, FontStyle.Bold)
+            lblTotalBelanja.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            lblTotalBelanja.Location = New Point(195, 6)
+            lblTotalBelanja.Margin = New Padding(6)
+            lblTotalBelanja.Name = "lblTotalBelanja"
+            lblTotalBelanja.Padding = New Padding(0, 3, 0, 3)
+            lblTotalBelanja.Size = New Size(273, 43)
+            lblTotalBelanja.TabIndex = 1
+            lblTotalBelanja.Text = "Rp755.000"
+            lblTotalBelanja.TextAlign = ContentAlignment.MiddleRight
+            ' 
+            ' pnlFooterKeranjang
+            ' 
+            pnlFooterKeranjang.AutoSize = True
+            pnlFooterKeranjang.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            pnlFooterKeranjang.BackColor = Color.White
+            pnlFooterKeranjang.ColumnCount = 2
+            pnlFooterKeranjang.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 30.0F))
+            pnlFooterKeranjang.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 70.0F))
+            pnlFooterKeranjang.Controls.Add(btnKosongkan, 0, 0)
+            pnlFooterKeranjang.Controls.Add(btnCheckout, 1, 0)
+            pnlFooterKeranjang.Dock = DockStyle.Fill
+            pnlFooterKeranjang.Location = New Point(0, 484)
+            pnlFooterKeranjang.Margin = New Padding(0)
+            pnlFooterKeranjang.Name = "pnlFooterKeranjang"
+            pnlFooterKeranjang.RowCount = 1
+            pnlFooterKeranjang.RowStyles.Add(New RowStyle())
+            pnlFooterKeranjang.Size = New Size(474, 55)
+            pnlFooterKeranjang.TabIndex = 6
+            ' 
+            ' btnKosongkan
+            ' 
+            btnKosongkan.AutoSize = True
+            btnKosongkan.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            btnKosongkan.BackColor = Color.White
+            btnKosongkan.Dock = DockStyle.Fill
+            btnKosongkan.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnKosongkan.FlatStyle = FlatStyle.Flat
+            btnKosongkan.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            btnKosongkan.ForeColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnKosongkan.Location = New Point(6, 6)
+            btnKosongkan.Margin = New Padding(6)
+            btnKosongkan.MinimumSize = New Size(0, 36)
+            btnKosongkan.Name = "btnKosongkan"
+            btnKosongkan.Padding = New Padding(8, 6, 8, 6)
+            btnKosongkan.Size = New Size(130, 43)
+            btnKosongkan.TabIndex = 0
+            btnKosongkan.Text = "Kosongkan"
+            btnKosongkan.UseMnemonic = False
+            btnKosongkan.UseVisualStyleBackColor = False
+            ' 
+            ' btnCheckout
+            ' 
+            btnCheckout.AutoSize = True
+            btnCheckout.AutoSizeMode = AutoSizeMode.GrowAndShrink
+            btnCheckout.BackColor = Color.FromArgb(CByte(0), CByte(137), CByte(69))
+            btnCheckout.Dock = DockStyle.Fill
+            btnCheckout.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(77), CByte(54))
+            btnCheckout.FlatStyle = FlatStyle.Flat
+            btnCheckout.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+            btnCheckout.ForeColor = Color.White
+            btnCheckout.Location = New Point(148, 6)
+            btnCheckout.Margin = New Padding(6)
+            btnCheckout.MinimumSize = New Size(0, 36)
+            btnCheckout.Name = "btnCheckout"
+            btnCheckout.Padding = New Padding(8, 6, 8, 6)
+            btnCheckout.Size = New Size(320, 43)
+            btnCheckout.TabIndex = 1
+            btnCheckout.Text = "Lanjut Pembayaran"
+            btnCheckout.UseMnemonic = False
+            btnCheckout.UseVisualStyleBackColor = False
+            ' 
+            ' pnlSidebar
+            ' 
+            pnlSidebar.Controls.Add(btnKeluar)
+            pnlSidebar.Controls.Add(btnMenuRiwayat)
+            pnlSidebar.Location = New Point(3, 3)
+            pnlSidebar.Name = "pnlSidebar"
+            pnlSidebar.Size = New Size(222, 533)
+            pnlSidebar.TabIndex = 2
+            ' 
+            ' btnKeluar
+            ' 
+            btnKeluar.BackColor = Color.Red
+            btnKeluar.Dock = DockStyle.Bottom
+            btnKeluar.Font = New Font("Segoe UI", 10.0F)
+            btnKeluar.ForeColor = Color.White
+            btnKeluar.Location = New Point(0, 481)
+            btnKeluar.Name = "btnKeluar"
+            btnKeluar.Size = New Size(222, 52)
+            btnKeluar.TabIndex = 1
+            btnKeluar.Text = "Keluar"
+            btnKeluar.UseVisualStyleBackColor = False
+            ' 
+            ' btnMenuRiwayat
+            ' 
+            btnMenuRiwayat.BackColor = Color.FromArgb(CByte(0), CByte(137), CByte(69))
+            btnMenuRiwayat.Dock = DockStyle.Top
+            btnMenuRiwayat.Font = New Font("Segoe UI", 10.0F)
+            btnMenuRiwayat.ForeColor = Color.White
+            btnMenuRiwayat.Location = New Point(0, 0)
+            btnMenuRiwayat.Name = "btnMenuRiwayat"
+            btnMenuRiwayat.Size = New Size(222, 54)
+            btnMenuRiwayat.TabIndex = 0
+            btnMenuRiwayat.Text = vbTab & "Riwayat Penjualan"
+            btnMenuRiwayat.UseVisualStyleBackColor = False
+            ' 
+            ' FrmUtamaKasir
+            ' 
+            AutoScaleDimensions = New SizeF(96.0F, 96.0F)
+            AutoScaleMode = AutoScaleMode.Dpi
+            ClientSize = New Size(1280, 760)
+            Controls.Add(tlpRoot)
+            Font = New Font("Segoe UI", 9.0F)
+            MinimumSize = New Size(800, 500)
+            Name = "FrmUtamaKasir"
+            StartPosition = FormStartPosition.CenterScreen
+            Text = "Form Utama Kasir - Toko Pertanian"
+            WindowState = FormWindowState.Maximized
+            tlpRoot.ResumeLayout(False)
+            tlpRoot.PerformLayout()
+            pnlAppHeader.ResumeLayout(False)
+            pnlAppHeader.PerformLayout()
+            pnlTitle.ResumeLayout(False)
+            pnlTitle.PerformLayout()
+            pnlStatus.ResumeLayout(False)
+            pnlStatus.PerformLayout()
+            pnlInfo.ResumeLayout(False)
+            pnlInfo.PerformLayout()
+            tlpArea.ResumeLayout(False)
+            tlpMain.ResumeLayout(False)
+            tlpProduk.ResumeLayout(False)
+            tlpProduk.PerformLayout()
+            pnlCari.ResumeLayout(False)
+            pnlCari.PerformLayout()
+            CType(dgvBarang, System.ComponentModel.ISupportInitialize).EndInit()
+            pnlProdukFooter.ResumeLayout(False)
+            pnlProdukFooter.PerformLayout()
+            pnlTambah.ResumeLayout(False)
+            pnlTambah.PerformLayout()
+            CType(numJumlah, System.ComponentModel.ISupportInitialize).EndInit()
+            tlpKeranjang.ResumeLayout(False)
+            tlpKeranjang.PerformLayout()
+            CType(dgvKeranjang, System.ComponentModel.ISupportInitialize).EndInit()
+            pnlAksiKeranjang.ResumeLayout(False)
+            pnlAksiKeranjang.PerformLayout()
+            pnlUnit.ResumeLayout(False)
+            pnlUnit.PerformLayout()
+            pnlTotal.ResumeLayout(False)
+            pnlTotal.PerformLayout()
+            pnlFooterKeranjang.ResumeLayout(False)
+            pnlFooterKeranjang.PerformLayout()
+            pnlSidebar.ResumeLayout(False)
+            ResumeLayout(False)
+        End Sub
 
-    End Sub
-
-    Friend WithEvents pnlHeader As Panel
-    Friend WithEvents lblNamaAplikasi As Label
-    Friend WithEvents btnLogout As Button
-    Friend WithEvents lblNamaKasir As Label
-    Friend WithEvents splitUtama As SplitContainer
-    Friend WithEvents dgvBarang As DataGridView
-    Friend WithEvents pnlFilterBarang As Panel
-    Friend WithEvents txtCariBarang As TextBox
-    Friend WithEvents lblCariBarang As Label
-    Friend WithEvents lblKategori As Label
-    Friend WithEvents cmbKategori As ComboBox
-    Friend WithEvents KodeBarang As DataGridViewTextBoxColumn
-    Friend WithEvents NamaBarang As DataGridViewTextBoxColumn
-    Friend WithEvents Kategori As DataGridViewTextBoxColumn
-    Friend WithEvents Satuan As DataGridViewTextBoxColumn
-    Friend WithEvents HargaJual As DataGridViewTextBoxColumn
-    Friend WithEvents Stok As DataGridViewTextBoxColumn
-    Friend WithEvents pnlHeaderKeranjang As Panel
-    Friend WithEvents lblHeaderKeranjang As Label
-    Friend WithEvents dgvKeranjang As DataGridView
-    Friend WithEvents KeranjangKodeBarang As DataGridViewTextBoxColumn
-    Friend WithEvents KeranjangNamaBarang As DataGridViewTextBoxColumn
-    Friend WithEvents KeranjangJumlah As DataGridViewTextBoxColumn
-    Friend WithEvents KeranjangHarga As DataGridViewTextBoxColumn
-    Friend WithEvents KeranjangSubtotal As DataGridViewTextBoxColumn
-    Friend WithEvents KeranjangHapus As DataGridViewButtonColumn
-    Friend WithEvents pnlPembayaran As Panel
-    Friend WithEvents lblTotalBelanja As Label
-    Friend WithEvents lblUangBayar As Label
-    Friend WithEvents lblKembalian As Label
-    Friend WithEvents lblNominalTotalBelanja As Label
-    Friend WithEvents txtUangBayar As TextBox
-    Friend WithEvents lblNominalKembalian As Label
-    Friend WithEvents TableLayoutPanel1 As TableLayoutPanel
-    Friend WithEvents btnBayar As Button
-    Friend WithEvents lblMetodePembayaran As Label
-    Friend WithEvents cmbMetodePembayaran As ComboBox
-End Class
+        Friend WithEvents tlpRoot As TableLayoutPanel
+        Friend WithEvents pnlAppHeader As TableLayoutPanel
+        Friend WithEvents lblLogo As Label
+        Friend WithEvents lblBrand As Label
+        Friend WithEvents lblUser As Label
+        Friend WithEvents pnlTitle As TableLayoutPanel
+        Friend WithEvents lblTitle As Label
+        Friend WithEvents lblSubtitle As Label
+        Friend WithEvents pnlStatus As TableLayoutPanel
+        Friend WithEvents lblStatus As Label
+        Friend WithEvents lblNamaForm As Label
+        Friend WithEvents pnlInfo As TableLayoutPanel
+        Friend WithEvents lblNoNota As Label
+        Friend WithEvents txtNoNota As TextBox
+        Friend WithEvents lblTanggal As Label
+        Friend WithEvents txtTanggal As TextBox
+        Friend WithEvents lblKasir As Label
+        Friend WithEvents txtKasir As TextBox
+        Friend WithEvents tlpArea As TableLayoutPanel
+        Friend WithEvents tlpMain As TableLayoutPanel
+        Friend WithEvents tlpProduk As TableLayoutPanel
+        Friend WithEvents tlpProdukTitle As Label
+        Friend WithEvents pnlCari As TableLayoutPanel
+        Friend WithEvents txtCariBarang As TextBox
+        Friend WithEvents cmbKategori As ComboBox
+        Friend WithEvents dgvBarang As DataGridView
+        Friend WithEvents colKode As DataGridViewTextBoxColumn
+        Friend WithEvents colNama As DataGridViewTextBoxColumn
+        Friend WithEvents colSatuan As DataGridViewTextBoxColumn
+        Friend WithEvents colHarga As DataGridViewTextBoxColumn
+        Friend WithEvents colStok As DataGridViewTextBoxColumn
+        Friend WithEvents pnlProdukFooter As TableLayoutPanel
+        Friend WithEvents lblTerpilih As Label
+        Friend WithEvents pnlTambah As TableLayoutPanel
+        Friend WithEvents lblJumlah As Label
+        Friend WithEvents numJumlah As NumericUpDown
+        Friend WithEvents btnTambahKeranjang As Button
+        Friend WithEvents lblHintStok As Label
+        Friend WithEvents tlpKeranjang As TableLayoutPanel
+        Friend WithEvents tlpKeranjangTitle As Label
+        Friend WithEvents lblJenisBarang As Label
+        Friend WithEvents dgvKeranjang As DataGridView
+        Friend WithEvents colCartBarang As DataGridViewTextBoxColumn
+        Friend WithEvents colCartJumlah As DataGridViewTextBoxColumn
+        Friend WithEvents colCartHarga As DataGridViewTextBoxColumn
+        Friend WithEvents colCartSubtotal As DataGridViewTextBoxColumn
+        Friend WithEvents pnlAksiKeranjang As TableLayoutPanel
+        Friend WithEvents btnUbahJumlah As Button
+        Friend WithEvents btnHapusItem As Button
+        Friend WithEvents pnlUnit As TableLayoutPanel
+        Friend WithEvents lblTotalBarangCaption As Label
+        Friend WithEvents lblTotalBarang As Label
+        Friend WithEvents pnlTotal As TableLayoutPanel
+        Friend WithEvents pnlTotalCaption As Label
+        Friend WithEvents lblTotalBelanja As Label
+        Friend WithEvents pnlFooterKeranjang As TableLayoutPanel
+        Friend WithEvents btnKosongkan As Button
+        Friend WithEvents btnCheckout As Button
+        Friend WithEvents pnlSidebar As Panel
+        Friend WithEvents btnMenuRiwayat As Button
+        Friend WithEvents btnKeluar As Button
+    End Class
+End Namespace

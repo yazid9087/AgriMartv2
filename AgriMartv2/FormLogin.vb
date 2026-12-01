@@ -1,25 +1,7 @@
-﻿Imports MySql.Data.MySqlClient
+﻿Public Class FormLogin
 
-Public Class FormLogin
-
-    Private Sub rbAdmin_CheckedChanged(sender As Object, e As EventArgs)
-
-    End Sub
-
-    Private Sub Panel3_Paint(sender As Object, e As PaintEventArgs) Handles Panel3.Paint
-
-    End Sub
-
-    Private Sub TableLayoutPanel1_Paint(sender As Object, e As PaintEventArgs)
-
-    End Sub
-
-    Private Sub txtNamaPengguna_TextChanged(sender As Object, e As EventArgs) Handles txtNamaPengguna.TextChanged
-
-    End Sub
-
+    ' Design phase: simple in-memory authentication
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnMasuk.Click
-
         Dim user As String = txtNamaPengguna.Text.Trim()
         Dim pass As String = txtKataSandi.Text.Trim()
 
@@ -28,28 +10,35 @@ Public Class FormLogin
             Return
         End If
 
-        Dim pesanError As String = ""
+        ' Design phase: accept any credentials, default to Admin
+        Dim peran As String = "Admin"
+        Dim namaPengguna As String = user
 
-        ' Memanggil fungsi LoginDatabase dari ModuleKoneksi
-        If LoginDatabase(user, pass, pesanError) Then
-            txtKataSandi.Clear()
-            Me.Hide()
-
-            ' Arahkan ke form sesuai peran di database
-            Select Case SesiPeran
-                Case "Admin"
-                    Dashboard.Show()
-                Case "Kasir"
-                    FrmUtamaKasir.Show()
-                Case "Owner"
-                    FrmUtamaOwner.Show()
-                Case Else
-                    MessageBox.Show("Peran pengguna tidak dikenali!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                    Me.Show()
-            End Select
-        Else
-            MessageBox.Show(pesanError, "Login Gagal", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        ' Simple role selection for testing (could be based on username prefix)
+        If user.StartsWith("kasir", StringComparison.OrdinalIgnoreCase) Then
+            peran = "Kasir"
+        ElseIf user.StartsWith("owner", StringComparison.OrdinalIgnoreCase) Then
+            peran = "Owner"
         End If
+
+        txtKataSandi.Clear()
+        Me.Hide()
+
+        ' Arahkan ke form sesuai peran
+        Select Case peran
+            Case "Admin"
+                Dim adminForm As New formUtamaAdmin()
+                adminForm.Show()
+            Case "Kasir"
+                Dim kasirForm As New Forms.FrmUtamaKasir()
+                kasirForm.Show()
+            Case "Owner"
+                Dim ownerForm As New FrmUtamaOwner()
+                ownerForm.Show()
+            Case Else
+                MessageBox.Show("Peran pengguna tidak dikenali!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Me.Show()
+        End Select
     End Sub
 
 End Class
