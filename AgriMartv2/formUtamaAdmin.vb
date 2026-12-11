@@ -2,8 +2,18 @@
 Imports System.Drawing
 Imports System.Drawing.Drawing2D
 Imports System.Windows.Forms
+Imports System.Windows.Forms.DataVisualization.Charting
+Imports System.IO
+Imports System.Threading
+Imports System.Threading.Tasks
+Imports CrystalDecisions.CrystalReports.Engine
+Imports CrystalDecisions.Shared
+Imports CrystalDecisions.ReportSource
+Imports MySql.Data.MySqlClient
 
 Public Class formUtamaAdmin
+
+#Region "Fields & State"
 
     ' Status filter state
     Private _currentStatusFilter As String = "Semua"
@@ -15,27 +25,318 @@ Public Class formUtamaAdmin
     ' In-memory DataTable for Barang Masuk combo box (design phase)
     Private _dtBarangMasuk As DataTable = Nothing
 
+    ' Dashboard chart state
+    Private _topProdukPeriod As Integer = 30 ' Default 30 days
+    Private _trenTransaksiYear As Integer = DateTime.Now.Year
+
+    ' Cancellation tokens for async chart loading (stale-result prevention)
+    Private _kondisiStokCts As CancellationTokenSource
+    Private _topProdukCts As CancellationTokenSource
+    Private _trenTransaksiCts As CancellationTokenSource
+
+#End Region
+
+#Region "Form Lifecycle"
+
     Private Sub formUtamaAdmin_Load(
         sender As Object,
         e As EventArgs
     ) Handles MyBase.Load
 
-        ' Initialize Data Barang UI
+        ' Ensure session is loaded
+        If String.IsNullOrWhiteSpace(Database.SesiNamaPengguna) Then
+            Database.MuatInfoPenggunaAktif()
+        End If
+
+        ' Initialize UI components
         InitializeDataBarangUI()
-
-        ' Initialize Barang Masuk UI
         InitializeBarangMasukUI()
+        InitializeDashboardCharts()
 
-        ' Populate Dashboard on initial load
-        RefreshDashboard()
-
-        TampilkanPanel(
-            pnlDashboard,
-            btnDashboard,
-            "Dashboard"
-        )
+        ' Show default panel
+        TampilkanPanel(pnlDashboard, btnDashboard, "Dashboard")
 
     End Sub
+
+    Private Sub formUtamaAdmin_Shown(
+        sender As Object,
+        e As EventArgs
+    ) Handles MyBase.Shown
+
+        ' Chart controls need handle created (form shown) before rendering
+        LoadAllDashboardCharts()
+
+    End Sub
+
+#End Region
+
+#Region "Dashboard Initialization"
+
+    Private Sub InitializeDashboardCharts()
+        ConfigureChartKondisiStok()
+        ConfigureChartTopProduk()
+        ConfigureChartTrenTransaksi()
+        ConfigureDashboardComboBoxes()
+    End Sub
+
+    Private Sub ConfigureChartKondisiStok()
+        If chartKondisiStok Is Nothing Then Return
+
+        chartKondisiStok.Series.Clear()
+        chartKondisiStok.ChartAreas.Clear()
+        chartKondisiStok.Titles.Clear()
+        chartKondisiStok.Legends.Clear()
+
+        Dim ca As New ChartArea("KondisiArea") With {.BackColor = Color.White}
+        ca.AxisX.LabelStyle.Font = New Font("Segoe UI", 9)
+        ca.AxisX.MajorGrid.Enabled = False
+        ca.AxisX.LineColor = Color.FromArgb(207, 219, 211)
+        ca.AxisX.Title = ""
+        ca.AxisY.LabelStyle.Font = New Font("Segoe UI", 9)
+        ca.AxisY.MajorGrid.LineColor = Color.FromArgb(237, 242, 238)
+        ca.AxisY.LineColor = Color.FromArgb(207, 219, 211)
+        ca.AxisY.Title = "Jumlah Jenis Barang"
+        ca.AxisY.TitleFont = New Font("Segoe UI", 9, FontStyle.Bold)
+        ca.AxisY.TitleForeColor = Color.FromArgb(23, 82, 44)
+        ca.AxisY.Minimum = 0
+        ca.AxisY.IsMarginVisible = True
+        chartKondisiStok.ChartAreas.Add(ca)
+
+        Dim series As New Series("KondisiStok") With {
+            .ChartType = SeriesChartType.Column,
+            .ChartArea = "KondisiArea",
+            .IsValueShownAsLabel = True,
+            .LabelFormat = "N0",
+            .LabelForeColor = Color.FromArgb(23, 82, 44),
+            .Font = New Font("Segoe UI", 10, FontStyle.Bold),
+            .LabelAngle = 0
+        }
+        series.SmartLabelStyle.Enabled = False
+        series("PointWidth") = "0.55"
+        chartKondisiStok.Series.Add(series)
+
+        Dim title As New Title("Kondisi Stok Barang", Docking.Top, New Font("Segoe UI", 11, FontStyle.Bold), Color.FromArgb(23, 82, 44)) With {
+            .Name = "MainTitle",
+            .Alignment = ContentAlignment.TopLeft
+        }
+        chartKondisiStok.Titles.Add(title)
+    End Sub
+
+    Private Sub ConfigureChartTopProduk()
+        If chartTopProduk Is Nothing Then Return
+
+        chartTopProduk.Series.Clear()
+        chartTopProduk.ChartAreas.Clear()
+        chartTopProduk.Titles.Clear()
+        chartTopProduk.Legends.Clear()
+
+        Dim ca As New ChartArea("TopProdukArea") With {.BackColor = Color.White}
+        ca.AxisX.LabelStyle.Font = New Font("Segoe UI", 9)
+        ca.AxisX.MajorGrid.Enabled = False
+        ca.AxisX.LineColor = Color.FromArgb(207, 219, 211)
+        ca.AxisX.Interval = 1
+        ca.AxisX.IsReversed = True
+        ca.AxisX.IsMarginVisible = True
+        ca.AxisY.LabelStyle.Font = New Font("Segoe UI", 9)
+        ca.AxisY.MajorGrid.LineColor = Color.FromArgb(237, 242, 238)
+        ca.AxisY.LineColor = Color.FromArgb(207, 219, 211)
+        ca.AxisY.Title = "Jumlah Nota"
+        ca.AxisY.TitleFont = New Font("Segoe UI", 9, FontStyle.Bold)
+        ca.AxisY.TitleForeColor = Color.FromArgb(23, 82, 44)
+        ca.AxisY.Minimum = 0
+        ca.AxisY.IsMarginVisible = True
+        chartTopProduk.ChartAreas.Add(ca)
+
+        Dim series As New Series("TopProduk") With {
+            .ChartType = SeriesChartType.Bar,
+            .ChartArea = "TopProdukArea",
+            .IsValueShownAsLabel = True,
+            .LabelFormat = "N0",
+            .LabelForeColor = Color.FromArgb(23, 82, 44),
+            .Font = New Font("Segoe UI", 10, FontStyle.Bold),
+            .LabelAngle = 0
+        }
+        series.SmartLabelStyle.Enabled = False
+        series("PointWidth") = "0.55"
+        chartTopProduk.Series.Add(series)
+
+        Dim title As New Title("5 Produk Paling Sering Dibeli (30 hari terakhir)", Docking.Top, New Font("Segoe UI", 11, FontStyle.Bold), Color.FromArgb(23, 82, 44)) With {
+            .Name = "MainTitle",
+            .Alignment = ContentAlignment.TopLeft
+        }
+        chartTopProduk.Titles.Add(title)
+    End Sub
+
+    Private Sub ConfigureChartTrenTransaksi()
+        If chartTrenTransaksi Is Nothing Then Return
+
+        chartTrenTransaksi.Series.Clear()
+        chartTrenTransaksi.ChartAreas.Clear()
+        chartTrenTransaksi.Titles.Clear()
+        chartTrenTransaksi.Legends.Clear()
+
+        Dim ca As New ChartArea("TrenArea") With {.BackColor = Color.White}
+        ca.AxisX.LabelStyle.Font = New Font("Segoe UI", 9)
+        ca.AxisX.MajorGrid.Enabled = False
+        ca.AxisX.LineColor = Color.FromArgb(207, 219, 211)
+        ca.AxisX.Interval = 1
+        ca.AxisX.Minimum = 0.5
+        ca.AxisX.Maximum = 12.5
+        ca.AxisX.IsMarginVisible = False
+        ca.AxisY.LabelStyle.Font = New Font("Segoe UI", 9)
+        ca.AxisY.MajorGrid.LineColor = Color.FromArgb(237, 242, 238)
+        ca.AxisY.LineColor = Color.FromArgb(207, 219, 211)
+        ca.AxisY.Title = "Jumlah Transaksi"
+        ca.AxisY.TitleFont = New Font("Segoe UI", 9, FontStyle.Bold)
+        ca.AxisY.TitleForeColor = Color.FromArgb(23, 82, 44)
+        ca.AxisY.Minimum = 0
+        ca.AxisY.IsMarginVisible = True
+
+        Dim bulanLabels = {"Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"}
+        ca.AxisX.CustomLabels.Clear()
+        For m = 1 To 12
+            ca.AxisX.CustomLabels.Add(m - 0.5, m + 0.5, bulanLabels(m - 1))
+        Next
+
+        chartTrenTransaksi.ChartAreas.Add(ca)
+
+        Dim series As New Series("TrenTransaksi") With {
+            .ChartType = SeriesChartType.Line,
+            .ChartArea = "TrenArea",
+            .BorderWidth = 3,
+            .Color = Color.FromArgb(23, 82, 44),
+            .MarkerStyle = MarkerStyle.Circle,
+            .MarkerSize = 8,
+            .MarkerColor = Color.FromArgb(23, 82, 44),
+            .MarkerBorderColor = Color.White,
+            .MarkerBorderWidth = 2,
+            .IsValueShownAsLabel = True,
+            .LabelFormat = "N0",
+            .LabelForeColor = Color.FromArgb(23, 82, 44),
+            .Font = New Font("Segoe UI", 9, FontStyle.Bold)
+        }
+        series.SmartLabelStyle.Enabled = False
+        chartTrenTransaksi.Series.Add(series)
+
+        Dim title As New Title($"Tren Transaksi {_trenTransaksiYear}", Docking.Top, New Font("Segoe UI", 11, FontStyle.Bold), Color.FromArgb(23, 82, 44)) With {
+            .Name = "MainTitle",
+            .Alignment = ContentAlignment.TopLeft
+        }
+        chartTrenTransaksi.Titles.Add(title)
+    End Sub
+
+    Private Sub ConfigureDashboardComboBoxes()
+        ' cmbTopProdukPeriod - for chartTopProduk
+        If cmbTopProdukPeriod IsNot Nothing Then
+            RemoveHandler cmbTopProdukPeriod.SelectedIndexChanged, AddressOf cmbTopProdukPeriod_SelectedIndexChanged
+            cmbTopProdukPeriod.Items.Clear()
+            cmbTopProdukPeriod.Items.AddRange({"7 hari terakhir", "30 hari terakhir", "90 hari terakhir"})
+            cmbTopProdukPeriod.SelectedIndex = 1 ' Default 30 hari
+            cmbTopProdukPeriod.DropDownStyle = ComboBoxStyle.DropDownList
+            AddHandler cmbTopProdukPeriod.SelectedIndexChanged, AddressOf cmbTopProdukPeriod_SelectedIndexChanged
+        End If
+
+        ' cmbTrenTransaksiYear - for chartTrenTransaksi (populated with current year; data years merged when loaded)
+        If cmbTrenTransaksiYear IsNot Nothing Then
+            RemoveHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
+            cmbTrenTransaksiYear.Items.Clear()
+            Dim currentYear = DateTime.Now.Year
+            cmbTrenTransaksiYear.Items.Add(currentYear.ToString())
+            cmbTrenTransaksiYear.SelectedItem = currentYear.ToString()
+            cmbTrenTransaksiYear.DropDownStyle = ComboBoxStyle.DropDownList
+            AddHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
+        End If
+    End Sub
+
+    Private Async Function PopulateAvailableYearsAsync() As Task
+        If cmbTrenTransaksiYear Is Nothing OrElse String.IsNullOrWhiteSpace(Database.ConnString) Then Return
+
+        Dim years As New SortedSet(Of Integer)() From {DateTime.Now.Year}
+        Try
+            Await Task.Run(Sub()
+                               Using conn As New MySqlConnection(Database.ConnString)
+                                   conn.Open()
+                                   Dim query = "SELECT DISTINCT YEAR(tanggal_transaksi) AS thn FROM TRANSAKSI WHERE tanggal_transaksi IS NOT NULL ORDER BY thn"
+                                   Using cmd As New MySqlCommand(query, conn)
+                                       Using rd = cmd.ExecuteReader()
+                                           While rd.Read()
+                                               If Not rd.IsDBNull(0) Then years.Add(Convert.ToInt32(rd(0)))
+                                           End While
+                                       End Using
+                                   End Using
+                               End Using
+                           End Sub)
+        Catch
+            ' Keep current year fallback when permission denied or table empty
+        End Try
+
+        If Me.IsDisposed OrElse Not Me.IsHandleCreated Then Return
+
+        RemoveHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
+        Dim selectedVal = _trenTransaksiYear.ToString()
+        cmbTrenTransaksiYear.Items.Clear()
+        For Each y In years
+            cmbTrenTransaksiYear.Items.Add(y.ToString())
+        Next
+        If cmbTrenTransaksiYear.Items.Contains(selectedVal) Then
+            cmbTrenTransaksiYear.SelectedItem = selectedVal
+        Else
+            cmbTrenTransaksiYear.SelectedItem = DateTime.Now.Year.ToString()
+        End If
+        AddHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
+    End Function
+
+    Private Async Sub LoadAllDashboardCharts()
+        Try
+            If String.IsNullOrWhiteSpace(Database.ConnString) Then
+                ShowChartError(chartKondisiStok, "Koneksi database belum siap. Silakan login ulang.")
+                ShowChartError(chartTopProduk, "Koneksi database belum siap. Silakan login ulang.")
+                ShowChartError(chartTrenTransaksi, "Koneksi database belum siap. Silakan login ulang.")
+                Return
+            End If
+
+            Await PopulateAvailableYearsAsync()
+            LoadKondisiStokChart()
+            LoadTopProdukChart(_topProdukPeriod)
+            LoadTrenTransaksiChart(_trenTransaksiYear)
+        Catch ex As Exception
+            ShowChartError(chartKondisiStok, "Gagal memuat dashboard: " & ex.Message)
+            ShowChartError(chartTopProduk, "Gagal memuat dashboard: " & ex.Message)
+            ShowChartError(chartTrenTransaksi, "Gagal memuat dashboard: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub cmbTopProdukPeriod_SelectedIndexChanged(sender As Object, e As EventArgs)
+        If cmbTopProdukPeriod.SelectedIndex < 0 Then Return
+        Dim selectedText = cmbTopProdukPeriod.SelectedItem.ToString()
+        Dim days As Integer = 30
+        If selectedText.Contains("7") Then
+            days = 7
+        ElseIf selectedText.Contains("90") Then
+            days = 90
+        End If
+        If days <> _topProdukPeriod Then
+            _topProdukPeriod = days
+            LoadTopProdukChart(_topProdukPeriod)
+        End If
+    End Sub
+
+    Private Sub cmbTrenTransaksiYear_SelectedIndexChanged(sender As Object, e As EventArgs)
+        If cmbTrenTransaksiYear.SelectedIndex < 0 Then Return
+        Dim year As Integer
+        If Integer.TryParse(cmbTrenTransaksiYear.SelectedItem.ToString(), year) Then
+            If year <> _trenTransaksiYear Then
+                _trenTransaksiYear = year
+                Dim mainTitle = chartTrenTransaksi?.Titles.FindByName("MainTitle")
+                If mainTitle IsNot Nothing Then mainTitle.Text = $"Tren Transaksi {year}"
+                LoadTrenTransaksiChart(_trenTransaksiYear)
+            End If
+        End If
+    End Sub
+
+#End Region
+
+#Region "Data Barang UI Initialization"
 
     Private Sub InitializeDataBarangUI()
         ' Set default active status filter
@@ -63,6 +364,10 @@ Public Class formUtamaAdmin
         tlpIsiDataBarang.ColumnStyles(1).SizeType = SizeType.Absolute
         tlpIsiDataBarang.ColumnStyles(1).Width = 0
     End Sub
+
+#End Region
+
+#Region "Barang Masuk UI Initialization"
 
     Private Sub InitializeBarangMasukUI()
         ' Configure combo box
@@ -99,7 +404,7 @@ Public Class formUtamaAdmin
         ' Initialize receiving number and date
         txtNomorMasuk.Text = GenerateNomorPenerimaan()
         dtpTanggalMasuk.Value = Date.Today
-        txtPetugasMasuk.Text = lblNamaPengguna.Text
+        txtPetugasMasuk.Text = If(String.IsNullOrWhiteSpace(lblNamaPengguna.Text), Database.SesiNamaPengguna, lblNamaPengguna.Text)
 
         ' Load data from in-memory DataTable (design phase)
         LoadBarangMasukComboBox()
@@ -108,6 +413,8 @@ Public Class formUtamaAdmin
         ' Clear form
         ClearBarangMasukForm()
     End Sub
+
+#End Region
 
     ' Populate category combo boxes from in-memory data
     Private Sub PopulateCategoryComboBoxes()
@@ -323,6 +630,8 @@ Public Class formUtamaAdmin
     ' ========== DATA BARANG IN-MEMORY METHODS (DESIGN PHASE) ==========
 
     ' Initialize in-memory DataTable for Data Barang with sample data
+#Region "Data Barang In-Memory Methods (Design Phase)"
+
     Private Sub InitDataBarangDataTable()
         _dtDataBarang = New DataTable()
         _dtDataBarang.Columns.Add("id_barang", GetType(Integer))
@@ -346,7 +655,6 @@ Public Class formUtamaAdmin
         _dtDataBarang.Rows.Add(7, "BRG-007", "Tali Raffia 1kg", "Perlengkapan", "Roll", 12, "Tersedia", 15000D, 22000D, "Aktif")
         _dtDataBarang.Rows.Add(8, "BRG-008", "Polybag Hitam 12x12", "Media Tanam", "Pack", 0, "Habis", 8000D, 12000D, "Nonaktif")
 
-        ' Update stock condition for all rows
         UpdateStockConditionColumn()
     End Sub
 
@@ -904,6 +1212,8 @@ Public Class formUtamaAdmin
         End If
     End Sub
 
+#Region "Navigation & Panel Switching"
+
     Private Sub TampilkanPanel(
         panelTujuan As Panel,
         tombolAktif As Button,
@@ -932,75 +1242,397 @@ Public Class formUtamaAdmin
 
     End Sub
 
-    ' Refresh Dashboard KPIs and monitoring tabs from in-memory data
-    Private Sub RefreshDashboard()
-        If _dtDataBarang Is Nothing Then Return
+#End Region
 
-        ' Count active items
-        Dim activeRows = _dtDataBarang.Select("status = 'Aktif'")
-        Dim totalAktif = activeRows.Length
+#Region "Dashboard Chart Loading"
 
-        ' Count menipis (stok 1-10, Aktif)
-        Dim menipisCount = activeRows.Count(Function(r) Convert.ToInt32(r("stok")) > 0 AndAlso Convert.ToInt32(r("stok")) <= 10)
+    Private Sub SetChartStatusTitle(chart As Chart, message As String, isError As Boolean)
+        If chart Is Nothing Then Return
 
-        ' Count habis (stok = 0, Aktif)
-        Dim habisCount = activeRows.Count(Function(r) Convert.ToInt32(r("stok")) = 0)
+        Dim existing = chart.Titles.FindByName("StatusTitle")
+        If String.IsNullOrEmpty(message) Then
+            If existing IsNot Nothing Then chart.Titles.Remove(existing)
+            Return
+        End If
 
-        ' Count nonaktif
-        Dim nonaktifRows = _dtDataBarang.Select("status = 'Nonaktif'")
-        Dim totalNonaktif = nonaktifRows.Length
-
-        ' Update KPI labels
-        Label1.Text = totalAktif.ToString()
-        lblStokMenipis.Text = menipisCount.ToString()
-        lblStokHabisDashboard.Text = habisCount.ToString()
-        lblBarangNonaktifDashboard.Text = totalNonaktif.ToString()
-
-        ' Update notes
-        lblCatatanBarang.Text = "Jumlah barang dengan status Aktif"
-        lblCatatanMenipis.Text = "Perlu restok segera"
-        lblCatatanHabisDashboard.Text = "Stok habis, butuh penerimaan"
-        lblCatatanNonaktifDashboard.Text = "Barang nonaktif masih memiliki data"
-
-        ' Populate Perlu Restok tab (Aktif items with stok <= 10)
-        dgvRestokDashboard.Rows.Clear()
-        Dim restokRows = activeRows.Where(Function(r) Convert.ToInt32(r("stok")) <= 10).OrderBy(Function(r) Convert.ToInt32(r("stok"))).ToList()
-        For Each row In restokRows
-            Dim kode = row("kode").ToString()
-            Dim nama = row("nama").ToString()
-            Dim satuan = row("satuan").ToString()
-            Dim stok = Convert.ToInt32(row("stok"))
-            Dim kondisi = If(stok = 0, "Habis", "Menipis")
-            dgvRestokDashboard.Rows.Add(kode, nama, satuan, stok, kondisi, "Restok")
-        Next
-
-        ' Populate Nonaktif tab
-        dgvNonaktifDashboard.Rows.Clear()
-        For Each row In nonaktifRows
-            Dim kode = row("kode").ToString()
-            Dim nama = row("nama").ToString()
-            Dim kategori = row("kategori").ToString()
-            Dim stok = Convert.ToInt32(row("stok"))
-            Dim satuan = row("satuan").ToString()
-            dgvNonaktifDashboard.Rows.Add(kode, nama, kategori, stok, satuan, "Aktifkan")
-        Next
-
-        ' Populate Riwayat Penerimaan (recent history)
-        ' Already loaded via LoadRiwayatBarangMasuk in InitializeBarangMasukUI
+        Dim color As Color = If(isError, Color.FromArgb(198, 72, 69), Color.FromArgb(100, 108, 117))
+        If existing Is Nothing Then
+            existing = New Title(message, Docking.Top, New Font("Segoe UI", 9.5F, FontStyle.Regular), color) With {
+                .Name = "StatusTitle",
+                .Alignment = ContentAlignment.MiddleCenter
+            }
+            If chart.ChartAreas.Count > 0 Then
+                existing.DockedToChartArea = chart.ChartAreas(0).Name
+                existing.IsDockedInsideChartArea = True
+            End If
+            chart.Titles.Add(existing)
+        Else
+            existing.Text = message
+            existing.ForeColor = color
+        End If
     End Sub
+
+    Private Sub ShowChartError(chart As Chart, message As String, Optional isError As Boolean = True)
+        If chart Is Nothing Then Return
+        For Each s As Series In chart.Series
+            s.Points.Clear()
+        Next
+        SetChartStatusTitle(chart, message, isError)
+        chart.Invalidate()
+    End Sub
+
+    ' Chart 1: Kondisi Stok Barang (Top-Left - Vertical Column Chart)
+    Private Async Sub LoadKondisiStokChart()
+        If chartKondisiStok Is Nothing Then Return
+
+        _kondisiStokCts?.Cancel()
+        _kondisiStokCts = New CancellationTokenSource()
+        Dim token = _kondisiStokCts.Token
+
+        Dim habisCount = 0, menipisCount = 0, tersediaCount = 0, nonaktifCount = 0
+        Dim errorMsg As String = ""
+
+        Try
+            Using conn As New MySqlConnection(Database.ConnString)
+                Await conn.OpenAsync(token)
+
+                Dim query As String = "
+                    SELECT 
+                        SUM(CASE WHEN status_aktif = 1 AND stok = 0 THEN 1 ELSE 0 END) AS habis,
+                        SUM(CASE WHEN status_aktif = 1 AND stok > 0 AND stok <= 10 THEN 1 ELSE 0 END) AS menipis,
+                        SUM(CASE WHEN status_aktif = 1 AND stok > 10 THEN 1 ELSE 0 END) AS tersedia,
+                        SUM(CASE WHEN status_aktif = 0 THEN 1 ELSE 0 END) AS nonaktif
+                    FROM BARANG"
+
+                Using cmd As New MySqlCommand(query, conn)
+                    Using rd = Await cmd.ExecuteReaderAsync(token)
+                        If Await rd.ReadAsync(token) Then
+                            habisCount = If(rd.IsDBNull(0), 0, Convert.ToInt32(rd("habis")))
+                            menipisCount = If(rd.IsDBNull(1), 0, Convert.ToInt32(rd("menipis")))
+                            tersediaCount = If(rd.IsDBNull(2), 0, Convert.ToInt32(rd("tersedia")))
+                            nonaktifCount = If(rd.IsDBNull(3), 0, Convert.ToInt32(rd("nonaktif")))
+                        End If
+                    End Using
+                End Using
+            End Using
+        Catch ex As OperationCanceledException
+            Return
+        Catch ex As Exception
+            errorMsg = "Gagal memuat data: " & ex.Message
+        End Try
+
+        If token.IsCancellationRequested OrElse Me.IsDisposed Then Return
+
+        If Not String.IsNullOrEmpty(errorMsg) Then
+            ShowChartError(chartKondisiStok, errorMsg)
+            Return
+        End If
+
+        UpdateKondisiStokChart(habisCount, menipisCount, tersediaCount, nonaktifCount)
+    End Sub
+
+    Private Sub UpdateKondisiStokChart(habisCount As Integer, menipisCount As Integer, tersediaCount As Integer, nonaktifCount As Integer)
+        If chartKondisiStok Is Nothing Then Return
+
+        Dim series = chartKondisiStok.Series("KondisiStok")
+        If series Is Nothing Then Return
+
+        SetChartStatusTitle(chartKondisiStok, Nothing, False)
+
+        Dim labels = {"Habis", "Menipis", "Tersedia", "Nonaktif"}
+        Dim values = {habisCount, menipisCount, tersediaCount, nonaktifCount}
+        Dim colors = {
+            Color.FromArgb(198, 72, 69),   ' Habis: #C64845
+            Color.FromArgb(180, 120, 38),  ' Menipis: #B47826
+            Color.FromArgb(34, 110, 56),   ' Tersedia: #226E38
+            Color.FromArgb(100, 108, 117)  ' Nonaktif: #646C75
+        }
+
+        series.Points.Clear()
+        Dim maxVal = 0
+        For i = 0 To 3
+            If values(i) > maxVal Then maxVal = values(i)
+            Dim ptIndex = series.Points.AddXY(labels(i), values(i))
+            Dim pt = series.Points(ptIndex)
+            pt.Color = colors(i)
+            pt.ToolTip = $"{labels(i)}: {values(i)} jenis barang"
+            pt.Label = values(i).ToString("N0")
+            If i = 0 OrElse i = 1 Then
+                pt.BorderWidth = 2
+                pt.BorderColor = Color.FromArgb(23, 82, 44)
+                pt.Font = New Font("Segoe UI", 10, FontStyle.Bold)
+            End If
+        Next
+
+        If chartKondisiStok.ChartAreas.Count > 0 Then
+            chartKondisiStok.ChartAreas("KondisiArea").AxisY.Maximum = Math.Max(maxVal * 1.25, 1)
+        End If
+
+        Dim mainTitle = chartKondisiStok.Titles.FindByName("MainTitle")
+        If mainTitle IsNot Nothing Then
+            Dim perluDiperiksa = habisCount + menipisCount
+            mainTitle.Text = $"Kondisi Stok Barang  •  Perlu diperiksa: {perluDiperiksa} jenis"
+        End If
+
+        chartKondisiStok.Invalidate()
+    End Sub
+
+    ' Chart 2: 5 Produk Paling Sering Dibeli (Top-Right - Horizontal Bar Chart)
+    Private Async Sub LoadTopProdukChart(days As Integer)
+        If chartTopProduk Is Nothing Then Return
+
+        _topProdukCts?.Cancel()
+        _topProdukCts = New CancellationTokenSource()
+        Dim token = _topProdukCts.Token
+
+        Dim dt As New DataTable()
+        Dim hasPermission As Boolean = True
+        Dim errorMsg As String = ""
+
+        Try
+            Using conn As New MySqlConnection(Database.ConnString)
+                Await conn.OpenAsync(token)
+
+                Dim startDate As DateTime = DateTime.Today.AddDays(1 - days)
+                Dim endDate As DateTime = DateTime.Now.Date.AddDays(1).AddSeconds(-1)
+
+                Dim query As String = "
+                    SELECT 
+                        b.nama_barang,
+                        COUNT(DISTINCT t.id_transaksi) AS jumlah_nota
+                    FROM DETAIL_TRANSAKSI dt
+                    INNER JOIN TRANSAKSI t ON dt.id_transaksi = t.id_transaksi
+                    INNER JOIN BARANG b ON dt.id_barang = b.id_barang
+                    WHERE t.tanggal_transaksi >= @startDate AND t.tanggal_transaksi <= @endDate
+                    GROUP BY b.id_barang, b.nama_barang
+                    ORDER BY jumlah_nota DESC, b.nama_barang ASC, b.id_barang ASC
+                    LIMIT 5"
+
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@startDate", startDate)
+                    cmd.Parameters.AddWithValue("@endDate", endDate)
+                    Using rd = Await cmd.ExecuteReaderAsync(token)
+                        dt.Load(rd)
+                    End Using
+                End Using
+            End Using
+        Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
+            hasPermission = False
+        Catch ex As OperationCanceledException
+            Return
+        Catch ex As Exception
+            errorMsg = "Gagal memuat data: " & ex.Message
+        End Try
+
+        If token.IsCancellationRequested OrElse Me.IsDisposed Then Return
+
+        UpdateTopProdukChart(dt, hasPermission, errorMsg, days)
+    End Sub
+
+    Private Sub UpdateTopProdukChart(dt As DataTable, hasPermission As Boolean, errorMsg As String, days As Integer)
+        If chartTopProduk Is Nothing Then Return
+
+        Dim series = chartTopProduk.Series("TopProduk")
+        If series Is Nothing Then Return
+
+        Dim periodText = "30 hari terakhir"
+        If days = 7 Then periodText = "7 hari terakhir" Else If days = 90 Then periodText = "90 hari terakhir"
+        Dim mainTitle = chartTopProduk.Titles.FindByName("MainTitle")
+        If mainTitle IsNot Nothing Then
+            mainTitle.Text = $"5 Produk Paling Sering Dibeli ({periodText})"
+        End If
+
+        If Not hasPermission Then
+            ShowChartError(chartTopProduk, "Data penjualan belum dapat ditampilkan. Akses baca data transaksi diperlukan.")
+            Return
+        End If
+
+        If Not String.IsNullOrEmpty(errorMsg) Then
+            ShowChartError(chartTopProduk, errorMsg)
+            Return
+        End If
+
+        If dt.Rows.Count = 0 Then
+            ShowChartError(chartTopProduk, "Belum ada data penjualan pada periode ini.", isError:=False)
+            Return
+        End If
+
+        SetChartStatusTitle(chartTopProduk, Nothing, False)
+        series.Points.Clear()
+
+        Dim maxNota = 0
+        For Each row As DataRow In dt.Rows
+            Dim notaCount = Convert.ToInt32(row("jumlah_nota"))
+            If notaCount > maxNota Then maxNota = notaCount
+        Next
+
+        For Each row As DataRow In dt.Rows
+            Dim namaBarang = row("nama_barang").ToString()
+            Dim notaCount = Convert.ToInt32(row("jumlah_nota"))
+            Dim ptIndex = series.Points.AddXY(namaBarang, notaCount)
+            Dim pt = series.Points(ptIndex)
+            pt.Color = Color.FromArgb(34, 110, 56) ' Brand green #226E38
+            pt.ToolTip = $"{namaBarang}: {notaCount} nota"
+            pt.Label = notaCount.ToString("N0")
+        Next
+
+        If chartTopProduk.ChartAreas.Count > 0 Then
+            Dim ca = chartTopProduk.ChartAreas("TopProdukArea")
+            ca.AxisX.Interval = 1
+            ca.AxisY.Maximum = Math.Max(maxNota * 1.25, 1)
+        End If
+
+        chartTopProduk.Invalidate()
+    End Sub
+
+    ' Chart 3: Tren Transaksi (Bottom - Line Chart)
+    Private Async Sub LoadTrenTransaksiChart(year As Integer)
+        If chartTrenTransaksi Is Nothing Then Return
+
+        _trenTransaksiCts?.Cancel()
+        _trenTransaksiCts = New CancellationTokenSource()
+        Dim token = _trenTransaksiCts.Token
+
+        Dim dt As New DataTable()
+        Dim hasPermission As Boolean = True
+        Dim errorMsg As String = ""
+
+        Try
+            Using conn As New MySqlConnection(Database.ConnString)
+                Await conn.OpenAsync(token)
+
+                Dim query As String = "
+                    SELECT 
+                        MONTH(tanggal_transaksi) AS bulan,
+                        COUNT(DISTINCT id_transaksi) AS jumlah_transaksi
+                    FROM TRANSAKSI
+                    WHERE YEAR(tanggal_transaksi) = @year
+                    GROUP BY MONTH(tanggal_transaksi)
+                    ORDER BY MONTH(tanggal_transaksi)"
+
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@year", year)
+                    Using rd = Await cmd.ExecuteReaderAsync(token)
+                        dt.Load(rd)
+                    End Using
+                End Using
+            End Using
+        Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
+            hasPermission = False
+        Catch ex As OperationCanceledException
+            Return
+        Catch ex As Exception
+            errorMsg = "Gagal memuat data: " & ex.Message
+        End Try
+
+        If token.IsCancellationRequested OrElse Me.IsDisposed Then Return
+
+        UpdateTrenTransaksiChart(dt, hasPermission, errorMsg, year)
+    End Sub
+
+    Private Sub UpdateTrenTransaksiChart(dt As DataTable, hasPermission As Boolean, errorMsg As String, year As Integer)
+        If chartTrenTransaksi Is Nothing Then Return
+
+        Dim series = chartTrenTransaksi.Series("TrenTransaksi")
+        If series Is Nothing Then Return
+
+        Dim mainTitle = chartTrenTransaksi.Titles.FindByName("MainTitle")
+        If mainTitle IsNot Nothing Then
+            mainTitle.Text = $"Tren Transaksi {year}"
+        End If
+
+        If Not hasPermission Then
+            ShowChartError(chartTrenTransaksi, "Data penjualan belum dapat ditampilkan. Akses baca data transaksi diperlukan.")
+            Return
+        End If
+
+        If Not String.IsNullOrEmpty(errorMsg) Then
+            ShowChartError(chartTrenTransaksi, errorMsg)
+            Return
+        End If
+
+        SetChartStatusTitle(chartTrenTransaksi, Nothing, False)
+        series.Points.Clear()
+
+        Dim currentMonth = DateTime.Now.Month
+        Dim currentYear = DateTime.Now.Year
+        Dim maxTransaksi = 0
+        Dim hasAnyData = (dt.Rows.Count > 0)
+
+        ' Build lookup for O(1) access instead of O(n) loop per month
+        Dim transaksiByMonth As New Dictionary(Of Integer, Integer)
+        For Each row As DataRow In dt.Rows
+            Dim bulan = Convert.ToInt32(row("bulan"))
+            Dim count = Convert.ToInt32(row("jumlah_transaksi"))
+            transaksiByMonth(bulan) = count
+            If count > maxTransaksi Then maxTransaksi = count
+        Next
+
+        For m As Integer = 1 To 12
+            Dim transaksiCount = 0
+            transaksiByMonth.TryGetValue(m, transaksiCount)
+
+            Dim isFuture = (year = currentYear AndAlso m > currentMonth) OrElse (year > currentYear)
+            Dim ptIndex = series.Points.AddXY(m, transaksiCount)
+            Dim pt = series.Points(ptIndex)
+            Dim monthName = New DateTime(year, m, 1).ToString("MMMM", New Globalization.CultureInfo("id-ID"))
+
+            If isFuture Then
+                pt.IsEmpty = True
+                pt.IsValueShownAsLabel = False
+                pt.ToolTip = $"{monthName} {year} (belum ada data)"
+            Else
+                pt.Color = Color.FromArgb(23, 82, 44)
+                Dim statusText = If(year = currentYear AndAlso m = currentMonth, " (sementara)", "")
+                pt.ToolTip = $"{monthName} {year}{statusText}: {transaksiCount} transaksi"
+                pt.Label = transaksiCount.ToString("N0")
+
+                If year = currentYear AndAlso m = currentMonth Then
+                    pt.MarkerStyle = MarkerStyle.Circle
+                    pt.MarkerSize = 10
+                    pt.MarkerColor = Color.FromArgb(198, 72, 69)
+                    pt.MarkerBorderColor = Color.White
+                    pt.MarkerBorderWidth = 2
+                End If
+            End If
+        Next
+
+        If Not hasAnyData Then
+            SetChartStatusTitle(chartTrenTransaksi, $"Belum ada transaksi tercatat pada tahun {year}.", False)
+        End If
+
+        If chartTrenTransaksi.ChartAreas.Count > 0 Then
+            Dim ca = chartTrenTransaksi.ChartAreas("TrenArea")
+            ca.AxisY.Maximum = Math.Max(maxTransaksi * 1.25, 1)
+        End If
+
+        chartTrenTransaksi.Invalidate()
+    End Sub
+
+#End Region
+
+    ' Refresh Dashboard - called after Barang Masuk saved to update chart
+    Private Sub RefreshDashboard()
+        LoadAllDashboardCharts()
+    End Sub
+
+#End Region
+
+#Region "Navigation Click Handlers"
 
     Private Sub btnDashboard_Click(
         sender As Object,
         e As EventArgs
     ) Handles btnDashboard.Click
 
-        TampilkanPanel(
-            pnlDashboard,
-            btnDashboard,
-            "Dashboard"
-        )
+        TampilkanPanel(pnlDashboard, btnDashboard, "Dashboard")
+        LoadAllDashboardCharts()
+    End Sub
 
-        RefreshDashboard()
+    Private Sub btnCetakDashboard_Click(sender As Object, e As EventArgs) Handles btnCetakDashboard.Click
+        Using frm As New FrmDashboardReport(Me)
+            frm.ShowDialog(Me)
+        End Using
     End Sub
 
     Private Sub btnDataBarang_Click(
@@ -1008,12 +1640,7 @@ Public Class formUtamaAdmin
         e As EventArgs
     ) Handles btnDataBarang.Click
 
-        TampilkanPanel(
-            pnlDataBarang,
-            btnDataBarang,
-            "Kelola Data Barang"
-        )
-
+        TampilkanPanel(pnlDataBarang, btnDataBarang, "Kelola Data Barang")
     End Sub
 
     Private Sub btnBarangMasuk_Click(
@@ -1021,12 +1648,7 @@ Public Class formUtamaAdmin
         e As EventArgs
     ) Handles btnBarangMasuk.Click
 
-        TampilkanPanel(
-            pnlBarangMasuk,
-            btnBarangMasuk,
-            "Penerimaan Stok"
-        )
-
+        TampilkanPanel(pnlBarangMasuk, btnBarangMasuk, "Penerimaan Stok")
     End Sub
 
     Private Sub lnkKembaliDataStok_LinkClicked(
@@ -1034,20 +1656,15 @@ Public Class formUtamaAdmin
         e As LinkLabelLinkClickedEventArgs
     ) Handles lnkKembaliDataStok.LinkClicked
 
-        TampilkanPanel(
-            pnlDataBarang,
-            btnDataBarang,
-            "Kelola Data Barang"
-        )
-
+        TampilkanPanel(pnlDataBarang, btnDataBarang, "Kelola Data Barang")
     End Sub
 
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
         Dim result = MessageBox.Show("Keluar dari aplikasi?", "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-        If result = DialogResult.Yes Then
-            Application.Exit()
-        End If
+        If result = DialogResult.Yes Then Application.Exit()
     End Sub
+
+#End Region
 
     ' ========== BARANG MASUK EVENT HANDLERS ==========
 
@@ -1458,11 +2075,9 @@ Public Class formUtamaAdmin
         newRow.Cells("colRiwayatMasukTanggal").Value = tanggalText
         newRow.Cells("colRiwayatMasukPetugas").Value = txtPetugasMasuk.Text
         newRow.Cells("colRiwayatMasukTotal").Value = totalFormatted
-
-        dgvRiwayatMasuk.Rows.Insert(0, txtNomorMasuk.Text, tanggalText, txtPetugasMasuk.Text, totalUnit.ToString("N0"), totalFormatted)
     End Sub
 
-    ' ========== BARANG MASUK IN-MEMORY METHODS (DESIGN PHASE) ==========
+#Region "Barang Masuk In-Memory Methods (Design Phase)"
 
     ' Initialize in-memory DataTable for Barang Masuk combo box with sample data
     ' Must stay in sync with _dtDataBarang (InitDataBarangDataTable)
@@ -1527,18 +2142,13 @@ Public Class formUtamaAdmin
         cmbBarangMasuk.EndUpdate()
     End Sub
 
-    ' Load receiving history into dgvRiwayatBarangMasuk & dashboard dgvRiwayatMasuk (in-memory stub)
+    ' Load receiving history into dgvRiwayatBarangMasuk (in-memory stub)
     Private Sub LoadRiwayatBarangMasuk()
         ' Design phase: add sample history rows
         dgvRiwayatBarangMasuk.Rows.Clear()
         dgvRiwayatBarangMasuk.Rows.Add("BM-20261128-001", "28/11/2026", "admin", "Rp 3.500.000")
         dgvRiwayatBarangMasuk.Rows.Add("BM-20261125-002", "25/11/2026", "admin", "Rp 1.250.000")
         dgvRiwayatBarangMasuk.Rows.Add("BM-20261120-001", "20/11/2026", "admin", "Rp 2.100.000")
-
-        dgvRiwayatMasuk.Rows.Clear()
-        dgvRiwayatMasuk.Rows.Add("BM-20261128-001", "28/11/2026", "admin", "30", "Rp 3.500.000")
-        dgvRiwayatMasuk.Rows.Add("BM-20261125-002", "25/11/2026", "admin", "15", "Rp 1.250.000")
-        dgvRiwayatMasuk.Rows.Add("BM-20261120-001", "20/11/2026", "admin", "25", "Rp 2.100.000")
     End Sub
 
     ' Generate next sequential receiving number (design phase - simple counter)
@@ -1716,7 +2326,226 @@ Public Class formUtamaAdmin
     Private Sub pnlFilterStatusBarang_Paint(sender As Object, e As PaintEventArgs) Handles pnlFilterStatusBarang.Paint
 
     End Sub
+
+#End Region
+
+#Region "Crystal Report Generation"
+
+    ' ============================================================
+    ' CRYSTAL REPORT GENERATION - Dashboard Report (3 Charts)
+    ' DataSet: 
+    '   - KondisiStokChart (Kondisi, JumlahJenis, Urutan, WarnaHex)
+    '   - TopProdukChart (NamaBarang, JumlahNota, Urutan)
+    '   - TrenTransaksiChart (Bulan, JumlahTransaksi, Urutan, IsCurrentMonth, IsFutureMonth)
+    '   - Summary (ReportTitle, ReportDate, ReportTime, TopProdukPeriod, TrenTransaksiYear)
+    ' ============================================================
+    Public Function GenerateDashboardReportRpt() As String
+        Dim ds As New DataSet("DashboardDataSet")
+
+        Try
+            Using conn As New MySqlConnection(Database.ConnString)
+                conn.Open()
+
+                ' CHART 1: Kondisi Stok Barang
+                Dim habisCount = 0, menipisCount = 0, tersediaCount = 0, nonaktifCount = 0
+                Dim query1 As String = "
+                    SELECT 
+                        SUM(CASE WHEN status_aktif = 1 AND stok = 0 THEN 1 ELSE 0 END) AS habis,
+                        SUM(CASE WHEN status_aktif = 1 AND stok > 0 AND stok <= 10 THEN 1 ELSE 0 END) AS menipis,
+                        SUM(CASE WHEN status_aktif = 1 AND stok > 10 THEN 1 ELSE 0 END) AS tersedia,
+                        SUM(CASE WHEN status_aktif = 0 THEN 1 ELSE 0 END) AS nonaktif
+                    FROM BARANG"
+                Using cmd As New MySqlCommand(query1, conn)
+                    Using rd = cmd.ExecuteReader()
+                        If rd.Read() Then
+                            habisCount = If(rd.IsDBNull(0), 0, Convert.ToInt32(rd("habis")))
+                            menipisCount = If(rd.IsDBNull(1), 0, Convert.ToInt32(rd("menipis")))
+                            tersediaCount = If(rd.IsDBNull(2), 0, Convert.ToInt32(rd("tersedia")))
+                            nonaktifCount = If(rd.IsDBNull(3), 0, Convert.ToInt32(rd("nonaktif")))
+                        End If
+                    End Using
+                End Using
+
+                Dim dtChart1 As New DataTable("KondisiStokChart")
+                dtChart1.Columns.Add("Kondisi", GetType(String))
+                dtChart1.Columns.Add("JumlahJenis", GetType(Integer))
+                dtChart1.Columns.Add("Urutan", GetType(Integer))
+                dtChart1.Columns.Add("WarnaHex", GetType(String))
+                Dim labels1() As String = {"Habis", "Menipis", "Tersedia", "Nonaktif"}
+                Dim values1() As Integer = {habisCount, menipisCount, tersediaCount, nonaktifCount}
+                Dim colors1() As String = {"#C64845", "#B47826", "#226E38", "#646C75"}
+                For i = 0 To 3
+                    dtChart1.Rows.Add(labels1(i), values1(i), i + 1, colors1(i))
+                Next
+                ds.Tables.Add(dtChart1)
+
+                ' CHART 2: 5 Produk Paling Sering Dibeli
+                Dim dtChart2 As New DataTable("TopProdukChart")
+                dtChart2.Columns.Add("NamaBarang", GetType(String))
+                dtChart2.Columns.Add("JumlahNota", GetType(Integer))
+                dtChart2.Columns.Add("Urutan", GetType(Integer))
+
+                Dim startDate As DateTime = DateTime.Now.AddDays(-_topProdukPeriod).Date
+                Dim endDate As DateTime = DateTime.Now.Date.AddDays(1).AddSeconds(-1)
+                Dim query2 As String = "
+                    SELECT 
+                        b.nama_barang,
+                        COUNT(DISTINCT t.id_transaksi) AS jumlah_nota
+                    FROM DETAIL_TRANSAKSI dt
+                    INNER JOIN TRANSAKSI t ON dt.id_transaksi = t.id_transaksi
+                    INNER JOIN BARANG b ON dt.id_barang = b.id_barang
+                    WHERE t.tanggal_transaksi >= @startDate AND t.tanggal_transaksi <= @endDate
+                    GROUP BY b.id_barang, b.nama_barang
+                    ORDER BY jumlah_nota DESC, b.nama_barang ASC, b.id_barang ASC
+                    LIMIT 5"
+                Dim hasPermissionChart2 As Boolean = True
+                Try
+                    Using cmd As New MySqlCommand(query2, conn)
+                        cmd.Parameters.AddWithValue("@startDate", startDate)
+                        cmd.Parameters.AddWithValue("@endDate", endDate)
+                        Using rd = cmd.ExecuteReader()
+                            Dim urutan As Integer = 1
+                            While rd.Read()
+                                dtChart2.Rows.Add(rd("nama_barang").ToString(), Convert.ToInt32(rd("jumlah_nota")), urutan)
+                                urutan += 1
+                            End While
+                        End Using
+                    End Using
+                Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
+                    hasPermissionChart2 = False
+                End Try
+                ds.Tables.Add(dtChart2)
+
+                ' CHART 3: Tren Transaksi
+                Dim dtChart3 As New DataTable("TrenTransaksiChart")
+                dtChart3.Columns.Add("Bulan", GetType(String))
+                dtChart3.Columns.Add("JumlahTransaksi", GetType(Integer))
+                dtChart3.Columns.Add("Urutan", GetType(Integer))
+                dtChart3.Columns.Add("IsCurrentMonth", GetType(Boolean))
+                dtChart3.Columns.Add("IsFutureMonth", GetType(Boolean))
+
+                Dim query3 As String = "
+                    SELECT 
+                        MONTH(tanggal_transaksi) AS bulan,
+                        COUNT(DISTINCT id_transaksi) AS jumlah_transaksi
+                    FROM TRANSAKSI
+                    WHERE YEAR(tanggal_transaksi) = @year
+                    GROUP BY MONTH(tanggal_transaksi)
+                    ORDER BY MONTH(tanggal_transaksi)"
+                Dim hasPermissionChart3 As Boolean = True
+                Try
+                    Using cmd As New MySqlCommand(query3, conn)
+                        cmd.Parameters.AddWithValue("@year", _trenTransaksiYear)
+                        Using rd = cmd.ExecuteReader()
+                            Dim transaksiByMonth As New Dictionary(Of Integer, Integer)
+                            While rd.Read()
+                                transaksiByMonth(Convert.ToInt32(rd("bulan"))) = Convert.ToInt32(rd("jumlah_transaksi"))
+                            End While
+
+                            Dim currentMonth = DateTime.Now.Month
+                            Dim currentYear = DateTime.Now.Year
+                            For m = 1 To 12
+                                Dim count = 0
+                                transaksiByMonth.TryGetValue(m, count)
+                                Dim isCurrent = (_trenTransaksiYear = currentYear AndAlso m = currentMonth)
+                                Dim isFuture = (_trenTransaksiYear = currentYear AndAlso m > currentMonth) OrElse (_trenTransaksiYear > currentYear)
+                                Dim monthName = New DateTime(_trenTransaksiYear, m, 1).ToString("MMM")
+                                dtChart3.Rows.Add(monthName, count, m, isCurrent, isFuture)
+                            Next
+                        End Using
+                    End Using
+                Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
+                    hasPermissionChart3 = False
+                End Try
+                ds.Tables.Add(dtChart3)
+
+                ' SUMMARY TABLE
+                Dim dtSummary As New DataTable("Summary")
+                dtSummary.Columns.Add("ReportTitle", GetType(String))
+                dtSummary.Columns.Add("ReportDate", GetType(String))
+                dtSummary.Columns.Add("ReportTime", GetType(String))
+                dtSummary.Columns.Add("TotalItems", GetType(Integer))
+                dtSummary.Columns.Add("TopProdukPeriod", GetType(String))
+                dtSummary.Columns.Add("TrenTransaksiYear", GetType(Integer))
+                Dim periodText = "30 hari terakhir"
+                If _topProdukPeriod = 7 Then periodText = "7 hari terakhir" Else If _topProdukPeriod = 90 Then periodText = "90 hari terakhir"
+                dtSummary.Rows.Add("DASHBOARD ADMIN",
+                                   Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")),
+                                   DateTime.Now.ToString("HH:mm"),
+                                   habisCount + menipisCount + tersediaCount + nonaktifCount,
+                                   periodText,
+                                   _trenTransaksiYear)
+                ds.Tables.Add(dtSummary)
+
+                ' LOAD TEMPLATE AND SET DATA SOURCE (with subreport binding)
+                Dim rpt As New ReportDocument()
+                Dim rptPath = Path.Combine(Application.StartupPath, "DashboardReport.rpt")
+                Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReport1.rpt")
+                If Not File.Exists(templatePath) Then
+                    templatePath = Path.Combine(Application.StartupPath, "CrystalReport2.rpt")
+                End If
+
+                If Not File.Exists(templatePath) Then
+                    rpt.Dispose()
+                    Throw New FileNotFoundException("Template laporan tidak ditemukan: CrystalReport1.rpt atau CrystalReport2.rpt")
+                End If
+
+                rpt.Load(templatePath)
+
+                ' Set main report data source (Summary table)
+                rpt.SetDataSource(ds.Tables("Summary"))
+
+                ' Bind subreports to their respective DataTables
+                BindSubreport(rpt, "KondisiStokSubreport", ds.Tables("KondisiStokChart"))
+                BindSubreport(rpt, "TopProdukSubreport", ds.Tables("TopProdukChart"))
+                BindSubreport(rpt, "TrenTransaksiSubreport", ds.Tables("TrenTransaksiChart"))
+
+                ' Set parameter values for main report
+                Try
+                    rpt.SetParameterValue("ReportTitle", "DASHBOARD ADMIN")
+                    rpt.SetParameterValue("ReportDate", Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")))
+                    rpt.SetParameterValue("PrintTime", DateTime.Now.ToString("HH:mm"))
+                    rpt.SetParameterValue("TotalItems", habisCount + menipisCount + tersediaCount + nonaktifCount)
+                    rpt.SetParameterValue("TopProdukPeriod", periodText)
+                    rpt.SetParameterValue("TrenTransaksiYear", _trenTransaksiYear)
+                Catch
+                    ' Parameters may not exist in template - ignore
+                End Try
+
+                ' Save the populated report
+                rpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.CrystalReport, rptPath)
+                rpt.Close()
+                rpt.Dispose()
+
+                Return rptPath
+
+            End Using
+        Catch ex As Exception
+            Try
+                ds.Dispose()
+            Catch
+            End Try
+            Throw New Exception("Gagal membuat laporan dashboard: " & ex.Message)
+        End Try
+    End Function
+
+    ' Bind a DataTable to a subreport by name
+    Private Sub BindSubreport(rpt As ReportDocument, subreportName As String, dt As DataTable)
+        Try
+            Dim subreportObj = rpt.Subreports(subreportName)
+            If subreportObj IsNot Nothing Then
+                subreportObj.SetDataSource(dt)
+            End If
+        Catch
+            ' Subreport not found or binding failed - template may not have it yet
+        End Try
+    End Sub
+
+#End Region
+
 End Class
+
+#Region "Helper Classes & Extensions"
 
 ' Extension method for rounded rectangle drawing
 Module DrawingExtensions
@@ -1749,3 +2578,5 @@ Public Class BarangComboItem
         End Get
     End Property
 End Class
+
+#End Region

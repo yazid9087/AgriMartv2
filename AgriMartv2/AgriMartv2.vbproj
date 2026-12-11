@@ -25,6 +25,7 @@
     <OutputPath>bin\Debug\</OutputPath>
     <DocumentationFile>AgriMartv2.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -100,6 +101,7 @@
     </Reference>
     <Reference Include="System.Transactions" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -108,6 +110,12 @@
     <Reference Include="ZstdSharp, Version=0.8.8.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
       <HintPath>..\packages\ZstdSharp.Port.0.8.8\lib\net462\ZstdSharp.dll</HintPath>
     </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportAppServer.ClientDoc, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportAppServer.DataDefModel, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
   </ItemGroup>
   <ItemGroup>
     <Import Include="Microsoft.VisualBasic" />
@@ -135,28 +143,52 @@
     <Compile Include="Dashboard.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="formPratinjauLaporan.Designer.vb">
-      <DependentUpon>formPratinjauLaporan.vb</DependentUpon>
+    <Compile Include="DashboardDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DashboardDataSet.xsd</DependentUpon>
     </Compile>
-    <Compile Include="formPratinjauLaporan.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Database.vb" />
     <Compile Include="formUtamaAdmin.Designer.vb">
       <DependentUpon>formUtamaAdmin.vb</DependentUpon>
     </Compile>
     <Compile Include="formUtamaAdmin.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmUtamaKasir.Designer.vb">
-      <DependentUpon>FrmUtamaKasir.vb</DependentUpon>
+    <Compile Include="FrmPembayaran.Designer.vb">
+      <DependentUpon>FrmPembayaran.vb</DependentUpon>
     </Compile>
-    <Compile Include="FrmUtamaKasir.vb">
+    <Compile Include="FrmPembayaran.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPratinjauLaporan.Designer.vb">
+      <DependentUpon>FrmPratinjauLaporan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPratinjauLaporan.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDashboardReport.Designer.vb">
+      <DependentUpon>FrmDashboardReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDashboardReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmRiwayatPenjualan.Designer.vb">
+      <DependentUpon>FrmRiwayatPenjualan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmRiwayatPenjualan.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmBarangMasuk.Designer.vb">
       <DependentUpon>FrmBarangMasuk.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmBarangMasuk.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmUtamaKasir.Designer.vb">
+      <DependentUpon>FrmUtamaKasir.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmUtamaKasir.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmUtamaOwner.Designer.vb">
@@ -211,8 +243,8 @@
     <EmbeddedResource Include="FrmLaporanOwner.resx">
       <DependentUpon>FrmLaporanOwner.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmUtamaKasir.resx">
-      <DependentUpon>FrmUtamaKasir.vb</DependentUpon>
+    <EmbeddedResource Include="FrmPembayaran.resx">
+      <DependentUpon>FrmPembayaran.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmUtamaOwner.resx">
       <DependentUpon>FrmUtamaOwner.vb</DependentUpon>
@@ -225,6 +257,17 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <None Include="DashboardDataSet.xsc">
+      <DependentUpon>DashboardDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DashboardDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DashboardDataSet.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DashboardDataSet.xss">
+      <DependentUpon>DashboardDataSet.xsd</DependentUpon>
+    </None>
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
@@ -257,6 +300,17 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\logo agri 1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="CrystalReport1.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="CrystalReport2.rpt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

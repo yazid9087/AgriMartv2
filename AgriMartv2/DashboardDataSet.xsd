@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="DashboardDataSet">
+  <xs:element name="DashboardDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="KondisiStokChart">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Kondisi" type="xs:string" minOccurs="0"/>
+              <xs:element name="JumlahJenis" type="xs:int" minOccurs="0"/>
+              <xs:element name="Urutan" type="xs:int" minOccurs="0"/>
+              <xs:element name="WarnaHex" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="TopProdukChart">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NamaBarang" type="xs:string" minOccurs="0"/>
+              <xs:element name="JumlahNota" type="xs:int" minOccurs="0"/>
+              <xs:element name="Urutan" type="xs:int" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="TrenTransaksiChart">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Bulan" type="xs:string" minOccurs="0"/>
+              <xs:element name="JumlahTransaksi" type="xs:int" minOccurs="0"/>
+              <xs:element name="Urutan" type="xs:int" minOccurs="0"/>
+              <xs:element name="IsCurrentMonth" type="xs:boolean" minOccurs="0"/>
+              <xs:element name="IsFutureMonth" type="xs:boolean" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Summary">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ReportTitle" type="xs:string" minOccurs="0"/>
+              <xs:element name="ReportDate" type="xs:string" minOccurs="0"/>
+              <xs:element name="ReportTime" type="xs:string" minOccurs="0"/>
+              <xs:element name="TotalItems" type="xs:int" minOccurs="0"/>
+              <xs:element name="TopProdukPeriod" type="xs:string" minOccurs="0"/>
+              <xs:element name="TrenTransaksiYear" type="xs:int" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
