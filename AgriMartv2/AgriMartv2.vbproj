@@ -131,18 +131,6 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Admin.Designer.vb">
-      <DependentUpon>Admin.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Admin.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Dashboard.Designer.vb">
-      <DependentUpon>Dashboard.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Dashboard.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="DashboardDataSet.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -167,22 +155,10 @@
     <Compile Include="FrmPratinjauLaporan.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmDashboardReport.Designer.vb">
-      <DependentUpon>FrmDashboardReport.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmDashboardReport.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="FrmRiwayatPenjualan.Designer.vb">
       <DependentUpon>FrmRiwayatPenjualan.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmRiwayatPenjualan.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmBarangMasuk.Designer.vb">
-      <DependentUpon>FrmBarangMasuk.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmBarangMasuk.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmUtamaKasir.Designer.vb">
@@ -228,17 +204,11 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Dashboard.resx">
-      <DependentUpon>Dashboard.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="formUtamaAdmin.resx">
       <DependentUpon>formUtamaAdmin.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmBarangMasuk.resx">
-      <DependentUpon>FrmBarangMasuk.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmLaporanOwner.resx">
       <DependentUpon>FrmLaporanOwner.vb</DependentUpon>
