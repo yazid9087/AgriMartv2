@@ -186,6 +186,14 @@
       <DependentUpon>FormLogin.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Laporan Owner\dsToko.Designer.vb">
+      <DependentUpon>dsToko.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Laporan Owner\dsToko.vb">
+      <DependentUpon>dsToko.xsd</DependentUpon>
+    </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -237,6 +245,17 @@
     </None>
     <None Include="DashboardDataSet.xss">
       <DependentUpon>DashboardDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Laporan Owner\dsToko.xsc">
+      <DependentUpon>dsToko.xsd</DependentUpon>
+    </None>
+    <None Include="Laporan Owner\dsToko.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsToko.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Laporan Owner\dsToko.xss">
+      <DependentUpon>dsToko.xsd</DependentUpon>
     </None>
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>

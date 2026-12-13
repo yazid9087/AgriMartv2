@@ -3363,17 +3363,18 @@ Public Class formUtamaAdmin
                 dtDetail.Columns.Add("HargaBeli", GetType(Decimal))
                 dtDetail.Columns.Add("Subtotal", GetType(Decimal))
 
+                ' PERBAIKAN: Menambahkan alias AS agar nama kolom SQL cocok 100% dengan dtDetail
                 Dim query As String = "
                     SELECT 
-                        bm.no_penerimaan,
-                        bm.tanggal_masuk,
-                        p.nama_pengguna AS petugas,
-                        b.kode_barang,
-                        b.nama_barang,
-                        dbm.jumlah,
-                        b.satuan,
-                        dbm.harga_beli,
-                        (dbm.jumlah * dbm.harga_beli) AS subtotal
+                        bm.no_penerimaan AS NoPenerimaan,
+                        DATE_FORMAT(bm.tanggal_masuk, '%d/%m/%Y %H:%i') AS Tanggal,
+                        p.nama_pengguna AS Petugas,
+                        b.kode_barang AS KodeBarang,
+                        b.nama_barang AS NamaBarang,
+                        dbm.jumlah AS Jumlah,
+                        b.satuan AS Satuan,
+                        dbm.harga_beli AS HargaBeli,
+                        (dbm.jumlah * dbm.harga_beli) AS Subtotal
                     FROM DETAIL_BARANG_MASUK dbm
                     JOIN BARANG b ON b.id_barang = dbm.id_barang
                     JOIN BARANG_MASUK bm ON bm.id_barang_masuk = dbm.id_barang_masuk
