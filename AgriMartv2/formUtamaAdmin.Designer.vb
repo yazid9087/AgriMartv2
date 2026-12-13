@@ -22,39 +22,39 @@ Partial Class formUtamaAdmin
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(formUtamaAdmin))
-        Dim DataGridViewCellStyle67 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle68 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle70 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle69 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle71 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle72 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle76 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle73 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle74 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle75 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle77 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle78 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle83 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle79 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle80 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle81 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle82 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle84 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle85 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle89 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle86 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle87 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle88 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle90 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle91 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle94 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle92 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle93 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle95 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle96 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle98 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle97 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle99 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle24 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle25 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle28 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle26 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle27 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle29 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle30 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle32 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle31 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle33 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.pnlSidebar = New System.Windows.Forms.Panel()
         Me.picLogo = New System.Windows.Forms.PictureBox()
         Me.lblBrand = New System.Windows.Forms.Label()
@@ -454,11 +454,9 @@ Partial Class formUtamaAdmin
         Me.btnDashboard.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDashboard.Location = New System.Drawing.Point(14, 180)
         Me.btnDashboard.Name = "btnDashboard"
-        Me.btnDashboard.Padding = New System.Windows.Forms.Padding(12, 0, 8, 0)
         Me.btnDashboard.Size = New System.Drawing.Size(192, 48)
         Me.btnDashboard.TabIndex = 0
         Me.btnDashboard.Text = "   Dashboard"
-        Me.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDashboard.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.btnDashboard.UseVisualStyleBackColor = False
         '
@@ -476,11 +474,9 @@ Partial Class formUtamaAdmin
         Me.btnDataBarang.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDataBarang.Location = New System.Drawing.Point(14, 238)
         Me.btnDataBarang.Name = "btnDataBarang"
-        Me.btnDataBarang.Padding = New System.Windows.Forms.Padding(12, 0, 8, 0)
         Me.btnDataBarang.Size = New System.Drawing.Size(192, 48)
         Me.btnDataBarang.TabIndex = 1
         Me.btnDataBarang.Text = "   Data Barang"
-        Me.btnDataBarang.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDataBarang.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.btnDataBarang.UseVisualStyleBackColor = False
         '
@@ -498,11 +494,9 @@ Partial Class formUtamaAdmin
         Me.btnBarangMasuk.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnBarangMasuk.Location = New System.Drawing.Point(14, 296)
         Me.btnBarangMasuk.Name = "btnBarangMasuk"
-        Me.btnBarangMasuk.Padding = New System.Windows.Forms.Padding(12, 0, 8, 0)
         Me.btnBarangMasuk.Size = New System.Drawing.Size(192, 48)
         Me.btnBarangMasuk.TabIndex = 2
         Me.btnBarangMasuk.Text = "   Barang Masuk"
-        Me.btnBarangMasuk.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnBarangMasuk.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.btnBarangMasuk.UseVisualStyleBackColor = False
         '
@@ -520,11 +514,9 @@ Partial Class formUtamaAdmin
         Me.btnRiwayatPenerimaan.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnRiwayatPenerimaan.Location = New System.Drawing.Point(14, 350)
         Me.btnRiwayatPenerimaan.Name = "btnRiwayatPenerimaan"
-        Me.btnRiwayatPenerimaan.Padding = New System.Windows.Forms.Padding(12, 0, 8, 0)
         Me.btnRiwayatPenerimaan.Size = New System.Drawing.Size(192, 48)
         Me.btnRiwayatPenerimaan.TabIndex = 3
         Me.btnRiwayatPenerimaan.Text = "   Riwayat"
-        Me.btnRiwayatPenerimaan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnRiwayatPenerimaan.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.btnRiwayatPenerimaan.UseVisualStyleBackColor = False
         '
@@ -649,7 +641,7 @@ Partial Class formUtamaAdmin
         Me.lblJudulRiwayatPenerimaan.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblJudulRiwayatPenerimaan.Location = New System.Drawing.Point(0, 0)
         Me.lblJudulRiwayatPenerimaan.Name = "lblJudulRiwayatPenerimaan"
-        Me.lblJudulRiwayatPenerimaan.Size = New System.Drawing.Size(356, 41)
+        Me.lblJudulRiwayatPenerimaan.Size = New System.Drawing.Size(419, 48)
         Me.lblJudulRiwayatPenerimaan.TabIndex = 0
         Me.lblJudulRiwayatPenerimaan.Text = "RIWAYAT PENERIMAAN"
         '
@@ -660,7 +652,7 @@ Partial Class formUtamaAdmin
         Me.lblDeskripsiRiwayatPenerimaan.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.lblDeskripsiRiwayatPenerimaan.Location = New System.Drawing.Point(0, 44)
         Me.lblDeskripsiRiwayatPenerimaan.Name = "lblDeskripsiRiwayatPenerimaan"
-        Me.lblDeskripsiRiwayatPenerimaan.Size = New System.Drawing.Size(406, 20)
+        Me.lblDeskripsiRiwayatPenerimaan.Size = New System.Drawing.Size(485, 25)
         Me.lblDeskripsiRiwayatPenerimaan.TabIndex = 1
         Me.lblDeskripsiRiwayatPenerimaan.Text = "Daftar riwayat penerimaan stok barang yang telah disimpan"
         '
@@ -712,7 +704,7 @@ Partial Class formUtamaAdmin
         Me.lblCariNomor.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblCariNomor.Location = New System.Drawing.Point(3, 0)
         Me.lblCariNomor.Name = "lblCariNomor"
-        Me.lblCariNomor.Size = New System.Drawing.Size(92, 34)
+        Me.lblCariNomor.Size = New System.Drawing.Size(112, 34)
         Me.lblCariNomor.TabIndex = 0
         Me.lblCariNomor.Text = "No. Penerimaan"
         '
@@ -723,7 +715,7 @@ Partial Class formUtamaAdmin
         Me.txtCariNomor.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.txtCariNomor.Location = New System.Drawing.Point(123, 3)
         Me.txtCariNomor.Name = "txtCariNomor"
-        Me.txtCariNomor.Size = New System.Drawing.Size(194, 27)
+        Me.txtCariNomor.Size = New System.Drawing.Size(194, 31)
         Me.txtCariNomor.TabIndex = 1
         '
         'lblDariTanggal
@@ -734,7 +726,7 @@ Partial Class formUtamaAdmin
         Me.lblDariTanggal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblDariTanggal.Location = New System.Drawing.Point(323, 0)
         Me.lblDariTanggal.Name = "lblDariTanggal"
-        Me.lblDariTanggal.Size = New System.Drawing.Size(64, 34)
+        Me.lblDariTanggal.Size = New System.Drawing.Size(79, 34)
         Me.lblDariTanggal.TabIndex = 2
         Me.lblDariTanggal.Text = "Dari Tanggal"
         '
@@ -746,7 +738,7 @@ Partial Class formUtamaAdmin
         Me.dtpDariTanggal.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpDariTanggal.Location = New System.Drawing.Point(423, 3)
         Me.dtpDariTanggal.Name = "dtpDariTanggal"
-        Me.dtpDariTanggal.Size = New System.Drawing.Size(174, 27)
+        Me.dtpDariTanggal.Size = New System.Drawing.Size(174, 31)
         Me.dtpDariTanggal.TabIndex = 3
         '
         'lblSampaiTanggal
@@ -757,7 +749,7 @@ Partial Class formUtamaAdmin
         Me.lblSampaiTanggal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblSampaiTanggal.Location = New System.Drawing.Point(603, 0)
         Me.lblSampaiTanggal.Name = "lblSampaiTanggal"
-        Me.lblSampaiTanggal.Size = New System.Drawing.Size(64, 34)
+        Me.lblSampaiTanggal.Size = New System.Drawing.Size(79, 34)
         Me.lblSampaiTanggal.TabIndex = 4
         Me.lblSampaiTanggal.Text = "Sampai Tanggal"
         '
@@ -769,7 +761,7 @@ Partial Class formUtamaAdmin
         Me.dtpSampaiTanggal.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpSampaiTanggal.Location = New System.Drawing.Point(703, 3)
         Me.dtpSampaiTanggal.Name = "dtpSampaiTanggal"
-        Me.dtpSampaiTanggal.Size = New System.Drawing.Size(174, 27)
+        Me.dtpSampaiTanggal.Size = New System.Drawing.Size(174, 31)
         Me.dtpSampaiTanggal.TabIndex = 5
         '
         'btnTerapkanFilter
@@ -807,32 +799,32 @@ Partial Class formUtamaAdmin
         Me.dgvRiwayatPenerimaan.AllowUserToAddRows = False
         Me.dgvRiwayatPenerimaan.AllowUserToDeleteRows = False
         Me.dgvRiwayatPenerimaan.AllowUserToResizeRows = False
-        DataGridViewCellStyle67.BackColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(250, Byte), Integer))
-        Me.dgvRiwayatPenerimaan.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle67
+        DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(250, Byte), Integer))
+        Me.dgvRiwayatPenerimaan.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
         Me.dgvRiwayatPenerimaan.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.dgvRiwayatPenerimaan.BackgroundColor = System.Drawing.Color.White
         Me.dgvRiwayatPenerimaan.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.dgvRiwayatPenerimaan.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
         Me.dgvRiwayatPenerimaan.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle68.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle68.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
-        DataGridViewCellStyle68.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle68.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle68.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle68.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle68.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvRiwayatPenerimaan.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle68
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
+        DataGridViewCellStyle2.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvRiwayatPenerimaan.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.dgvRiwayatPenerimaan.ColumnHeadersHeight = 52
         Me.dgvRiwayatPenerimaan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.dgvRiwayatPenerimaan.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.colRiwayatNomor, Me.colRiwayatTanggal, Me.colRiwayatPetugas, Me.colRiwayatJenisBarang, Me.colRiwayatTotal})
-        DataGridViewCellStyle70.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle70.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
-        DataGridViewCellStyle70.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle70.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        DataGridViewCellStyle70.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
-        DataGridViewCellStyle70.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle70.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvRiwayatPenerimaan.DefaultCellStyle = DataGridViewCellStyle70
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
+        DataGridViewCellStyle4.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
+        DataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
+        DataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvRiwayatPenerimaan.DefaultCellStyle = DataGridViewCellStyle4
         Me.dgvRiwayatPenerimaan.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dgvRiwayatPenerimaan.EnableHeadersVisualStyles = False
         Me.dgvRiwayatPenerimaan.GridColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
@@ -881,9 +873,9 @@ Partial Class formUtamaAdmin
         '
         'colRiwayatTotal
         '
-        DataGridViewCellStyle69.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle69.Format = "N0"
-        Me.colRiwayatTotal.DefaultCellStyle = DataGridViewCellStyle69
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle3.Format = "N0"
+        Me.colRiwayatTotal.DefaultCellStyle = DataGridViewCellStyle3
         Me.colRiwayatTotal.FillWeight = 180.0!
         Me.colRiwayatTotal.HeaderText = "Total (Rp)"
         Me.colRiwayatTotal.MinimumWidth = 140
@@ -911,10 +903,10 @@ Partial Class formUtamaAdmin
         Me.dgvRiwayatDetail.AllowUserToAddRows = False
         Me.dgvRiwayatDetail.AllowUserToDeleteRows = False
         Me.dgvRiwayatDetail.AllowUserToResizeRows = False
-        DataGridViewCellStyle71.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle71.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle71.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvRiwayatDetail.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle71
+        DataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle5.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvRiwayatDetail.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle5
         Me.dgvRiwayatDetail.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -923,27 +915,27 @@ Partial Class formUtamaAdmin
         Me.dgvRiwayatDetail.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.dgvRiwayatDetail.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
         Me.dgvRiwayatDetail.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle72.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle72.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(248, Byte), Integer), CType(CType(243, Byte), Integer))
-        DataGridViewCellStyle72.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle72.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle72.NullValue = Nothing
-        DataGridViewCellStyle72.Padding = New System.Windows.Forms.Padding(8)
-        DataGridViewCellStyle72.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(220, Byte), Integer))
-        DataGridViewCellStyle72.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle72.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvRiwayatDetail.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle72
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(248, Byte), Integer), CType(CType(243, Byte), Integer))
+        DataGridViewCellStyle6.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle6.NullValue = Nothing
+        DataGridViewCellStyle6.Padding = New System.Windows.Forms.Padding(8)
+        DataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(220, Byte), Integer))
+        DataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvRiwayatDetail.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle6
         Me.dgvRiwayatDetail.ColumnHeadersHeight = 40
         Me.dgvRiwayatDetail.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.dgvRiwayatDetail.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.colDetailKode, Me.colDetailNama, Me.colDetailJumlah, Me.colDetailSatuan, Me.colDetailHargaBeli, Me.colDetailSubtotal})
-        DataGridViewCellStyle76.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle76.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle76.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle76.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        DataGridViewCellStyle76.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
-        DataGridViewCellStyle76.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle76.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvRiwayatDetail.DefaultCellStyle = DataGridViewCellStyle76
+        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle10.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
+        DataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
+        DataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvRiwayatDetail.DefaultCellStyle = DataGridViewCellStyle10
         Me.dgvRiwayatDetail.EnableHeadersVisualStyles = False
         Me.dgvRiwayatDetail.GridColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.dgvRiwayatDetail.Location = New System.Drawing.Point(12, 72)
@@ -974,8 +966,8 @@ Partial Class formUtamaAdmin
         '
         'colDetailJumlah
         '
-        DataGridViewCellStyle73.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.colDetailJumlah.DefaultCellStyle = DataGridViewCellStyle73
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.colDetailJumlah.DefaultCellStyle = DataGridViewCellStyle7
         Me.colDetailJumlah.FillWeight = 80.0!
         Me.colDetailJumlah.HeaderText = "Jumlah"
         Me.colDetailJumlah.MinimumWidth = 70
@@ -992,8 +984,8 @@ Partial Class formUtamaAdmin
         '
         'colDetailHargaBeli
         '
-        DataGridViewCellStyle74.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.colDetailHargaBeli.DefaultCellStyle = DataGridViewCellStyle74
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.colDetailHargaBeli.DefaultCellStyle = DataGridViewCellStyle8
         Me.colDetailHargaBeli.FillWeight = 120.0!
         Me.colDetailHargaBeli.HeaderText = "Harga Beli"
         Me.colDetailHargaBeli.MinimumWidth = 100
@@ -1002,8 +994,8 @@ Partial Class formUtamaAdmin
         '
         'colDetailSubtotal
         '
-        DataGridViewCellStyle75.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.colDetailSubtotal.DefaultCellStyle = DataGridViewCellStyle75
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.colDetailSubtotal.DefaultCellStyle = DataGridViewCellStyle9
         Me.colDetailSubtotal.FillWeight = 140.0!
         Me.colDetailSubtotal.HeaderText = "Subtotal"
         Me.colDetailSubtotal.MinimumWidth = 110
@@ -1017,7 +1009,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailTanggalValue.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblDetailTanggalValue.Location = New System.Drawing.Point(546, 42)
         Me.lblDetailTanggalValue.Name = "lblDetailTanggalValue"
-        Me.lblDetailTanggalValue.Size = New System.Drawing.Size(109, 20)
+        Me.lblDetailTanggalValue.Size = New System.Drawing.Size(130, 25)
         Me.lblDetailTanggalValue.TabIndex = 4
         Me.lblDetailTanggalValue.Text = "— Pilih data —"
         '
@@ -1028,7 +1020,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailTanggal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.lblDetailTanggal.Location = New System.Drawing.Point(400, 42)
         Me.lblDetailTanggal.Name = "lblDetailTanggal"
-        Me.lblDetailTanggal.Size = New System.Drawing.Size(155, 20)
+        Me.lblDetailTanggal.Size = New System.Drawing.Size(189, 25)
         Me.lblDetailTanggal.TabIndex = 3
         Me.lblDetailTanggal.Text = "Tanggal Penerimaan:"
         '
@@ -1039,7 +1031,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailNomorValue.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblDetailNomorValue.Location = New System.Drawing.Point(153, 42)
         Me.lblDetailNomorValue.Name = "lblDetailNomorValue"
-        Me.lblDetailNomorValue.Size = New System.Drawing.Size(109, 20)
+        Me.lblDetailNomorValue.Size = New System.Drawing.Size(130, 25)
         Me.lblDetailNomorValue.TabIndex = 2
         Me.lblDetailNomorValue.Text = "— Pilih data —"
         '
@@ -1050,7 +1042,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailNomor.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.lblDetailNomor.Location = New System.Drawing.Point(12, 42)
         Me.lblDetailNomor.Name = "lblDetailNomor"
-        Me.lblDetailNomor.Size = New System.Drawing.Size(150, 20)
+        Me.lblDetailNomor.Size = New System.Drawing.Size(181, 25)
         Me.lblDetailNomor.TabIndex = 1
         Me.lblDetailNomor.Text = "Nomor Penerimaan:"
         '
@@ -1061,7 +1053,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailJudul.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblDetailJudul.Location = New System.Drawing.Point(12, 10)
         Me.lblDetailJudul.Name = "lblDetailJudul"
-        Me.lblDetailJudul.Size = New System.Drawing.Size(220, 25)
+        Me.lblDetailJudul.Size = New System.Drawing.Size(254, 30)
         Me.lblDetailJudul.TabIndex = 0
         Me.lblDetailJudul.Text = "RINCIAN PENERIMAAN"
         '
@@ -1223,7 +1215,7 @@ Partial Class formUtamaAdmin
         Me.cmbTopProdukPeriod.FormattingEnabled = True
         Me.cmbTopProdukPeriod.Location = New System.Drawing.Point(332, 0)
         Me.cmbTopProdukPeriod.Name = "cmbTopProdukPeriod"
-        Me.cmbTopProdukPeriod.Size = New System.Drawing.Size(180, 28)
+        Me.cmbTopProdukPeriod.Size = New System.Drawing.Size(180, 33)
         Me.cmbTopProdukPeriod.TabIndex = 0
         '
         'pnlChartBottom
@@ -1273,7 +1265,7 @@ Partial Class formUtamaAdmin
         Me.cmbTrenTransaksiYear.FormattingEnabled = True
         Me.cmbTrenTransaksiYear.Location = New System.Drawing.Point(864, 0)
         Me.cmbTrenTransaksiYear.Name = "cmbTrenTransaksiYear"
-        Me.cmbTrenTransaksiYear.Size = New System.Drawing.Size(180, 28)
+        Me.cmbTrenTransaksiYear.Size = New System.Drawing.Size(180, 33)
         Me.cmbTrenTransaksiYear.TabIndex = 0
         '
         'pnlDataBarang
@@ -1469,7 +1461,7 @@ Partial Class formUtamaAdmin
         Me.txtKodeBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtKodeBarang.Name = "txtKodeBarang"
         Me.txtKodeBarang.ReadOnly = True
-        Me.txtKodeBarang.Size = New System.Drawing.Size(194, 27)
+        Me.txtKodeBarang.Size = New System.Drawing.Size(194, 31)
         Me.txtKodeBarang.TabIndex = 5
         Me.txtKodeBarang.TabStop = False
         '
@@ -1484,7 +1476,7 @@ Partial Class formUtamaAdmin
         Me.txtNamaBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtNamaBarang.MaxLength = 100
         Me.txtNamaBarang.Name = "txtNamaBarang"
-        Me.txtNamaBarang.Size = New System.Drawing.Size(348, 27)
+        Me.txtNamaBarang.Size = New System.Drawing.Size(348, 31)
         Me.txtNamaBarang.TabIndex = 6
         '
         'cmbKategoriBarang
@@ -1495,7 +1487,7 @@ Partial Class formUtamaAdmin
         Me.cmbKategoriBarang.Location = New System.Drawing.Point(567, 54)
         Me.cmbKategoriBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.cmbKategoriBarang.Name = "cmbKategoriBarang"
-        Me.cmbKategoriBarang.Size = New System.Drawing.Size(246, 28)
+        Me.cmbKategoriBarang.Size = New System.Drawing.Size(246, 33)
         Me.cmbKategoriBarang.TabIndex = 7
         '
         'txtSatuanBarang
@@ -1508,7 +1500,7 @@ Partial Class formUtamaAdmin
         Me.txtSatuanBarang.Location = New System.Drawing.Point(824, 54)
         Me.txtSatuanBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtSatuanBarang.Name = "txtSatuanBarang"
-        Me.txtSatuanBarang.Size = New System.Drawing.Size(196, 27)
+        Me.txtSatuanBarang.Size = New System.Drawing.Size(196, 31)
         Me.txtSatuanBarang.TabIndex = 8
         '
         'lblStokBarang
@@ -1574,7 +1566,7 @@ Partial Class formUtamaAdmin
         Me.txtStokBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtStokBarang.Name = "txtStokBarang"
         Me.txtStokBarang.ReadOnly = True
-        Me.txtStokBarang.Size = New System.Drawing.Size(194, 27)
+        Me.txtStokBarang.Size = New System.Drawing.Size(194, 31)
         Me.txtStokBarang.TabIndex = 13
         Me.txtStokBarang.TabStop = False
         Me.txtStokBarang.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -1590,7 +1582,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtHargaBeliBarang.Name = "txtHargaBeliBarang"
         Me.txtHargaBeliBarang.ReadOnly = True
-        Me.txtHargaBeliBarang.Size = New System.Drawing.Size(348, 27)
+        Me.txtHargaBeliBarang.Size = New System.Drawing.Size(348, 31)
         Me.txtHargaBeliBarang.TabIndex = 14
         Me.txtHargaBeliBarang.TabStop = False
         Me.txtHargaBeliBarang.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -1605,7 +1597,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaJualBarang.Location = New System.Drawing.Point(567, 106)
         Me.txtHargaJualBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtHargaJualBarang.Name = "txtHargaJualBarang"
-        Me.txtHargaJualBarang.Size = New System.Drawing.Size(246, 27)
+        Me.txtHargaJualBarang.Size = New System.Drawing.Size(246, 31)
         Me.txtHargaJualBarang.TabIndex = 15
         Me.txtHargaJualBarang.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -1618,7 +1610,7 @@ Partial Class formUtamaAdmin
         Me.cmbStatusBarang.Location = New System.Drawing.Point(824, 106)
         Me.cmbStatusBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.cmbStatusBarang.Name = "cmbStatusBarang"
-        Me.cmbStatusBarang.Size = New System.Drawing.Size(196, 28)
+        Me.cmbStatusBarang.Size = New System.Drawing.Size(196, 33)
         Me.cmbStatusBarang.TabIndex = 16
         '
         'tlpTombolEditBarang
@@ -1774,7 +1766,7 @@ Partial Class formUtamaAdmin
         Me.txtCariDataBarang.Location = New System.Drawing.Point(48, 6)
         Me.txtCariDataBarang.Margin = New System.Windows.Forms.Padding(8, 6, 8, 6)
         Me.txtCariDataBarang.Name = "txtCariDataBarang"
-        Me.txtCariDataBarang.Size = New System.Drawing.Size(392, 30)
+        Me.txtCariDataBarang.Size = New System.Drawing.Size(392, 34)
         Me.txtCariDataBarang.TabIndex = 1
         '
         'btnClearSearchBarang
@@ -1800,9 +1792,9 @@ Partial Class formUtamaAdmin
         Me.cmbFilterKategoriBarang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cmbFilterKategoriBarang.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.cmbFilterKategoriBarang.Items.AddRange(New Object() {"Semua kategori"})
-        Me.cmbFilterKategoriBarang.Location = New System.Drawing.Point(487, 7)
+        Me.cmbFilterKategoriBarang.Location = New System.Drawing.Point(487, 4)
         Me.cmbFilterKategoriBarang.Name = "cmbFilterKategoriBarang"
-        Me.cmbFilterKategoriBarang.Size = New System.Drawing.Size(198, 28)
+        Me.cmbFilterKategoriBarang.Size = New System.Drawing.Size(198, 33)
         Me.cmbFilterKategoriBarang.TabIndex = 3
         '
         'cmbFilterStatusBarang
@@ -1811,9 +1803,9 @@ Partial Class formUtamaAdmin
         Me.cmbFilterStatusBarang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cmbFilterStatusBarang.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.cmbFilterStatusBarang.Items.AddRange(New Object() {"Semua status", "Aktif", "Nonaktif"})
-        Me.cmbFilterStatusBarang.Location = New System.Drawing.Point(691, 7)
+        Me.cmbFilterStatusBarang.Location = New System.Drawing.Point(691, 4)
         Me.cmbFilterStatusBarang.Name = "cmbFilterStatusBarang"
-        Me.cmbFilterStatusBarang.Size = New System.Drawing.Size(198, 28)
+        Me.cmbFilterStatusBarang.Size = New System.Drawing.Size(198, 33)
         Me.cmbFilterStatusBarang.TabIndex = 5
         '
         'btnRefreshBarang
@@ -1840,34 +1832,34 @@ Partial Class formUtamaAdmin
         Me.dgvDataBarang.AllowUserToAddRows = False
         Me.dgvDataBarang.AllowUserToDeleteRows = False
         Me.dgvDataBarang.AllowUserToResizeRows = False
-        DataGridViewCellStyle77.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(249, Byte), Integer), CType(CType(247, Byte), Integer))
-        Me.dgvDataBarang.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle77
+        DataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(249, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.dgvDataBarang.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle11
         Me.dgvDataBarang.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.dgvDataBarang.BackgroundColor = System.Drawing.Color.White
         Me.dgvDataBarang.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.dgvDataBarang.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
         Me.dgvDataBarang.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle78.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle78.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
-        DataGridViewCellStyle78.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle78.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle78.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        DataGridViewCellStyle78.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
-        DataGridViewCellStyle78.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle78.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvDataBarang.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle78
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
+        DataGridViewCellStyle12.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle12.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        DataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
+        DataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvDataBarang.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle12
         Me.dgvDataBarang.ColumnHeadersHeight = 36
         Me.dgvDataBarang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.dgvDataBarang.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.colBarangKode, Me.colBarangNama, Me.colBarangKategori, Me.colBarangSatuan, Me.colBarangHargaBeli, Me.colBarangHargaJual, Me.colBarangStok, Me.colBarangStatus})
-        DataGridViewCellStyle83.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle83.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle83.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle83.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        DataGridViewCellStyle83.Padding = New System.Windows.Forms.Padding(6, 0, 6, 0)
-        DataGridViewCellStyle83.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(207, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(214, Byte), Integer))
-        DataGridViewCellStyle83.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle83.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvDataBarang.DefaultCellStyle = DataGridViewCellStyle83
+        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle17.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle17.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle17.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
+        DataGridViewCellStyle17.Padding = New System.Windows.Forms.Padding(6, 0, 6, 0)
+        DataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(207, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(214, Byte), Integer))
+        DataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvDataBarang.DefaultCellStyle = DataGridViewCellStyle17
         Me.dgvDataBarang.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dgvDataBarang.EnableHeadersVisualStyles = False
         Me.dgvDataBarang.GridColor = System.Drawing.Color.FromArgb(CType(CType(223, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(226, Byte), Integer))
@@ -1919,11 +1911,11 @@ Partial Class formUtamaAdmin
         '
         'colBarangHargaBeli
         '
-        DataGridViewCellStyle79.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle79.Format = "N0"
-        DataGridViewCellStyle79.FormatProvider = New System.Globalization.CultureInfo("id-ID")
-        DataGridViewCellStyle79.NullValue = "—"
-        Me.colBarangHargaBeli.DefaultCellStyle = DataGridViewCellStyle79
+        DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle13.Format = "N0"
+        DataGridViewCellStyle13.FormatProvider = New System.Globalization.CultureInfo("id-ID")
+        DataGridViewCellStyle13.NullValue = "—"
+        Me.colBarangHargaBeli.DefaultCellStyle = DataGridViewCellStyle13
         Me.colBarangHargaBeli.FillWeight = 13.0!
         Me.colBarangHargaBeli.HeaderText = "Harga Beli (Rp)"
         Me.colBarangHargaBeli.MinimumWidth = 116
@@ -1932,11 +1924,11 @@ Partial Class formUtamaAdmin
         '
         'colBarangHargaJual
         '
-        DataGridViewCellStyle80.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle80.Format = "N0"
-        DataGridViewCellStyle80.FormatProvider = New System.Globalization.CultureInfo("id-ID")
-        DataGridViewCellStyle80.NullValue = "—"
-        Me.colBarangHargaJual.DefaultCellStyle = DataGridViewCellStyle80
+        DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle14.Format = "N0"
+        DataGridViewCellStyle14.FormatProvider = New System.Globalization.CultureInfo("id-ID")
+        DataGridViewCellStyle14.NullValue = "—"
+        Me.colBarangHargaJual.DefaultCellStyle = DataGridViewCellStyle14
         Me.colBarangHargaJual.FillWeight = 13.0!
         Me.colBarangHargaJual.HeaderText = "Harga Jual (Rp)"
         Me.colBarangHargaJual.MinimumWidth = 116
@@ -1945,11 +1937,11 @@ Partial Class formUtamaAdmin
         '
         'colBarangStok
         '
-        DataGridViewCellStyle81.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle81.Format = "N0"
-        DataGridViewCellStyle81.FormatProvider = New System.Globalization.CultureInfo("id-ID")
-        DataGridViewCellStyle81.NullValue = Nothing
-        Me.colBarangStok.DefaultCellStyle = DataGridViewCellStyle81
+        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle15.Format = "N0"
+        DataGridViewCellStyle15.FormatProvider = New System.Globalization.CultureInfo("id-ID")
+        DataGridViewCellStyle15.NullValue = Nothing
+        Me.colBarangStok.DefaultCellStyle = DataGridViewCellStyle15
         Me.colBarangStok.FillWeight = 6.0!
         Me.colBarangStok.HeaderText = "Stok"
         Me.colBarangStok.MinimumWidth = 54
@@ -1958,8 +1950,8 @@ Partial Class formUtamaAdmin
         '
         'colBarangStatus
         '
-        DataGridViewCellStyle82.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        Me.colBarangStatus.DefaultCellStyle = DataGridViewCellStyle82
+        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        Me.colBarangStatus.DefaultCellStyle = DataGridViewCellStyle16
         Me.colBarangStatus.FillWeight = 9.0!
         Me.colBarangStatus.HeaderText = "Status"
         Me.colBarangStatus.MinimumWidth = 82
@@ -2004,7 +1996,7 @@ Partial Class formUtamaAdmin
         Me.tlpBarangMasukContainer.Name = "tlpBarangMasukContainer"
         Me.tlpBarangMasukContainer.RowCount = 1
         Me.tlpBarangMasukContainer.RowStyles.Add(New System.Windows.Forms.RowStyle())
-        Me.tlpBarangMasukContainer.Size = New System.Drawing.Size(1031, 928)
+        Me.tlpBarangMasukContainer.Size = New System.Drawing.Size(1026, 928)
         Me.tlpBarangMasukContainer.TabIndex = 0
         '
         'tlpBarangMasuk
@@ -2028,7 +2020,7 @@ Partial Class formUtamaAdmin
         Me.tlpBarangMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 254.0!))
         Me.tlpBarangMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
         Me.tlpBarangMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 82.0!))
-        Me.tlpBarangMasuk.Size = New System.Drawing.Size(643, 762)
+        Me.tlpBarangMasuk.Size = New System.Drawing.Size(638, 762)
         Me.tlpBarangMasuk.TabIndex = 0
         '
         'pnlJudulBarangMasuk
@@ -2040,7 +2032,7 @@ Partial Class formUtamaAdmin
         Me.pnlJudulBarangMasuk.Location = New System.Drawing.Point(0, 0)
         Me.pnlJudulBarangMasuk.Margin = New System.Windows.Forms.Padding(0)
         Me.pnlJudulBarangMasuk.Name = "pnlJudulBarangMasuk"
-        Me.pnlJudulBarangMasuk.Size = New System.Drawing.Size(643, 84)
+        Me.pnlJudulBarangMasuk.Size = New System.Drawing.Size(638, 84)
         Me.pnlJudulBarangMasuk.TabIndex = 0
         '
         'lblDeskripsiBarangMasuk
@@ -2048,7 +2040,7 @@ Partial Class formUtamaAdmin
         Me.lblDeskripsiBarangMasuk.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblDeskripsiBarangMasuk.Location = New System.Drawing.Point(0, 44)
         Me.lblDeskripsiBarangMasuk.Name = "lblDeskripsiBarangMasuk"
-        Me.lblDeskripsiBarangMasuk.Size = New System.Drawing.Size(473, 40)
+        Me.lblDeskripsiBarangMasuk.Size = New System.Drawing.Size(468, 40)
         Me.lblDeskripsiBarangMasuk.TabIndex = 0
         Me.lblDeskripsiBarangMasuk.Text = "Pilih barang terdaftar, lalu catat jumlah diterima dan harga belinya."
         '
@@ -2059,7 +2051,7 @@ Partial Class formUtamaAdmin
         Me.lblPersiapanMasuk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblPersiapanMasuk.Location = New System.Drawing.Point(0, 0)
         Me.lblPersiapanMasuk.Name = "lblPersiapanMasuk"
-        Me.lblPersiapanMasuk.Size = New System.Drawing.Size(473, 44)
+        Me.lblPersiapanMasuk.Size = New System.Drawing.Size(468, 44)
         Me.lblPersiapanMasuk.TabIndex = 1
         Me.lblPersiapanMasuk.Text = "Penerimaan Stok"
         Me.lblPersiapanMasuk.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -2070,7 +2062,7 @@ Partial Class formUtamaAdmin
         Me.lnkKembaliDataStok.Dock = System.Windows.Forms.DockStyle.Right
         Me.lnkKembaliDataStok.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline
         Me.lnkKembaliDataStok.LinkColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.lnkKembaliDataStok.Location = New System.Drawing.Point(473, 0)
+        Me.lnkKembaliDataStok.Location = New System.Drawing.Point(468, 0)
         Me.lnkKembaliDataStok.Name = "lnkKembaliDataStok"
         Me.lnkKembaliDataStok.Padding = New System.Windows.Forms.Padding(0, 16, 0, 0)
         Me.lnkKembaliDataStok.Size = New System.Drawing.Size(170, 84)
@@ -2089,7 +2081,7 @@ Partial Class formUtamaAdmin
         Me.grpInformasiMasuk.Margin = New System.Windows.Forms.Padding(0, 0, 0, 14)
         Me.grpInformasiMasuk.Name = "grpInformasiMasuk"
         Me.grpInformasiMasuk.Padding = New System.Windows.Forms.Padding(12, 6, 12, 10)
-        Me.grpInformasiMasuk.Size = New System.Drawing.Size(643, 98)
+        Me.grpInformasiMasuk.Size = New System.Drawing.Size(638, 98)
         Me.grpInformasiMasuk.TabIndex = 1
         Me.grpInformasiMasuk.TabStop = False
         Me.grpInformasiMasuk.Text = "Informasi Penerimaan"
@@ -2107,12 +2099,12 @@ Partial Class formUtamaAdmin
         Me.tlpInformasiMasuk.Controls.Add(Me.lblPetugasMasuk, 2, 0)
         Me.tlpInformasiMasuk.Controls.Add(Me.txtPetugasMasuk, 2, 1)
         Me.tlpInformasiMasuk.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.tlpInformasiMasuk.Location = New System.Drawing.Point(12, 26)
+        Me.tlpInformasiMasuk.Location = New System.Drawing.Point(12, 30)
         Me.tlpInformasiMasuk.Name = "tlpInformasiMasuk"
         Me.tlpInformasiMasuk.RowCount = 2
         Me.tlpInformasiMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24.0!))
         Me.tlpInformasiMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.tlpInformasiMasuk.Size = New System.Drawing.Size(619, 62)
+        Me.tlpInformasiMasuk.Size = New System.Drawing.Size(614, 58)
         Me.tlpInformasiMasuk.TabIndex = 0
         '
         'lblNomorMasuk
@@ -2121,7 +2113,7 @@ Partial Class formUtamaAdmin
         Me.lblNomorMasuk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.lblNomorMasuk.Location = New System.Drawing.Point(3, 0)
         Me.lblNomorMasuk.Name = "lblNomorMasuk"
-        Me.lblNomorMasuk.Size = New System.Drawing.Size(200, 24)
+        Me.lblNomorMasuk.Size = New System.Drawing.Size(198, 24)
         Me.lblNomorMasuk.TabIndex = 0
         Me.lblNomorMasuk.Text = "Nomor Penerimaan"
         '
@@ -2134,7 +2126,7 @@ Partial Class formUtamaAdmin
         Me.txtNomorMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtNomorMasuk.Name = "txtNomorMasuk"
         Me.txtNomorMasuk.ReadOnly = True
-        Me.txtNomorMasuk.Size = New System.Drawing.Size(191, 30)
+        Me.txtNomorMasuk.Size = New System.Drawing.Size(189, 34)
         Me.txtNomorMasuk.TabIndex = 1
         Me.txtNomorMasuk.TabStop = False
         '
@@ -2142,9 +2134,9 @@ Partial Class formUtamaAdmin
         '
         Me.lblTanggalMasuk.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblTanggalMasuk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.lblTanggalMasuk.Location = New System.Drawing.Point(209, 0)
+        Me.lblTanggalMasuk.Location = New System.Drawing.Point(207, 0)
         Me.lblTanggalMasuk.Name = "lblTanggalMasuk"
-        Me.lblTanggalMasuk.Size = New System.Drawing.Size(200, 24)
+        Me.lblTanggalMasuk.Size = New System.Drawing.Size(198, 24)
         Me.lblTanggalMasuk.TabIndex = 2
         Me.lblTanggalMasuk.Text = "Tanggal Penerimaan"
         '
@@ -2153,19 +2145,19 @@ Partial Class formUtamaAdmin
         Me.dtpTanggalMasuk.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dtpTanggalMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.dtpTanggalMasuk.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpTanggalMasuk.Location = New System.Drawing.Point(209, 27)
+        Me.dtpTanggalMasuk.Location = New System.Drawing.Point(207, 27)
         Me.dtpTanggalMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.dtpTanggalMasuk.Name = "dtpTanggalMasuk"
-        Me.dtpTanggalMasuk.Size = New System.Drawing.Size(191, 30)
+        Me.dtpTanggalMasuk.Size = New System.Drawing.Size(189, 34)
         Me.dtpTanggalMasuk.TabIndex = 0
         '
         'lblPetugasMasuk
         '
         Me.lblPetugasMasuk.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblPetugasMasuk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.lblPetugasMasuk.Location = New System.Drawing.Point(415, 0)
+        Me.lblPetugasMasuk.Location = New System.Drawing.Point(411, 0)
         Me.lblPetugasMasuk.Name = "lblPetugasMasuk"
-        Me.lblPetugasMasuk.Size = New System.Drawing.Size(201, 24)
+        Me.lblPetugasMasuk.Size = New System.Drawing.Size(200, 24)
         Me.lblPetugasMasuk.TabIndex = 3
         Me.lblPetugasMasuk.Text = "Petugas Penerima"
         '
@@ -2174,11 +2166,11 @@ Partial Class formUtamaAdmin
         Me.txtPetugasMasuk.BackColor = System.Drawing.Color.FromArgb(CType(CType(244, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(244, Byte), Integer))
         Me.txtPetugasMasuk.Dock = System.Windows.Forms.DockStyle.Fill
         Me.txtPetugasMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.txtPetugasMasuk.Location = New System.Drawing.Point(415, 27)
+        Me.txtPetugasMasuk.Location = New System.Drawing.Point(411, 27)
         Me.txtPetugasMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtPetugasMasuk.Name = "txtPetugasMasuk"
         Me.txtPetugasMasuk.ReadOnly = True
-        Me.txtPetugasMasuk.Size = New System.Drawing.Size(192, 30)
+        Me.txtPetugasMasuk.Size = New System.Drawing.Size(191, 34)
         Me.txtPetugasMasuk.TabIndex = 4
         Me.txtPetugasMasuk.TabStop = False
         '
@@ -2192,7 +2184,7 @@ Partial Class formUtamaAdmin
         Me.grpFormPenerimaan.Margin = New System.Windows.Forms.Padding(0, 0, 0, 14)
         Me.grpFormPenerimaan.Name = "grpFormPenerimaan"
         Me.grpFormPenerimaan.Padding = New System.Windows.Forms.Padding(12, 6, 12, 10)
-        Me.grpFormPenerimaan.Size = New System.Drawing.Size(643, 240)
+        Me.grpFormPenerimaan.Size = New System.Drawing.Size(638, 240)
         Me.grpFormPenerimaan.TabIndex = 2
         Me.grpFormPenerimaan.TabStop = False
         Me.grpFormPenerimaan.Text = "Form Penerimaan Barang"
@@ -2220,7 +2212,7 @@ Partial Class formUtamaAdmin
         Me.tlpFormPenerimaan.Controls.Add(Me.lblTotalHargaBeliValue, 1, 7)
         Me.tlpFormPenerimaan.Controls.Add(Me.pnlButtonsPenerimaan, 0, 8)
         Me.tlpFormPenerimaan.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.tlpFormPenerimaan.Location = New System.Drawing.Point(12, 26)
+        Me.tlpFormPenerimaan.Location = New System.Drawing.Point(12, 30)
         Me.tlpFormPenerimaan.Name = "tlpFormPenerimaan"
         Me.tlpFormPenerimaan.RowCount = 9
         Me.tlpFormPenerimaan.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22.0!))
@@ -2232,7 +2224,7 @@ Partial Class formUtamaAdmin
         Me.tlpFormPenerimaan.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22.0!))
         Me.tlpFormPenerimaan.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30.0!))
         Me.tlpFormPenerimaan.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40.0!))
-        Me.tlpFormPenerimaan.Size = New System.Drawing.Size(619, 204)
+        Me.tlpFormPenerimaan.Size = New System.Drawing.Size(614, 200)
         Me.tlpFormPenerimaan.TabIndex = 0
         '
         'lblKategoriMasuk
@@ -2244,7 +2236,7 @@ Partial Class formUtamaAdmin
         Me.lblKategoriMasuk.Location = New System.Drawing.Point(3, 0)
         Me.lblKategoriMasuk.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblKategoriMasuk.Name = "lblKategoriMasuk"
-        Me.lblKategoriMasuk.Size = New System.Drawing.Size(303, 18)
+        Me.lblKategoriMasuk.Size = New System.Drawing.Size(301, 18)
         Me.lblKategoriMasuk.TabIndex = 0
         Me.lblKategoriMasuk.Text = "Kategori"
         Me.lblKategoriMasuk.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2258,7 +2250,7 @@ Partial Class formUtamaAdmin
         Me.cmbKategoriMasuk.Location = New System.Drawing.Point(3, 25)
         Me.cmbKategoriMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.cmbKategoriMasuk.Name = "cmbKategoriMasuk"
-        Me.cmbKategoriMasuk.Size = New System.Drawing.Size(294, 31)
+        Me.cmbKategoriMasuk.Size = New System.Drawing.Size(292, 36)
         Me.cmbKategoriMasuk.TabIndex = 1
         '
         'lblKodeBarangMasukForm
@@ -2267,10 +2259,10 @@ Partial Class formUtamaAdmin
         Me.lblKodeBarangMasukForm.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblKodeBarangMasukForm.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.lblKodeBarangMasukForm.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.lblKodeBarangMasukForm.Location = New System.Drawing.Point(312, 0)
+        Me.lblKodeBarangMasukForm.Location = New System.Drawing.Point(310, 0)
         Me.lblKodeBarangMasukForm.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblKodeBarangMasukForm.Name = "lblKodeBarangMasukForm"
-        Me.lblKodeBarangMasukForm.Size = New System.Drawing.Size(304, 18)
+        Me.lblKodeBarangMasukForm.Size = New System.Drawing.Size(301, 18)
         Me.lblKodeBarangMasukForm.TabIndex = 2
         Me.lblKodeBarangMasukForm.Text = "Kode Barang"
         Me.lblKodeBarangMasukForm.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2281,11 +2273,11 @@ Partial Class formUtamaAdmin
         Me.txtKodeBarangMasukForm.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtKodeBarangMasukForm.Dock = System.Windows.Forms.DockStyle.Fill
         Me.txtKodeBarangMasukForm.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.txtKodeBarangMasukForm.Location = New System.Drawing.Point(312, 25)
+        Me.txtKodeBarangMasukForm.Location = New System.Drawing.Point(310, 25)
         Me.txtKodeBarangMasukForm.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtKodeBarangMasukForm.Name = "txtKodeBarangMasukForm"
         Me.txtKodeBarangMasukForm.ReadOnly = True
-        Me.txtKodeBarangMasukForm.Size = New System.Drawing.Size(295, 30)
+        Me.txtKodeBarangMasukForm.Size = New System.Drawing.Size(292, 34)
         Me.txtKodeBarangMasukForm.TabIndex = 3
         Me.txtKodeBarangMasukForm.TabStop = False
         '
@@ -2298,7 +2290,7 @@ Partial Class formUtamaAdmin
         Me.lblNamaBarangMasukForm.Location = New System.Drawing.Point(3, 52)
         Me.lblNamaBarangMasukForm.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblNamaBarangMasukForm.Name = "lblNamaBarangMasukForm"
-        Me.lblNamaBarangMasukForm.Size = New System.Drawing.Size(303, 18)
+        Me.lblNamaBarangMasukForm.Size = New System.Drawing.Size(301, 18)
         Me.lblNamaBarangMasukForm.TabIndex = 4
         Me.lblNamaBarangMasukForm.Text = "Nama Barang"
         Me.lblNamaBarangMasukForm.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2311,7 +2303,7 @@ Partial Class formUtamaAdmin
         Me.txtNamaBarangMasukForm.Location = New System.Drawing.Point(3, 77)
         Me.txtNamaBarangMasukForm.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtNamaBarangMasukForm.Name = "txtNamaBarangMasukForm"
-        Me.txtNamaBarangMasukForm.Size = New System.Drawing.Size(294, 30)
+        Me.txtNamaBarangMasukForm.Size = New System.Drawing.Size(292, 34)
         Me.txtNamaBarangMasukForm.TabIndex = 5
         '
         'lblSatuanMasukForm
@@ -2320,10 +2312,10 @@ Partial Class formUtamaAdmin
         Me.lblSatuanMasukForm.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblSatuanMasukForm.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.lblSatuanMasukForm.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.lblSatuanMasukForm.Location = New System.Drawing.Point(312, 52)
+        Me.lblSatuanMasukForm.Location = New System.Drawing.Point(310, 52)
         Me.lblSatuanMasukForm.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblSatuanMasukForm.Name = "lblSatuanMasukForm"
-        Me.lblSatuanMasukForm.Size = New System.Drawing.Size(304, 18)
+        Me.lblSatuanMasukForm.Size = New System.Drawing.Size(301, 18)
         Me.lblSatuanMasukForm.TabIndex = 6
         Me.lblSatuanMasukForm.Text = "Satuan"
         Me.lblSatuanMasukForm.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2334,11 +2326,11 @@ Partial Class formUtamaAdmin
         Me.txtSatuanMasukForm.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtSatuanMasukForm.Dock = System.Windows.Forms.DockStyle.Fill
         Me.txtSatuanMasukForm.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.txtSatuanMasukForm.Location = New System.Drawing.Point(312, 77)
+        Me.txtSatuanMasukForm.Location = New System.Drawing.Point(310, 77)
         Me.txtSatuanMasukForm.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtSatuanMasukForm.Name = "txtSatuanMasukForm"
         Me.txtSatuanMasukForm.ReadOnly = True
-        Me.txtSatuanMasukForm.Size = New System.Drawing.Size(295, 30)
+        Me.txtSatuanMasukForm.Size = New System.Drawing.Size(292, 34)
         Me.txtSatuanMasukForm.TabIndex = 7
         Me.txtSatuanMasukForm.TabStop = False
         '
@@ -2351,7 +2343,7 @@ Partial Class formUtamaAdmin
         Me.lblHargaBeliMasukForm.Location = New System.Drawing.Point(3, 104)
         Me.lblHargaBeliMasukForm.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblHargaBeliMasukForm.Name = "lblHargaBeliMasukForm"
-        Me.lblHargaBeliMasukForm.Size = New System.Drawing.Size(303, 18)
+        Me.lblHargaBeliMasukForm.Size = New System.Drawing.Size(301, 18)
         Me.lblHargaBeliMasukForm.TabIndex = 8
         Me.lblHargaBeliMasukForm.Text = "Harga Beli per Unit (Rp)"
         Me.lblHargaBeliMasukForm.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2364,7 +2356,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliMasukForm.Location = New System.Drawing.Point(3, 129)
         Me.txtHargaBeliMasukForm.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtHargaBeliMasukForm.Name = "txtHargaBeliMasukForm"
-        Me.txtHargaBeliMasukForm.Size = New System.Drawing.Size(294, 30)
+        Me.txtHargaBeliMasukForm.Size = New System.Drawing.Size(292, 34)
         Me.txtHargaBeliMasukForm.TabIndex = 9
         Me.txtHargaBeliMasukForm.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -2374,10 +2366,10 @@ Partial Class formUtamaAdmin
         Me.lblHargaJualMasukForm.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblHargaJualMasukForm.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.lblHargaJualMasukForm.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.lblHargaJualMasukForm.Location = New System.Drawing.Point(312, 104)
+        Me.lblHargaJualMasukForm.Location = New System.Drawing.Point(310, 104)
         Me.lblHargaJualMasukForm.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblHargaJualMasukForm.Name = "lblHargaJualMasukForm"
-        Me.lblHargaJualMasukForm.Size = New System.Drawing.Size(304, 18)
+        Me.lblHargaJualMasukForm.Size = New System.Drawing.Size(301, 18)
         Me.lblHargaJualMasukForm.TabIndex = 10
         Me.lblHargaJualMasukForm.Text = "Harga Jual per Unit (Rp)"
         Me.lblHargaJualMasukForm.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2387,10 +2379,10 @@ Partial Class formUtamaAdmin
         Me.txtHargaJualMasukForm.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtHargaJualMasukForm.Dock = System.Windows.Forms.DockStyle.Fill
         Me.txtHargaJualMasukForm.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.txtHargaJualMasukForm.Location = New System.Drawing.Point(312, 129)
+        Me.txtHargaJualMasukForm.Location = New System.Drawing.Point(310, 129)
         Me.txtHargaJualMasukForm.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtHargaJualMasukForm.Name = "txtHargaJualMasukForm"
-        Me.txtHargaJualMasukForm.Size = New System.Drawing.Size(295, 30)
+        Me.txtHargaJualMasukForm.Size = New System.Drawing.Size(292, 34)
         Me.txtHargaJualMasukForm.TabIndex = 11
         Me.txtHargaJualMasukForm.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -2403,7 +2395,7 @@ Partial Class formUtamaAdmin
         Me.lblJumlahDiterimaForm.Location = New System.Drawing.Point(3, 156)
         Me.lblJumlahDiterimaForm.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblJumlahDiterimaForm.Name = "lblJumlahDiterimaForm"
-        Me.lblJumlahDiterimaForm.Size = New System.Drawing.Size(303, 18)
+        Me.lblJumlahDiterimaForm.Size = New System.Drawing.Size(301, 18)
         Me.lblJumlahDiterimaForm.TabIndex = 12
         Me.lblJumlahDiterimaForm.Text = "Jumlah Diterima"
         Me.lblJumlahDiterimaForm.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2417,7 +2409,7 @@ Partial Class formUtamaAdmin
         Me.nudJumlahDiterimaForm.Maximum = New Decimal(New Integer() {1000000, 0, 0, 0})
         Me.nudJumlahDiterimaForm.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.nudJumlahDiterimaForm.Name = "nudJumlahDiterimaForm"
-        Me.nudJumlahDiterimaForm.Size = New System.Drawing.Size(294, 30)
+        Me.nudJumlahDiterimaForm.Size = New System.Drawing.Size(292, 34)
         Me.nudJumlahDiterimaForm.TabIndex = 13
         Me.nudJumlahDiterimaForm.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.nudJumlahDiterimaForm.ThousandsSeparator = True
@@ -2429,10 +2421,10 @@ Partial Class formUtamaAdmin
         Me.lblTotalHargaBeliForm.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblTotalHargaBeliForm.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.lblTotalHargaBeliForm.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.lblTotalHargaBeliForm.Location = New System.Drawing.Point(312, 156)
+        Me.lblTotalHargaBeliForm.Location = New System.Drawing.Point(310, 156)
         Me.lblTotalHargaBeliForm.Margin = New System.Windows.Forms.Padding(3, 0, 3, 4)
         Me.lblTotalHargaBeliForm.Name = "lblTotalHargaBeliForm"
-        Me.lblTotalHargaBeliForm.Size = New System.Drawing.Size(304, 18)
+        Me.lblTotalHargaBeliForm.Size = New System.Drawing.Size(301, 18)
         Me.lblTotalHargaBeliForm.TabIndex = 14
         Me.lblTotalHargaBeliForm.Text = "Total Harga Beli"
         Me.lblTotalHargaBeliForm.TextAlign = System.Drawing.ContentAlignment.BottomLeft
@@ -2442,10 +2434,10 @@ Partial Class formUtamaAdmin
         Me.lblTotalHargaBeliValue.Dock = System.Windows.Forms.DockStyle.Fill
         Me.lblTotalHargaBeliValue.Font = New System.Drawing.Font("Segoe UI", 11.0!, System.Drawing.FontStyle.Bold)
         Me.lblTotalHargaBeliValue.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.lblTotalHargaBeliValue.Location = New System.Drawing.Point(312, 181)
+        Me.lblTotalHargaBeliValue.Location = New System.Drawing.Point(310, 181)
         Me.lblTotalHargaBeliValue.Margin = New System.Windows.Forms.Padding(3, 3, 3, 0)
         Me.lblTotalHargaBeliValue.Name = "lblTotalHargaBeliValue"
-        Me.lblTotalHargaBeliValue.Size = New System.Drawing.Size(304, 27)
+        Me.lblTotalHargaBeliValue.Size = New System.Drawing.Size(301, 27)
         Me.lblTotalHargaBeliValue.TabIndex = 15
         Me.lblTotalHargaBeliValue.Text = "Rp —"
         Me.lblTotalHargaBeliValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -2458,7 +2450,7 @@ Partial Class formUtamaAdmin
         Me.pnlButtonsPenerimaan.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlButtonsPenerimaan.Location = New System.Drawing.Point(3, 211)
         Me.pnlButtonsPenerimaan.Name = "pnlButtonsPenerimaan"
-        Me.pnlButtonsPenerimaan.Size = New System.Drawing.Size(613, 34)
+        Me.pnlButtonsPenerimaan.Size = New System.Drawing.Size(608, 34)
         Me.pnlButtonsPenerimaan.TabIndex = 16
         '
         'btnBatalPenerimaan
@@ -2471,7 +2463,7 @@ Partial Class formUtamaAdmin
         Me.btnBatalPenerimaan.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnBatalPenerimaan.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.btnBatalPenerimaan.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.btnBatalPenerimaan.Location = New System.Drawing.Point(396, 0)
+        Me.btnBatalPenerimaan.Location = New System.Drawing.Point(391, 0)
         Me.btnBatalPenerimaan.Margin = New System.Windows.Forms.Padding(0, 0, 10, 0)
         Me.btnBatalPenerimaan.Name = "btnBatalPenerimaan"
         Me.btnBatalPenerimaan.Size = New System.Drawing.Size(100, 34)
@@ -2490,7 +2482,7 @@ Partial Class formUtamaAdmin
         Me.btnSimpanPenerimaan.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSimpanPenerimaan.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
         Me.btnSimpanPenerimaan.ForeColor = System.Drawing.Color.White
-        Me.btnSimpanPenerimaan.Location = New System.Drawing.Point(506, 0)
+        Me.btnSimpanPenerimaan.Location = New System.Drawing.Point(501, 0)
         Me.btnSimpanPenerimaan.Name = "btnSimpanPenerimaan"
         Me.btnSimpanPenerimaan.Size = New System.Drawing.Size(107, 34)
         Me.btnSimpanPenerimaan.TabIndex = 0
@@ -2507,7 +2499,7 @@ Partial Class formUtamaAdmin
         Me.pnlDetailBarangMasuk.Margin = New System.Windows.Forms.Padding(0, 0, 0, 14)
         Me.pnlDetailBarangMasuk.Name = "pnlDetailBarangMasuk"
         Me.pnlDetailBarangMasuk.Padding = New System.Windows.Forms.Padding(16)
-        Me.pnlDetailBarangMasuk.Size = New System.Drawing.Size(643, 216)
+        Me.pnlDetailBarangMasuk.Size = New System.Drawing.Size(638, 216)
         Me.pnlDetailBarangMasuk.TabIndex = 3
         '
         'dgvDetailBarangMasuk
@@ -2515,32 +2507,32 @@ Partial Class formUtamaAdmin
         Me.dgvDetailBarangMasuk.AllowUserToAddRows = False
         Me.dgvDetailBarangMasuk.AllowUserToDeleteRows = False
         Me.dgvDetailBarangMasuk.AllowUserToResizeRows = False
-        DataGridViewCellStyle84.BackColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(250, Byte), Integer))
-        Me.dgvDetailBarangMasuk.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle84
+        DataGridViewCellStyle18.BackColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(250, Byte), Integer))
+        Me.dgvDetailBarangMasuk.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle18
         Me.dgvDetailBarangMasuk.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.dgvDetailBarangMasuk.BackgroundColor = System.Drawing.Color.White
         Me.dgvDetailBarangMasuk.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.dgvDetailBarangMasuk.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
         Me.dgvDetailBarangMasuk.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle85.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle85.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
-        DataGridViewCellStyle85.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle85.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle85.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle85.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle85.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvDetailBarangMasuk.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle85
+        DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
+        DataGridViewCellStyle19.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle19.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle19.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle19.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvDetailBarangMasuk.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle19
         Me.dgvDetailBarangMasuk.ColumnHeadersHeight = 52
         Me.dgvDetailBarangMasuk.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.dgvDetailBarangMasuk.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.colMasukKode, Me.colMasukNama, Me.colMasukJumlah, Me.colMasukHarga, Me.colMasukSubtotal, Me.colMasukHapus})
-        DataGridViewCellStyle89.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle89.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle89.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle89.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        DataGridViewCellStyle89.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
-        DataGridViewCellStyle89.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle89.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvDetailBarangMasuk.DefaultCellStyle = DataGridViewCellStyle89
+        DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle23.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle23.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle23.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
+        DataGridViewCellStyle23.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
+        DataGridViewCellStyle23.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvDetailBarangMasuk.DefaultCellStyle = DataGridViewCellStyle23
         Me.dgvDetailBarangMasuk.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dgvDetailBarangMasuk.EnableHeadersVisualStyles = False
         Me.dgvDetailBarangMasuk.GridColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
@@ -2552,7 +2544,7 @@ Partial Class formUtamaAdmin
         Me.dgvDetailBarangMasuk.RowHeadersWidth = 51
         Me.dgvDetailBarangMasuk.RowTemplate.Height = 36
         Me.dgvDetailBarangMasuk.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvDetailBarangMasuk.Size = New System.Drawing.Size(611, 146)
+        Me.dgvDetailBarangMasuk.Size = New System.Drawing.Size(606, 146)
         Me.dgvDetailBarangMasuk.TabIndex = 5
         '
         'colMasukKode
@@ -2573,8 +2565,8 @@ Partial Class formUtamaAdmin
         '
         'colMasukJumlah
         '
-        DataGridViewCellStyle86.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.colMasukJumlah.DefaultCellStyle = DataGridViewCellStyle86
+        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.colMasukJumlah.DefaultCellStyle = DataGridViewCellStyle20
         Me.colMasukJumlah.FillWeight = 120.0!
         Me.colMasukJumlah.HeaderText = "Jumlah Diterima"
         Me.colMasukJumlah.MinimumWidth = 80
@@ -2583,8 +2575,8 @@ Partial Class formUtamaAdmin
         '
         'colMasukHarga
         '
-        DataGridViewCellStyle87.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.colMasukHarga.DefaultCellStyle = DataGridViewCellStyle87
+        DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.colMasukHarga.DefaultCellStyle = DataGridViewCellStyle21
         Me.colMasukHarga.FillWeight = 140.0!
         Me.colMasukHarga.HeaderText = "Harga Beli (Rp)"
         Me.colMasukHarga.MinimumWidth = 100
@@ -2593,8 +2585,8 @@ Partial Class formUtamaAdmin
         '
         'colMasukSubtotal
         '
-        DataGridViewCellStyle88.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.colMasukSubtotal.DefaultCellStyle = DataGridViewCellStyle88
+        DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.colMasukSubtotal.DefaultCellStyle = DataGridViewCellStyle22
         Me.colMasukSubtotal.FillWeight = 150.0!
         Me.colMasukSubtotal.HeaderText = "Subtotal (Rp)"
         Me.colMasukSubtotal.MinimumWidth = 110
@@ -2620,7 +2612,7 @@ Partial Class formUtamaAdmin
         Me.lblJudulDetailMasuk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblJudulDetailMasuk.Location = New System.Drawing.Point(16, 16)
         Me.lblJudulDetailMasuk.Name = "lblJudulDetailMasuk"
-        Me.lblJudulDetailMasuk.Size = New System.Drawing.Size(611, 38)
+        Me.lblJudulDetailMasuk.Size = New System.Drawing.Size(606, 38)
         Me.lblJudulDetailMasuk.TabIndex = 6
         Me.lblJudulDetailMasuk.Text = "Daftar Barang dalam Penerimaan Ini"
         '
@@ -2637,7 +2629,7 @@ Partial Class formUtamaAdmin
         Me.pnlFooterBarangMasuk.Margin = New System.Windows.Forms.Padding(0, 0, 0, 14)
         Me.pnlFooterBarangMasuk.Name = "pnlFooterBarangMasuk"
         Me.pnlFooterBarangMasuk.Padding = New System.Windows.Forms.Padding(16, 12, 16, 12)
-        Me.pnlFooterBarangMasuk.Size = New System.Drawing.Size(643, 68)
+        Me.pnlFooterBarangMasuk.Size = New System.Drawing.Size(638, 68)
         Me.pnlFooterBarangMasuk.TabIndex = 4
         '
         'lblNominalBarangMasuk
@@ -2647,7 +2639,7 @@ Partial Class formUtamaAdmin
         Me.lblNominalBarangMasuk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblNominalBarangMasuk.Location = New System.Drawing.Point(206, 12)
         Me.lblNominalBarangMasuk.Name = "lblNominalBarangMasuk"
-        Me.lblNominalBarangMasuk.Size = New System.Drawing.Size(146, 44)
+        Me.lblNominalBarangMasuk.Size = New System.Drawing.Size(141, 44)
         Me.lblNominalBarangMasuk.TabIndex = 0
         Me.lblNominalBarangMasuk.Text = "Rp —"
         Me.lblNominalBarangMasuk.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -2673,7 +2665,7 @@ Partial Class formUtamaAdmin
         Me.btnBatalMasuk.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(CType(CType(221, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(223, Byte), Integer))
         Me.btnBatalMasuk.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnBatalMasuk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.btnBatalMasuk.Location = New System.Drawing.Point(352, 12)
+        Me.btnBatalMasuk.Location = New System.Drawing.Point(347, 12)
         Me.btnBatalMasuk.Name = "btnBatalMasuk"
         Me.btnBatalMasuk.Size = New System.Drawing.Size(100, 44)
         Me.btnBatalMasuk.TabIndex = 6
@@ -2683,7 +2675,7 @@ Partial Class formUtamaAdmin
         'pnlJarakTombolMasuk
         '
         Me.pnlJarakTombolMasuk.Dock = System.Windows.Forms.DockStyle.Right
-        Me.pnlJarakTombolMasuk.Location = New System.Drawing.Point(452, 12)
+        Me.pnlJarakTombolMasuk.Location = New System.Drawing.Point(447, 12)
         Me.pnlJarakTombolMasuk.Name = "pnlJarakTombolMasuk"
         Me.pnlJarakTombolMasuk.Size = New System.Drawing.Size(10, 44)
         Me.pnlJarakTombolMasuk.TabIndex = 7
@@ -2698,7 +2690,7 @@ Partial Class formUtamaAdmin
         Me.btnSimpanMasuk.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(CType(CType(43, Byte), Integer), CType(CType(106, Byte), Integer), CType(CType(64, Byte), Integer))
         Me.btnSimpanMasuk.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSimpanMasuk.ForeColor = System.Drawing.Color.White
-        Me.btnSimpanMasuk.Location = New System.Drawing.Point(462, 12)
+        Me.btnSimpanMasuk.Location = New System.Drawing.Point(457, 12)
         Me.btnSimpanMasuk.Name = "btnSimpanMasuk"
         Me.btnSimpanMasuk.Size = New System.Drawing.Size(165, 44)
         Me.btnSimpanMasuk.TabIndex = 7
@@ -2710,7 +2702,7 @@ Partial Class formUtamaAdmin
         Me.pnlFormDaftarBarangMasuk.BackColor = System.Drawing.Color.White
         Me.pnlFormDaftarBarangMasuk.Controls.Add(Me.tlpFormDaftarBarangMasuk)
         Me.pnlFormDaftarBarangMasuk.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlFormDaftarBarangMasuk.Location = New System.Drawing.Point(651, 0)
+        Me.pnlFormDaftarBarangMasuk.Location = New System.Drawing.Point(646, 0)
         Me.pnlFormDaftarBarangMasuk.Margin = New System.Windows.Forms.Padding(8, 0, 0, 0)
         Me.pnlFormDaftarBarangMasuk.MinimumSize = New System.Drawing.Size(372, 0)
         Me.pnlFormDaftarBarangMasuk.Name = "pnlFormDaftarBarangMasuk"
@@ -2791,7 +2783,7 @@ Partial Class formUtamaAdmin
         Me.txtKodeBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtKodeBarangMasuk.Location = New System.Drawing.Point(3, 63)
         Me.txtKodeBarangMasuk.Name = "txtKodeBarangMasuk"
-        Me.txtKodeBarangMasuk.Size = New System.Drawing.Size(342, 30)
+        Me.txtKodeBarangMasuk.Size = New System.Drawing.Size(342, 34)
         Me.txtKodeBarangMasuk.TabIndex = 0
         '
         'lblNamaBarangMasuk
@@ -2810,7 +2802,7 @@ Partial Class formUtamaAdmin
         Me.txtNamaBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtNamaBarangMasuk.Location = New System.Drawing.Point(3, 121)
         Me.txtNamaBarangMasuk.Name = "txtNamaBarangMasuk"
-        Me.txtNamaBarangMasuk.Size = New System.Drawing.Size(342, 30)
+        Me.txtNamaBarangMasuk.Size = New System.Drawing.Size(342, 34)
         Me.txtNamaBarangMasuk.TabIndex = 1
         '
         'lblKategoriBarangMasuk
@@ -2829,7 +2821,7 @@ Partial Class formUtamaAdmin
         Me.cmbKategoriBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.cmbKategoriBarangMasuk.Location = New System.Drawing.Point(3, 179)
         Me.cmbKategoriBarangMasuk.Name = "cmbKategoriBarangMasuk"
-        Me.cmbKategoriBarangMasuk.Size = New System.Drawing.Size(342, 31)
+        Me.cmbKategoriBarangMasuk.Size = New System.Drawing.Size(342, 36)
         Me.cmbKategoriBarangMasuk.TabIndex = 2
         '
         'lblSatuanBarangMasuk
@@ -2848,7 +2840,7 @@ Partial Class formUtamaAdmin
         Me.txtSatuanBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtSatuanBarangMasuk.Location = New System.Drawing.Point(3, 237)
         Me.txtSatuanBarangMasuk.Name = "txtSatuanBarangMasuk"
-        Me.txtSatuanBarangMasuk.Size = New System.Drawing.Size(342, 30)
+        Me.txtSatuanBarangMasuk.Size = New System.Drawing.Size(342, 34)
         Me.txtSatuanBarangMasuk.TabIndex = 3
         '
         'lblHargaBeliBarangMasuk
@@ -2867,7 +2859,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtHargaBeliBarangMasuk.Location = New System.Drawing.Point(3, 295)
         Me.txtHargaBeliBarangMasuk.Name = "txtHargaBeliBarangMasuk"
-        Me.txtHargaBeliBarangMasuk.Size = New System.Drawing.Size(342, 30)
+        Me.txtHargaBeliBarangMasuk.Size = New System.Drawing.Size(342, 34)
         Me.txtHargaBeliBarangMasuk.TabIndex = 4
         Me.txtHargaBeliBarangMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -2887,7 +2879,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaJualBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtHargaJualBarangMasuk.Location = New System.Drawing.Point(3, 353)
         Me.txtHargaJualBarangMasuk.Name = "txtHargaJualBarangMasuk"
-        Me.txtHargaJualBarangMasuk.Size = New System.Drawing.Size(342, 30)
+        Me.txtHargaJualBarangMasuk.Size = New System.Drawing.Size(342, 34)
         Me.txtHargaJualBarangMasuk.TabIndex = 5
         Me.txtHargaJualBarangMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -2908,7 +2900,7 @@ Partial Class formUtamaAdmin
         Me.cmbStatusBarangMasuk.Items.AddRange(New Object() {"Aktif", "Nonaktif"})
         Me.cmbStatusBarangMasuk.Location = New System.Drawing.Point(3, 411)
         Me.cmbStatusBarangMasuk.Name = "cmbStatusBarangMasuk"
-        Me.cmbStatusBarangMasuk.Size = New System.Drawing.Size(342, 31)
+        Me.cmbStatusBarangMasuk.Size = New System.Drawing.Size(342, 36)
         Me.cmbStatusBarangMasuk.TabIndex = 6
         '
         'tlpTombolDaftarBarangMasuk
@@ -3160,7 +3152,7 @@ Partial Class formUtamaAdmin
         Me.txtCariDataStok.Location = New System.Drawing.Point(3, 27)
         Me.txtCariDataStok.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtCariDataStok.Name = "txtCariDataStok"
-        Me.txtCariDataStok.Size = New System.Drawing.Size(616, 30)
+        Me.txtCariDataStok.Size = New System.Drawing.Size(616, 34)
         Me.txtCariDataStok.TabIndex = 0
         '
         'cmbKondisiStok
@@ -3171,7 +3163,7 @@ Partial Class formUtamaAdmin
         Me.cmbKondisiStok.Items.AddRange(New Object() {"Semua kondisi", "Tersedia (lebih dari 10)", "Menipis (1–10)", "Habis (0)"})
         Me.cmbKondisiStok.Location = New System.Drawing.Point(634, 27)
         Me.cmbKondisiStok.Name = "cmbKondisiStok"
-        Me.cmbKondisiStok.Size = New System.Drawing.Size(415, 31)
+        Me.cmbKondisiStok.Size = New System.Drawing.Size(415, 36)
         Me.cmbKondisiStok.TabIndex = 1
         '
         'pnlTabelDataStok
@@ -3192,34 +3184,34 @@ Partial Class formUtamaAdmin
         Me.dgvDataStok.AllowUserToAddRows = False
         Me.dgvDataStok.AllowUserToDeleteRows = False
         Me.dgvDataStok.AllowUserToResizeRows = False
-        DataGridViewCellStyle90.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(249, Byte), Integer), CType(CType(247, Byte), Integer))
-        Me.dgvDataStok.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle90
+        DataGridViewCellStyle24.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(249, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.dgvDataStok.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle24
         Me.dgvDataStok.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.dgvDataStok.BackgroundColor = System.Drawing.Color.White
         Me.dgvDataStok.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.dgvDataStok.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
         Me.dgvDataStok.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle91.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle91.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
-        DataGridViewCellStyle91.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle91.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle91.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        DataGridViewCellStyle91.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
-        DataGridViewCellStyle91.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle91.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvDataStok.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle91
+        DataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
+        DataGridViewCellStyle25.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle25.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle25.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        DataGridViewCellStyle25.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(229, Byte), Integer))
+        DataGridViewCellStyle25.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle25.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvDataStok.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle25
         Me.dgvDataStok.ColumnHeadersHeight = 42
         Me.dgvDataStok.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.dgvDataStok.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.colStokKode, Me.colStokNama, Me.colStokSatuan, Me.colStokJumlah, Me.colStokKondisi, Me.colStokRiwayat})
-        DataGridViewCellStyle94.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle94.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle94.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle94.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        DataGridViewCellStyle94.Padding = New System.Windows.Forms.Padding(6, 0, 6, 0)
-        DataGridViewCellStyle94.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(207, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(214, Byte), Integer))
-        DataGridViewCellStyle94.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle94.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvDataStok.DefaultCellStyle = DataGridViewCellStyle94
+        DataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle28.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle28.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle28.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
+        DataGridViewCellStyle28.Padding = New System.Windows.Forms.Padding(6, 0, 6, 0)
+        DataGridViewCellStyle28.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(207, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(214, Byte), Integer))
+        DataGridViewCellStyle28.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle28.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvDataStok.DefaultCellStyle = DataGridViewCellStyle28
         Me.dgvDataStok.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dgvDataStok.EnableHeadersVisualStyles = False
         Me.dgvDataStok.GridColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
@@ -3260,11 +3252,11 @@ Partial Class formUtamaAdmin
         '
         'colStokJumlah
         '
-        DataGridViewCellStyle92.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle92.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle92.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle92.Format = "N0"
-        Me.colStokJumlah.DefaultCellStyle = DataGridViewCellStyle92
+        DataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle26.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle26.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle26.Format = "N0"
+        Me.colStokJumlah.DefaultCellStyle = DataGridViewCellStyle26
         Me.colStokJumlah.FillWeight = 90.0!
         Me.colStokJumlah.HeaderText = "Stok Saat Ini"
         Me.colStokJumlah.MinimumWidth = 6
@@ -3281,13 +3273,13 @@ Partial Class formUtamaAdmin
         '
         'colStokRiwayat
         '
-        DataGridViewCellStyle93.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle93.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(248, Byte), Integer), CType(CType(243, Byte), Integer))
-        DataGridViewCellStyle93.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
-        DataGridViewCellStyle93.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle93.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(220, Byte), Integer))
-        DataGridViewCellStyle93.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.colStokRiwayat.DefaultCellStyle = DataGridViewCellStyle93
+        DataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle27.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(248, Byte), Integer), CType(CType(243, Byte), Integer))
+        DataGridViewCellStyle27.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        DataGridViewCellStyle27.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle27.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(220, Byte), Integer))
+        DataGridViewCellStyle27.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        Me.colStokRiwayat.DefaultCellStyle = DataGridViewCellStyle27
         Me.colStokRiwayat.FillWeight = 110.0!
         Me.colStokRiwayat.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.colStokRiwayat.HeaderText = "Aksi"
@@ -3364,7 +3356,7 @@ Partial Class formUtamaAdmin
         Me.txtCariBarangMasuk.Location = New System.Drawing.Point(3, 3)
         Me.txtCariBarangMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtCariBarangMasuk.Name = "txtCariBarangMasuk"
-        Me.txtCariBarangMasuk.Size = New System.Drawing.Size(497, 30)
+        Me.txtCariBarangMasuk.Size = New System.Drawing.Size(497, 34)
         Me.txtCariBarangMasuk.TabIndex = 0
         '
         'lblInfoBarangDiterima
@@ -3436,7 +3428,7 @@ Partial Class formUtamaAdmin
         Me.cmbBarangMasuk.Location = New System.Drawing.Point(3, 63)
         Me.cmbBarangMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.cmbBarangMasuk.Name = "cmbBarangMasuk"
-        Me.cmbBarangMasuk.Size = New System.Drawing.Size(244, 31)
+        Me.cmbBarangMasuk.Size = New System.Drawing.Size(244, 36)
         Me.cmbBarangMasuk.TabIndex = 3
         '
         'nudJumlahMasuk
@@ -3448,7 +3440,7 @@ Partial Class formUtamaAdmin
         Me.nudJumlahMasuk.Maximum = New Decimal(New Integer() {1000000, 0, 0, 0})
         Me.nudJumlahMasuk.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.nudJumlahMasuk.Name = "nudJumlahMasuk"
-        Me.nudJumlahMasuk.Size = New System.Drawing.Size(84, 30)
+        Me.nudJumlahMasuk.Size = New System.Drawing.Size(84, 34)
         Me.nudJumlahMasuk.TabIndex = 5
         Me.nudJumlahMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.nudJumlahMasuk.ThousandsSeparator = True
@@ -3462,7 +3454,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliMasuk.Location = New System.Drawing.Point(361, 63)
         Me.txtHargaBeliMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtHargaBeliMasuk.Name = "txtHargaBeliMasuk"
-        Me.txtHargaBeliMasuk.Size = New System.Drawing.Size(139, 30)
+        Me.txtHargaBeliMasuk.Size = New System.Drawing.Size(139, 34)
         Me.txtHargaBeliMasuk.TabIndex = 7
         Me.txtHargaBeliMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -3501,32 +3493,32 @@ Partial Class formUtamaAdmin
         Me.dgvRiwayatBarangMasuk.AllowUserToAddRows = False
         Me.dgvRiwayatBarangMasuk.AllowUserToDeleteRows = False
         Me.dgvRiwayatBarangMasuk.AllowUserToResizeRows = False
-        DataGridViewCellStyle95.BackColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(250, Byte), Integer))
-        Me.dgvRiwayatBarangMasuk.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle95
+        DataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(250, Byte), Integer))
+        Me.dgvRiwayatBarangMasuk.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle29
         Me.dgvRiwayatBarangMasuk.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.dgvRiwayatBarangMasuk.BackgroundColor = System.Drawing.Color.White
         Me.dgvRiwayatBarangMasuk.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.dgvRiwayatBarangMasuk.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal
         Me.dgvRiwayatBarangMasuk.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle96.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle96.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
-        DataGridViewCellStyle96.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle96.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle96.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle96.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle96.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvRiwayatBarangMasuk.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle96
+        DataGridViewCellStyle30.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle30.BackColor = System.Drawing.Color.FromArgb(CType(CType(235, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(237, Byte), Integer))
+        DataGridViewCellStyle30.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle30.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle30.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle30.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle30.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvRiwayatBarangMasuk.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle30
         Me.dgvRiwayatBarangMasuk.ColumnHeadersHeight = 52
         Me.dgvRiwayatBarangMasuk.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.dgvRiwayatBarangMasuk.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.colRiwayatMasukNomor, Me.colRiwayatMasukTanggal, Me.colRiwayatMasukPetugas, Me.colRiwayatMasukTotal})
-        DataGridViewCellStyle98.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle98.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle98.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle98.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
-        DataGridViewCellStyle98.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
-        DataGridViewCellStyle98.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        DataGridViewCellStyle98.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvRiwayatBarangMasuk.DefaultCellStyle = DataGridViewCellStyle98
+        DataGridViewCellStyle32.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle32.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle32.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle32.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(124, Byte), Integer), CType(CType(111, Byte), Integer))
+        DataGridViewCellStyle32.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(228, Byte), Integer))
+        DataGridViewCellStyle32.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        DataGridViewCellStyle32.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvRiwayatBarangMasuk.DefaultCellStyle = DataGridViewCellStyle32
         Me.dgvRiwayatBarangMasuk.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dgvRiwayatBarangMasuk.EnableHeadersVisualStyles = False
         Me.dgvRiwayatBarangMasuk.GridColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
@@ -3567,8 +3559,8 @@ Partial Class formUtamaAdmin
         '
         'colRiwayatMasukTotal
         '
-        DataGridViewCellStyle97.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.colRiwayatMasukTotal.DefaultCellStyle = DataGridViewCellStyle97
+        DataGridViewCellStyle31.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.colRiwayatMasukTotal.DefaultCellStyle = DataGridViewCellStyle31
         Me.colRiwayatMasukTotal.FillWeight = 200.0!
         Me.colRiwayatMasukTotal.HeaderText = "Nilai Penerimaan (Rp)"
         Me.colRiwayatMasukTotal.MinimumWidth = 140
@@ -3734,7 +3726,7 @@ Partial Class formUtamaAdmin
         '
         Me.nudStokBarang.Location = New System.Drawing.Point(0, 0)
         Me.nudStokBarang.Name = "nudStokBarang"
-        Me.nudStokBarang.Size = New System.Drawing.Size(120, 22)
+        Me.nudStokBarang.Size = New System.Drawing.Size(120, 26)
         Me.nudStokBarang.TabIndex = 0
         '
         'tlpTombolDataBarang
@@ -3761,13 +3753,13 @@ Partial Class formUtamaAdmin
         'DataGridViewImageColumn1
         '
         Me.DataGridViewImageColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
-        DataGridViewCellStyle99.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle99.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle99.NullValue = Nothing
-        DataGridViewCellStyle99.Padding = New System.Windows.Forms.Padding(4)
-        DataGridViewCellStyle99.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(207, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(214, Byte), Integer))
-        DataGridViewCellStyle99.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.DataGridViewImageColumn1.DefaultCellStyle = DataGridViewCellStyle99
+        DataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle33.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle33.NullValue = Nothing
+        DataGridViewCellStyle33.Padding = New System.Windows.Forms.Padding(4)
+        DataGridViewCellStyle33.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(207, Byte), Integer), CType(CType(232, Byte), Integer), CType(CType(214, Byte), Integer))
+        DataGridViewCellStyle33.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        Me.DataGridViewImageColumn1.DefaultCellStyle = DataGridViewCellStyle33
         Me.DataGridViewImageColumn1.Description = "Ubah data barang"
         Me.DataGridViewImageColumn1.HeaderText = "Ubah Data"
         Me.DataGridViewImageColumn1.Image = Global.AgriMartv2.My.Resources.Resources.ic_edit_barang
@@ -3779,7 +3771,7 @@ Partial Class formUtamaAdmin
         '
         'formUtamaAdmin
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 20.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 25.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(247, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(1320, 800)

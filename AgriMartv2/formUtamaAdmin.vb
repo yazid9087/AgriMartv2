@@ -59,6 +59,9 @@ Public Class formUtamaAdmin
         InitializeBarangMasukUI()
         InitializeDashboardCharts()
 
+        ' Luruskan posisi tombol & ikon sidebar
+        LuruskanSidebar()
+
         ' Show default panel
         TampilkanPanel(pnlDashboard, btnDashboard, "Dashboard")
 
@@ -1210,6 +1213,7 @@ Public Class formUtamaAdmin
         pnlDashboard.Visible = False
         pnlDataBarang.Visible = False
         pnlBarangMasuk.Visible = False
+        If pnlRiwayatPenerimaan IsNot Nothing Then pnlRiwayatPenerimaan.Visible = False
 
         ' Tampilkan panel yang dipilih.
         panelTujuan.Visible = True
@@ -1222,6 +1226,7 @@ Public Class formUtamaAdmin
         btnDashboard.BackColor = Color.FromArgb(23, 82, 44)
         btnDataBarang.BackColor = Color.FromArgb(23, 82, 44)
         btnBarangMasuk.BackColor = Color.FromArgb(23, 82, 44)
+        If btnRiwayatPenerimaan IsNot Nothing Then btnRiwayatPenerimaan.BackColor = Color.FromArgb(23, 82, 44)
 
         ' Tandai menu aktif.
         tombolAktif.BackColor = Color.FromArgb(43, 106, 64)
@@ -1603,6 +1608,55 @@ Public Class formUtamaAdmin
     End Sub
 
 #Region "Navigation Click Handlers"
+
+    Private Sub LuruskanSidebar()
+        Dim menuButtons = {btnDashboard, btnDataBarang, btnBarangMasuk, btnRiwayatPenerimaan}
+        Dim targetLeft As Integer = btnDashboard.Left
+        Dim targetWidth As Integer = btnDashboard.Width
+        Dim iconBoxWidth As Integer = 32 ' Kanvas seragam untuk semua ikon
+
+        For Each btn In menuButtons
+            If btn IsNot Nothing Then
+                btn.Left = targetLeft
+                btn.Width = targetWidth
+                btn.TextAlign = ContentAlignment.MiddleLeft
+                btn.ImageAlign = ContentAlignment.MiddleLeft
+                btn.TextImageRelation = TextImageRelation.ImageBeforeText
+                btn.Padding = New Padding(24, 0, 0, 0)
+                btn.Text = "   " & btn.Text.Trim()
+
+                ' Normalisasi lebar gambar ikon agar semua teks mulai di titik X yang sama
+                If btn.Image IsNot Nothing AndAlso btn.Image.Width <> iconBoxWidth Then
+                    Dim normalizedBmp As New Bitmap(iconBoxWidth, btn.Image.Height)
+                    Using g As Graphics = Graphics.FromImage(normalizedBmp)
+                        g.InterpolationMode = InterpolationMode.HighQualityBicubic
+                        Dim offsetX As Integer = (iconBoxWidth - btn.Image.Width) \ 2
+                        g.DrawImage(btn.Image, offsetX, 0, btn.Image.Width, btn.Image.Height)
+                    End Using
+                    btn.Image = normalizedBmp
+                End If
+            End If
+        Next
+
+        ' Jika ikon/teks ternyata dibuat menggunakan PictureBox atau Label terpisah di dalam sidebar
+        Dim sidebarContainer As Control = btnDashboard.Parent
+        If sidebarContainer IsNot Nothing Then
+            Dim sidebarPics As New List(Of PictureBox)
+            For Each ctrl As Control In sidebarContainer.Controls
+                Dim pb = TryCast(ctrl, PictureBox)
+                If pb IsNot Nothing AndAlso pb.Top >= btnDashboard.Top AndAlso pb.Bottom <= btnRiwayatPenerimaan.Bottom + 20 Then
+                    sidebarPics.Add(pb)
+                End If
+            Next
+
+            If sidebarPics.Count > 1 Then
+                Dim minPicX As Integer = sidebarPics.Min(Function(p) p.Left)
+                For Each pb In sidebarPics
+                    pb.Left = minPicX
+                Next
+            End If
+        End If
+    End Sub
 
     Private Sub btnDashboard_Click(
         sender As Object,
