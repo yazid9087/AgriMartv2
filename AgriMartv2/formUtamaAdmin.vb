@@ -1680,22 +1680,18 @@ Public Class formUtamaAdmin
         Try
             Dim rptPath As String = GenerateRiwayatPenerimaanRpt()
             If Not String.IsNullOrEmpty(rptPath) AndAlso IO.File.Exists(rptPath) Then
-                Dim viewerForm As New Form()
-                viewerForm.Text = "Laporan Riwayat Penerimaan"
-                viewerForm.WindowState = FormWindowState.Maximized
-                viewerForm.StartPosition = FormStartPosition.CenterParent
-
-                Dim viewer As New CrystalDecisions.Windows.Forms.CrystalReportViewer()
-                viewer.Dock = DockStyle.Fill
-
+                Dim viewerForm As New Form() With {
+                    .Text = "Laporan Riwayat Penerimaan",
+                    .WindowState = FormWindowState.Maximized,
+                    .StartPosition = FormStartPosition.CenterParent
+                }
+                Dim viewer As New CrystalDecisions.Windows.Forms.CrystalReportViewer() With {.Dock = DockStyle.Fill}
                 Dim rpt As New ReportDocument()
                 rpt.Load(rptPath)
                 viewer.ReportSource = rpt
                 viewer.Refresh()
-
                 viewerForm.Controls.Add(viewer)
                 viewerForm.ShowDialog(Me)
-
                 rpt.Close()
                 rpt.Dispose()
             Else
@@ -1703,6 +1699,32 @@ Public Class formUtamaAdmin
             End If
         Catch ex As Exception
             MessageBox.Show("Gagal mencetak laporan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub btnCetakDashboard_Click(sender As Object, e As EventArgs) Handles btnCetakDashboard.Click
+        Try
+            Dim rptPath As String = GenerateDashboardReportRpt()
+            If Not String.IsNullOrEmpty(rptPath) AndAlso IO.File.Exists(rptPath) Then
+                Dim viewerForm As New Form() With {
+                    .Text = "Laporan Dashboard Admin",
+                    .WindowState = FormWindowState.Maximized,
+                    .StartPosition = FormStartPosition.CenterParent
+                }
+                Dim viewer As New CrystalDecisions.Windows.Forms.CrystalReportViewer() With {.Dock = DockStyle.Fill}
+                Dim rpt As New ReportDocument()
+                rpt.Load(rptPath)
+                viewer.ReportSource = rpt
+                viewer.Refresh()
+                viewerForm.Controls.Add(viewer)
+                viewerForm.ShowDialog(Me)
+                rpt.Close()
+                rpt.Dispose()
+            Else
+                MessageBox.Show("Gagal membuat file laporan dashboard.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+        Catch ex As Exception
+            MessageBox.Show("Gagal mencetak laporan dashboard: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
 
@@ -2826,29 +2848,67 @@ Public Class formUtamaAdmin
     ' ========== NEW: RIWAYAT PENERIMAAN GRID ==========
 
     Private Sub ConfigureRiwayatPenerimaanGrid()
-        With dgvRiwayatPenerimaan
+        ' Standard desktop table styling for both grids
+        Dim headerBack As Color = Color.FromArgb(230, 230, 230)
+        Dim headerFore As Color = Color.FromArgb(51, 51, 51)
+        Dim rowFore As Color = Color.FromArgb(51, 51, 51)
+        Dim gridLine As Color = Color.FromArgb(220, 220, 220)
+        Dim selBack As Color = SystemColors.Highlight
+        Dim selFore As Color = SystemColors.HighlightText
+        Dim fontStd As Font = New Font("Segoe UI", 9.0F)
+        Dim fontBold As Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        Dim padStd As Padding = New Padding(8, 4, 8, 4)
+        Dim padHeader As Padding = New Padding(8, 6, 8, 6)
+
+        ConfigureGrid(dgvRiwayatPenerimaan, headerBack, headerFore, rowFore, gridLine, selBack, selFore, fontStd, fontBold, padStd, padHeader)
+        ConfigureGrid(dgvRiwayatDetail, headerBack, headerFore, rowFore, gridLine, selBack, selFore, fontStd, fontBold, padStd, padHeader)
+
+        ' dgvRiwayatPenerimaan column alignment
+        colRiwayatNomor.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        colRiwayatTanggal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        colRiwayatPetugas.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        colRiwayatJenisBarang.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        colRiwayatTotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        ' dgvRiwayatDetail column alignment
+        colDetailKode.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        colDetailNama.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        colDetailJumlah.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        colDetailSatuan.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        colDetailHargaBeli.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        colDetailSubtotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+    End Sub
+
+    Private Sub ConfigureGrid(grid As DataGridView, headerBack As Color, headerFore As Color, rowFore As Color,
+                              gridLine As Color, selBack As Color, selFore As Color,
+                              fontStd As Font, fontBold As Font, padStd As Padding, padHeader As Padding)
+        With grid
             .EnableHeadersVisualStyles = False
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(247, 250, 247)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(23, 82, 44)
-            .ColumnHeadersDefaultCellStyle.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-            .ColumnHeadersDefaultCellStyle.Padding = New Padding(12, 8, 12, 8)
-            .ColumnHeadersHeight = 52
+            .ColumnHeadersDefaultCellStyle.BackColor = headerBack
+            .ColumnHeadersDefaultCellStyle.ForeColor = headerFore
+            .ColumnHeadersDefaultCellStyle.Font = fontBold
+            .ColumnHeadersDefaultCellStyle.Padding = padHeader
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = headerBack
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = headerFore
+            .ColumnHeadersHeight = 36
             .ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
 
             .DefaultCellStyle.BackColor = Color.White
-            .DefaultCellStyle.ForeColor = Color.FromArgb(64, 82, 70)
-            .DefaultCellStyle.Font = New Font("Segoe UI", 9.0F)
-            .DefaultCellStyle.Padding = New Padding(12, 6, 12, 6)
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(215, 234, 220)
-            .DefaultCellStyle.SelectionForeColor = Color.FromArgb(23, 82, 44)
+            .DefaultCellStyle.ForeColor = rowFore
+            .DefaultCellStyle.Font = fontStd
+            .DefaultCellStyle.Padding = padStd
+            .DefaultCellStyle.SelectionBackColor = selBack
+            .DefaultCellStyle.SelectionForeColor = selFore
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 252, 250)
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White
 
-            .RowTemplate.Height = 40
-            .RowTemplate.MinimumHeight = 40
+            .RowTemplate.Height = 30
+            .RowTemplate.MinimumHeight = 30
 
-            .GridColor = Color.FromArgb(231, 241, 233)
-            .CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
+            .GridColor = gridLine
+            .CellBorderStyle = DataGridViewCellBorderStyle.Single
+            .BorderStyle = BorderStyle.FixedSingle
 
             .SelectionMode = DataGridViewSelectionMode.FullRowSelect
             .MultiSelect = False
@@ -2856,14 +2916,8 @@ Public Class formUtamaAdmin
             .AllowUserToDeleteRows = False
             .AllowUserToResizeRows = False
             .AllowUserToOrderColumns = False
-
-            ' Column formatting
-            colRiwayatNomor.MinimumWidth = 120
-            colRiwayatTanggal.MinimumWidth = 120
-            colRiwayatPetugas.MinimumWidth = 150
-            colRiwayatJenisBarang.MinimumWidth = 100
-            colRiwayatTotal.MinimumWidth = 140
-            colRiwayatTotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+            .ReadOnly = True
+            .RowHeadersVisible = False
         End With
     End Sub
 
@@ -3234,9 +3288,7 @@ Public Class formUtamaAdmin
 
     ' ============================================================
     ' CRYSTAL REPORT GENERATION - Riwayat Penerimaan Report
-    ' DataSet:
-    '   - Detail (NoPenerimaan, Tanggal, Petugas, KodeBarang, NamaBarang, Jumlah, Satuan, HargaBeli, Subtotal)
-    '   - Summary (ReportTitle, ReportDate, ReportTime, TotalRecords, FilterNomor, FilterDari, FilterSampai)
+    ' Loads template .rpt, binds DataSet, exports populated report
     ' ============================================================
     Public Function GenerateRiwayatPenerimaanRpt() As String
         Dim ds As New DataSet("RiwayatPenerimaanDataSet")
