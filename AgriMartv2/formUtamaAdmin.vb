@@ -34,6 +34,12 @@ Public Class formUtamaAdmin
     Private _topProdukCts As CancellationTokenSource
     Private _trenTransaksiCts As CancellationTokenSource
 
+    ' Riwayat Penerimaan filter state
+    Private _riwayatFilterNomor As String = ""
+    Private _riwayatFilterDari As DateTime? = Nothing
+    Private _riwayatFilterSampai As DateTime? = Nothing
+    Private _selectedRiwayatNoPenerimaan As String = ""
+
 #End Region
 
 #Region "Form Lifecycle"
@@ -391,10 +397,6 @@ Public Class formUtamaAdmin
         AddHandler btnDaftarBarangBaruMasuk.Click, AddressOf btnDaftarBarangBaruMasuk_Click
         AddHandler btnSimpanMasuk.Click, AddressOf btnSimpanMasuk_Click
         AddHandler btnBatalMasuk.Click, AddressOf btnBatalMasuk_Click
-
-        ' Configure NEW registration panel buttons (defensive - also have Handles clauses)
-        If btnSimpanDaftarBarangMasuk IsNot Nothing Then AddHandler btnSimpanDaftarBarangMasuk.Click, AddressOf btnSimpanDaftarBarangMasuk_Click
-        If btnBatalDaftarBarangMasuk IsNot Nothing Then AddHandler btnBatalDaftarBarangMasuk.Click, AddressOf btnBatalDaftarBarangMasuk_Click
 
         ' Configure detail grid
         ConfigureDetailBarangMasukGrid()
@@ -1636,6 +1638,74 @@ Public Class formUtamaAdmin
         LoadRiwayatPenerimaanGrid()
     End Sub
 
+    ' ========== RIWAYAT PENERIMAAN EVENT HANDLERS ==========
+
+    Private Sub btnTerapkanFilter_Click(sender As Object, e As EventArgs) Handles btnTerapkanFilter.Click
+        _riwayatFilterNomor = txtCariNomor.Text.Trim()
+        _riwayatFilterDari = dtpDariTanggal.Value.Date
+        _riwayatFilterSampai = dtpSampaiTanggal.Value.Date
+
+        If _riwayatFilterDari > _riwayatFilterSampai Then
+            MessageBox.Show("Tanggal 'Dari' tidak boleh lebih besar dari tanggal 'Sampai'.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
+        LoadRiwayatPenerimaanGrid()
+    End Sub
+
+    Private Sub btnResetFilter_Click(sender As Object, e As EventArgs) Handles btnResetFilter.Click
+        _riwayatFilterNomor = ""
+        _riwayatFilterDari = Nothing
+        _riwayatFilterSampai = Nothing
+        txtCariNomor.Clear()
+        dtpDariTanggal.Value = DateTime.Today
+        dtpSampaiTanggal.Value = DateTime.Today
+        LoadRiwayatPenerimaanGrid()
+    End Sub
+
+    Private Sub dgvRiwayatPenerimaan_SelectionChanged(sender As Object, e As EventArgs) Handles dgvRiwayatPenerimaan.SelectionChanged
+        If dgvRiwayatPenerimaan.SelectedRows.Count > 0 Then
+            Dim selectedRow = dgvRiwayatPenerimaan.SelectedRows(0)
+            Dim noPenerimaan = selectedRow.Cells("colRiwayatNomor").Value?.ToString()
+            If Not String.IsNullOrEmpty(noPenerimaan) AndAlso noPenerimaan <> _selectedRiwayatNoPenerimaan Then
+                _selectedRiwayatNoPenerimaan = noPenerimaan
+                LoadRiwayatDetail(noPenerimaan)
+            End If
+        Else
+            ClearRiwayatDetail()
+        End If
+    End Sub
+
+    Private Sub btnCetakRiwayat_Click(sender As Object, e As EventArgs) Handles btnCetakRiwayat.Click
+        Try
+            Dim rptPath As String = GenerateRiwayatPenerimaanRpt()
+            If Not String.IsNullOrEmpty(rptPath) AndAlso IO.File.Exists(rptPath) Then
+                Dim viewerForm As New Form()
+                viewerForm.Text = "Laporan Riwayat Penerimaan"
+                viewerForm.WindowState = FormWindowState.Maximized
+                viewerForm.StartPosition = FormStartPosition.CenterParent
+
+                Dim viewer As New CrystalDecisions.Windows.Forms.CrystalReportViewer()
+                viewer.Dock = DockStyle.Fill
+
+                Dim rpt As New ReportDocument()
+                rpt.Load(rptPath)
+                viewer.ReportSource = rpt
+                viewer.Refresh()
+
+                viewerForm.Controls.Add(viewer)
+                viewerForm.ShowDialog(Me)
+
+                rpt.Close()
+                rpt.Dispose()
+            Else
+                MessageBox.Show("Gagal membuat file laporan.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+        Catch ex As Exception
+            MessageBox.Show("Gagal mencetak laporan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
     Private Sub lnkKembaliDataStok_LinkClicked(
         sender As Object,
         e As LinkLabelLinkClickedEventArgs
@@ -2791,6 +2861,7 @@ Public Class formUtamaAdmin
             colRiwayatNomor.MinimumWidth = 120
             colRiwayatTanggal.MinimumWidth = 120
             colRiwayatPetugas.MinimumWidth = 150
+            colRiwayatJenisBarang.MinimumWidth = 100
             colRiwayatTotal.MinimumWidth = 140
             colRiwayatTotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
         End With
@@ -2806,14 +2877,43 @@ Public Class formUtamaAdmin
                         bm.no_penerimaan,
                         bm.tanggal_masuk,
                         p.nama_pengguna AS petugas,
+                        COUNT(DISTINCT dbm.id_barang) AS jenis_barang,
                         SUM(dbm.jumlah * dbm.harga_beli) AS total_nilai
                     FROM BARANG_MASUK bm
                     JOIN PENGGUNA p ON p.id_pengguna = bm.id_pengguna
-                    JOIN DETAIL_BARANG_MASUK dbm ON dbm.id_barang_masuk = bm.id_barang_masuk
+                    JOIN DETAIL_BARANG_MASUK dbm ON dbm.id_barang_masuk = bm.id_barang_masuk"
+
+                Dim conditions As New List(Of String)
+                Dim parameters As New List(Of MySqlParameter)
+
+                If Not String.IsNullOrWhiteSpace(_riwayatFilterNomor) Then
+                    conditions.Add("bm.no_penerimaan LIKE @nomor")
+                    parameters.Add(New MySqlParameter("@nomor", "%" & _riwayatFilterNomor & "%"))
+                End If
+
+                If _riwayatFilterDari.HasValue Then
+                    conditions.Add("DATE(bm.tanggal_masuk) >= @dari")
+                    parameters.Add(New MySqlParameter("@dari", _riwayatFilterDari.Value.Date))
+                End If
+
+                If _riwayatFilterSampai.HasValue Then
+                    conditions.Add("DATE(bm.tanggal_masuk) <= @sampai")
+                    parameters.Add(New MySqlParameter("@sampai", _riwayatFilterSampai.Value.Date))
+                End If
+
+                If conditions.Count > 0 Then
+                    query &= " WHERE " & String.Join(" AND ", conditions)
+                End If
+
+                query &= "
                     GROUP BY bm.no_penerimaan, bm.tanggal_masuk, p.nama_pengguna
                     ORDER BY bm.tanggal_masuk DESC, bm.no_penerimaan DESC"
 
                 Using cmd As New MySqlCommand(query, conn)
+                    For Each param In parameters
+                        cmd.Parameters.Add(param)
+                    Next
+
                     Using adapter As New MySqlDataAdapter(cmd)
                         Dim dt As New DataTable()
                         adapter.Fill(dt)
@@ -2823,8 +2923,9 @@ Public Class formUtamaAdmin
                             Dim rowIndex = dgvRiwayatPenerimaan.Rows.Add()
                             Dim newRow = dgvRiwayatPenerimaan.Rows(rowIndex)
                             newRow.Cells("colRiwayatNomor").Value = row("no_penerimaan").ToString()
-                            newRow.Cells("colRiwayatTanggal").Value = Convert.ToDateTime(row("tanggal_masuk")).ToString("dd/MM/yyyy")
+                            newRow.Cells("colRiwayatTanggal").Value = Convert.ToDateTime(row("tanggal_masuk")).ToString("dd/MM/yyyy HH:mm")
                             newRow.Cells("colRiwayatPetugas").Value = row("petugas").ToString()
+                            newRow.Cells("colRiwayatJenisBarang").Value = Convert.ToInt32(row("jenis_barang")).ToString() & " jenis"
                             Dim total = Convert.ToDecimal(row("total_nilai"))
                             newRow.Cells("colRiwayatTotal").Value = total.ToString("C0", New Globalization.CultureInfo("id-ID"))
                         Next
@@ -2833,6 +2934,79 @@ Public Class formUtamaAdmin
             End Using
         Catch ex As Exception
             MessageBox.Show("Gagal memuat riwayat penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+
+        ' Clear detail view when grid reloads
+        ClearRiwayatDetail()
+    End Sub
+
+    Private Sub ClearRiwayatDetail()
+        _selectedRiwayatNoPenerimaan = ""
+        lblDetailNomorValue.Text = "— Pilih data —"
+        lblDetailTanggalValue.Text = "— Pilih data —"
+        dgvRiwayatDetail.Rows.Clear()
+    End Sub
+
+    Private Sub LoadRiwayatDetail(noPenerimaan As String)
+        Try
+            Using conn As New MySqlConnection(Database.ConnString)
+                conn.Open()
+
+                Dim query As String = "
+                    SELECT 
+                        b.kode_barang,
+                        b.nama_barang,
+                        dbm.jumlah,
+                        b.satuan,
+                        dbm.harga_beli,
+                        (dbm.jumlah * dbm.harga_beli) AS subtotal
+                    FROM DETAIL_BARANG_MASUK dbm
+                    JOIN BARANG b ON b.id_barang = dbm.id_barang
+                    JOIN BARANG_MASUK bm ON bm.id_barang_masuk = dbm.id_barang_masuk
+                    WHERE bm.no_penerimaan = @noPenerimaan
+                    ORDER BY b.kode_barang"
+
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@noPenerimaan", noPenerimaan)
+
+                    Using adapter As New MySqlDataAdapter(cmd)
+                        Dim dt As New DataTable()
+                        adapter.Fill(dt)
+
+                        dgvRiwayatDetail.Rows.Clear()
+                        For Each row As DataRow In dt.Rows
+                            Dim rowIndex = dgvRiwayatDetail.Rows.Add()
+                            Dim newRow = dgvRiwayatDetail.Rows(rowIndex)
+                            newRow.Cells("colDetailKode").Value = row("kode_barang").ToString()
+                            newRow.Cells("colDetailNama").Value = row("nama_barang").ToString()
+                            newRow.Cells("colDetailJumlah").Value = Convert.ToInt32(row("jumlah")).ToString("N0")
+                            newRow.Cells("colDetailSatuan").Value = row("satuan").ToString()
+                            Dim hargaBeli = Convert.ToDecimal(row("harga_beli"))
+                            newRow.Cells("colDetailHargaBeli").Value = hargaBeli.ToString("C0", New Globalization.CultureInfo("id-ID"))
+                            Dim subtotal = Convert.ToDecimal(row("subtotal"))
+                            newRow.Cells("colDetailSubtotal").Value = subtotal.ToString("C0", New Globalization.CultureInfo("id-ID"))
+                        Next
+                    End Using
+                End Using
+
+                ' Also fetch header info for detail panel
+                Dim headerQuery As String = "
+                    SELECT no_penerimaan, tanggal_masuk
+                    FROM BARANG_MASUK
+                    WHERE no_penerimaan = @noPenerimaan"
+                Using cmd As New MySqlCommand(headerQuery, conn)
+                    cmd.Parameters.AddWithValue("@noPenerimaan", noPenerimaan)
+                    Using rd = cmd.ExecuteReader()
+                        If rd.Read() Then
+                            lblDetailNomorValue.Text = rd("no_penerimaan").ToString()
+                            lblDetailTanggalValue.Text = Convert.ToDateTime(rd("tanggal_masuk")).ToString("dd/MM/yyyy HH:mm")
+                        End If
+                    End Using
+                End Using
+
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Gagal memuat rincian penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
 
@@ -2997,14 +3171,14 @@ Public Class formUtamaAdmin
                 ' LOAD TEMPLATE AND SET DATA SOURCE (with subreport binding)
                 Dim rpt As New ReportDocument()
                 Dim rptPath = Path.Combine(Application.StartupPath, "DashboardReport.rpt")
-                Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReport1.rpt")
+                Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReportDashboard.rpt")
                 If Not File.Exists(templatePath) Then
                     templatePath = Path.Combine(Application.StartupPath, "CrystalReport2.rpt")
                 End If
 
                 If Not File.Exists(templatePath) Then
                     rpt.Dispose()
-                    Throw New FileNotFoundException("Template laporan tidak ditemukan: CrystalReport1.rpt atau CrystalReport2.rpt")
+                    Throw New FileNotFoundException("Template laporan tidak ditemukan: CrystalReportDashboard.rpt atau CrystalReport2.rpt")
                 End If
 
                 rpt.Load(templatePath)
@@ -3057,6 +3231,167 @@ Public Class formUtamaAdmin
             ' Subreport not found or binding failed - template may not have it yet
         End Try
     End Sub
+
+    ' ============================================================
+    ' CRYSTAL REPORT GENERATION - Riwayat Penerimaan Report
+    ' DataSet:
+    '   - Detail (NoPenerimaan, Tanggal, Petugas, KodeBarang, NamaBarang, Jumlah, Satuan, HargaBeli, Subtotal)
+    '   - Summary (ReportTitle, ReportDate, ReportTime, TotalRecords, FilterNomor, FilterDari, FilterSampai)
+    ' ============================================================
+    Public Function GenerateRiwayatPenerimaanRpt() As String
+        Dim ds As New DataSet("RiwayatPenerimaanDataSet")
+
+        Try
+            Using conn As New MySqlConnection(Database.ConnString)
+                conn.Open()
+
+                ' DETAIL TABLE - All rows matching current filter
+                Dim dtDetail As New DataTable("Detail")
+                dtDetail.Columns.Add("NoPenerimaan", GetType(String))
+                dtDetail.Columns.Add("Tanggal", GetType(String))
+                dtDetail.Columns.Add("Petugas", GetType(String))
+                dtDetail.Columns.Add("KodeBarang", GetType(String))
+                dtDetail.Columns.Add("NamaBarang", GetType(String))
+                dtDetail.Columns.Add("Jumlah", GetType(Integer))
+                dtDetail.Columns.Add("Satuan", GetType(String))
+                dtDetail.Columns.Add("HargaBeli", GetType(Decimal))
+                dtDetail.Columns.Add("Subtotal", GetType(Decimal))
+
+                Dim query As String = "
+                    SELECT 
+                        bm.no_penerimaan,
+                        bm.tanggal_masuk,
+                        p.nama_pengguna AS petugas,
+                        b.kode_barang,
+                        b.nama_barang,
+                        dbm.jumlah,
+                        b.satuan,
+                        dbm.harga_beli,
+                        (dbm.jumlah * dbm.harga_beli) AS subtotal
+                    FROM DETAIL_BARANG_MASUK dbm
+                    JOIN BARANG b ON b.id_barang = dbm.id_barang
+                    JOIN BARANG_MASUK bm ON bm.id_barang_masuk = dbm.id_barang_masuk
+                    JOIN PENGGUNA p ON p.id_pengguna = bm.id_pengguna"
+
+                Dim conditions As New List(Of String)
+                Dim parameters As New List(Of MySqlParameter)
+
+                If Not String.IsNullOrWhiteSpace(_riwayatFilterNomor) Then
+                    conditions.Add("bm.no_penerimaan LIKE @nomor")
+                    parameters.Add(New MySqlParameter("@nomor", "%" & _riwayatFilterNomor & "%"))
+                End If
+
+                If _riwayatFilterDari.HasValue Then
+                    conditions.Add("DATE(bm.tanggal_masuk) >= @dari")
+                    parameters.Add(New MySqlParameter("@dari", _riwayatFilterDari.Value.Date))
+                End If
+
+                If _riwayatFilterSampai.HasValue Then
+                    conditions.Add("DATE(bm.tanggal_masuk) <= @sampai")
+                    parameters.Add(New MySqlParameter("@sampai", _riwayatFilterSampai.Value.Date))
+                End If
+
+                If conditions.Count > 0 Then
+                    query &= " WHERE " & String.Join(" AND ", conditions)
+                End If
+
+                query &= " ORDER BY bm.tanggal_masuk DESC, bm.no_penerimaan DESC, b.kode_barang"
+
+                Using cmd As New MySqlCommand(query, conn)
+                    For Each param In parameters
+                        cmd.Parameters.Add(param)
+                    Next
+
+                    Using adapter As New MySqlDataAdapter(cmd)
+                        adapter.Fill(dtDetail)
+                    End Using
+                End Using
+
+                If dtDetail.Rows.Count = 0 Then
+                    MessageBox.Show("Tidak ada data untuk dicetak dengan filter saat ini.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Return ""
+                End If
+
+                ds.Tables.Add(dtDetail)
+
+                ' SUMMARY TABLE
+                Dim dtSummary As New DataTable("Summary")
+                dtSummary.Columns.Add("ReportTitle", GetType(String))
+                dtSummary.Columns.Add("ReportDate", GetType(String))
+                dtSummary.Columns.Add("ReportTime", GetType(String))
+                dtSummary.Columns.Add("TotalRecords", GetType(Integer))
+                dtSummary.Columns.Add("FilterNomor", GetType(String))
+                dtSummary.Columns.Add("FilterDari", GetType(String))
+                dtSummary.Columns.Add("FilterSampai", GetType(String))
+
+                Dim filterNomorText = If(String.IsNullOrWhiteSpace(_riwayatFilterNomor), "Semua", _riwayatFilterNomor)
+                Dim filterDariText = If(_riwayatFilterDari.HasValue, _riwayatFilterDari.Value.ToString("dd/MM/yyyy"), "Semua")
+                Dim filterSampaiText = If(_riwayatFilterSampai.HasValue, _riwayatFilterSampai.Value.ToString("dd/MM/yyyy"), "Semua")
+
+                dtSummary.Rows.Add("RIWAYAT PENERIMAAN STOK",
+                                   Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")),
+                                   DateTime.Now.ToString("HH:mm"),
+                                   dtDetail.Rows.Count,
+                                   filterNomorText,
+                                   filterDariText,
+                                   filterSampaiText)
+                ds.Tables.Add(dtSummary)
+
+                ' LOAD TEMPLATE AND SET DATA SOURCE
+                Dim rpt As New ReportDocument()
+                Dim rptPath = Path.Combine(Application.StartupPath, "RiwayatPenerimaanReport.rpt")
+                Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReportRiwayat.rpt")
+
+                ' Fallback to existing templates if custom one doesn't exist
+                If Not File.Exists(templatePath) Then
+                    templatePath = Path.Combine(Application.StartupPath, "CrystalReportDashboard.rpt")
+                End If
+                If Not File.Exists(templatePath) Then
+                    templatePath = Path.Combine(Application.StartupPath, "CrystalReport2.rpt")
+                End If
+
+                If Not File.Exists(templatePath) Then
+                    rpt.Dispose()
+                    Throw New FileNotFoundException("Template laporan tidak ditemukan: CrystalReportRiwayat.rpt, CrystalReportDashboard.rpt, atau CrystalReport2.rpt")
+                End If
+
+                rpt.Load(templatePath)
+
+                ' Set main report data source (Detail table)
+                rpt.SetDataSource(ds.Tables("Detail"))
+
+                ' If template has Summary subreport, bind it
+                BindSubreport(rpt, "SummarySubreport", ds.Tables("Summary"))
+
+                ' Set parameter values for main report
+                Try
+                    rpt.SetParameterValue("ReportTitle", "RIWAYAT PENERIMAAN STOK")
+                    rpt.SetParameterValue("ReportDate", Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")))
+                    rpt.SetParameterValue("PrintTime", DateTime.Now.ToString("HH:mm"))
+                    rpt.SetParameterValue("TotalRecords", dtDetail.Rows.Count)
+                    rpt.SetParameterValue("FilterNomor", filterNomorText)
+                    rpt.SetParameterValue("FilterDari", filterDariText)
+                    rpt.SetParameterValue("FilterSampai", filterSampaiText)
+                Catch
+                    ' Parameters may not exist in template - ignore
+                End Try
+
+                ' Save the populated report
+                rpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.CrystalReport, rptPath)
+                rpt.Close()
+                rpt.Dispose()
+
+                Return rptPath
+
+            End Using
+        Catch ex As Exception
+            Try
+                ds.Dispose()
+            Catch
+            End Try
+            Throw New Exception("Gagal membuat laporan riwayat penerimaan: " & ex.Message)
+        End Try
+    End Function
 
 #End Region
 
