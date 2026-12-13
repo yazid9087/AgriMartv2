@@ -2405,38 +2405,40 @@ Public Class formUtamaAdmin
 
     ' Save penerimaan (design phase - in-memory only)
     Private Sub btnSimpanMasuk_Click(sender As Object, e As EventArgs)
-        ' Validate header
-        If String.IsNullOrWhiteSpace(txtNomorMasuk.Text) Then
-            MessageBox.Show("Nomor penerimaan tidak valid.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Return
-        End If
-
-        ' Validate detail
-        If dgvDetailBarangMasuk.Rows.Count = 0 Then
-            MessageBox.Show("Belum ada barang yang diterima. Tambahkan barang terlebih dahulu.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Return
-        End If
-
-        ' Calculate total
-        Dim totalNilai As Decimal = 0
-        For Each row As DataGridViewRow In dgvDetailBarangMasuk.Rows
-            Dim subtotal As Decimal = 0
-            Dim cellValue = row.Cells("colMasukSubtotal").Value
-            If cellValue IsNot Nothing AndAlso Decimal.TryParse(cellValue.ToString(), subtotal) Then
-                totalNilai += subtotal
-            End If
-        Next
-
-        ' Confirm save
-        Dim totalFormatted = totalNilai.ToString("C0", New Globalization.CultureInfo("id-ID"))
-        Dim result = MessageBox.Show("Simpan penerimaan stok ini?" & vbCrLf &
-                                     "Nomor: " & txtNomorMasuk.Text & vbCrLf &
-                                     "Total: " & totalFormatted & vbCrLf &
-                                     "Item: " & dgvDetailBarangMasuk.Rows.Count & " barang",
-                                     "Konfirmasi Simpan", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-        If result <> DialogResult.Yes Then Return
-
+        ' Guard against double-submit
+        btnSimpanMasuk.Enabled = False
         Try
+            ' Validate header
+            If String.IsNullOrWhiteSpace(txtNomorMasuk.Text) Then
+                MessageBox.Show("Nomor penerimaan tidak valid.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            End If
+
+            ' Validate detail
+            If dgvDetailBarangMasuk.Rows.Count = 0 Then
+                MessageBox.Show("Belum ada barang yang diterima. Tambahkan barang terlebih dahulu.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            End If
+
+            ' Calculate total
+            Dim totalNilai As Decimal = 0
+            For Each row As DataGridViewRow In dgvDetailBarangMasuk.Rows
+                Dim subtotal As Decimal = 0
+                Dim cellValue = row.Cells("colMasukSubtotal").Value
+                If cellValue IsNot Nothing AndAlso Decimal.TryParse(cellValue.ToString(), subtotal) Then
+                    totalNilai += subtotal
+                End If
+            Next
+
+            ' Confirm save
+            Dim totalFormatted = totalNilai.ToString("C0", New Globalization.CultureInfo("id-ID"))
+            Dim result = MessageBox.Show("Simpan penerimaan stok ini?" & vbCrLf &
+                                         "Nomor: " & txtNomorMasuk.Text & vbCrLf &
+                                         "Total: " & totalFormatted & vbCrLf &
+                                         "Item: " & dgvDetailBarangMasuk.Rows.Count & " barang",
+                                         "Konfirmasi Simpan", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+            If result <> DialogResult.Yes Then Return
+
             Using conn As New MySqlConnection(Database.ConnString)
                 conn.Open()
 
@@ -2543,6 +2545,8 @@ Public Class formUtamaAdmin
             MessageBox.Show("Gagal menyimpan penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         Catch ex As Exception
             MessageBox.Show("Gagal menyimpan penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            btnSimpanMasuk.Enabled = True
         End Try
     End Sub
 
@@ -3278,7 +3282,7 @@ Public Class formUtamaAdmin
 
                 ' LOAD TEMPLATE AND SET DATA SOURCE (with subreport binding)
                 Dim rpt As New ReportDocument()
-                Dim rptPath = Path.Combine(Application.StartupPath, "DashboardReport.rpt")
+                Dim rptPath = Path.Combine(Path.GetTempPath(), "DashboardReport.rpt")
                 Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReportDashboard.rpt")
                 If Not File.Exists(templatePath) Then
                     templatePath = Path.Combine(Application.StartupPath, "CrystalReport2.rpt")
@@ -3446,7 +3450,7 @@ Public Class formUtamaAdmin
 
                 ' LOAD TEMPLATE AND SET DATA SOURCE
                 Dim rpt As New ReportDocument()
-                Dim rptPath = Path.Combine(Application.StartupPath, "RiwayatPenerimaanReport.rpt")
+                Dim rptPath = Path.Combine(Path.GetTempPath(), "RiwayatPenerimaanReport.rpt")
                 Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReportRiwayat.rpt")
 
                 ' Fallback to existing templates if custom one doesn't exist
@@ -3499,6 +3503,10 @@ Public Class formUtamaAdmin
             Throw New Exception("Gagal membuat laporan riwayat penerimaan: " & ex.Message)
         End Try
     End Function
+
+    Private Sub chartKondisiStok_Click(sender As Object, e As EventArgs)
+
+    End Sub
 
 #End Region
 

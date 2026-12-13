@@ -68,6 +68,10 @@ Partial Class formUtamaAdmin
         Me.btnLogout = New System.Windows.Forms.Button()
         Me.pnlUtama = New System.Windows.Forms.Panel()
         Me.pnlKonten = New System.Windows.Forms.Panel()
+        Me.pnlDashboard = New System.Windows.Forms.Panel()
+        Me.tlpDashboard = New System.Windows.Forms.TableLayoutPanel()
+        Me.pnlDashboardHeader = New System.Windows.Forms.Panel()
+        Me.btnCetakDashboard = New System.Windows.Forms.Button()
         Me.pnlRiwayatPenerimaan = New System.Windows.Forms.Panel()
         Me.tlpRiwayatPenerimaan = New System.Windows.Forms.TableLayoutPanel()
         Me.pnlRiwayatHeader = New System.Windows.Forms.Panel()
@@ -103,22 +107,6 @@ Partial Class formUtamaAdmin
         Me.lblDetailNomorValue = New System.Windows.Forms.Label()
         Me.lblDetailNomor = New System.Windows.Forms.Label()
         Me.lblDetailJudul = New System.Windows.Forms.Label()
-        Me.pnlDashboard = New System.Windows.Forms.Panel()
-        Me.tlpDashboard = New System.Windows.Forms.TableLayoutPanel()
-        Me.pnlDashboardHeader = New System.Windows.Forms.Panel()
-        Me.lblDashboardTitle = New System.Windows.Forms.Label()
-        Me.btnCetakDashboard = New System.Windows.Forms.Button()
-        Me.tlpChartsGrid = New System.Windows.Forms.TableLayoutPanel()
-        Me.pnlChartTopLeft = New System.Windows.Forms.Panel()
-        Me.chartKondisiStok = New System.Windows.Forms.DataVisualization.Charting.Chart()
-        Me.pnlChartTopRight = New System.Windows.Forms.Panel()
-        Me.chartTopProduk = New System.Windows.Forms.DataVisualization.Charting.Chart()
-        Me.pnlTopProdukHeader = New System.Windows.Forms.Panel()
-        Me.cmbTopProdukPeriod = New System.Windows.Forms.ComboBox()
-        Me.pnlChartBottom = New System.Windows.Forms.Panel()
-        Me.chartTrenTransaksi = New System.Windows.Forms.DataVisualization.Charting.Chart()
-        Me.pnlTrenHeader = New System.Windows.Forms.Panel()
-        Me.cmbTrenTransaksiYear = New System.Windows.Forms.ComboBox()
         Me.pnlDataBarang = New System.Windows.Forms.Panel()
         Me.tlpDataBarang = New System.Windows.Forms.TableLayoutPanel()
         Me.pnlJudulDataBarang = New System.Windows.Forms.Panel()
@@ -311,11 +299,16 @@ Partial Class formUtamaAdmin
         Me.btnUbahBarang = New System.Windows.Forms.Button()
         Me.btnHapusBarang = New System.Windows.Forms.Button()
         Me.DataGridViewImageColumn1 = New System.Windows.Forms.DataGridViewImageColumn()
+        Me.CrystalReportViewer1 = New CrystalDecisions.Windows.Forms.CrystalReportViewer()
+        Me.lblDashboardTitle = New System.Windows.Forms.Label()
         Me.pnlSidebar.SuspendLayout()
         CType(Me.picLogo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlKeluar.SuspendLayout()
         Me.pnlUtama.SuspendLayout()
         Me.pnlKonten.SuspendLayout()
+        Me.pnlDashboard.SuspendLayout()
+        Me.tlpDashboard.SuspendLayout()
+        Me.pnlDashboardHeader.SuspendLayout()
         Me.pnlRiwayatPenerimaan.SuspendLayout()
         Me.tlpRiwayatPenerimaan.SuspendLayout()
         Me.pnlRiwayatHeader.SuspendLayout()
@@ -324,18 +317,6 @@ Partial Class formUtamaAdmin
         CType(Me.dgvRiwayatPenerimaan, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlRiwayatDetail.SuspendLayout()
         CType(Me.dgvRiwayatDetail, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlDashboard.SuspendLayout()
-        Me.tlpDashboard.SuspendLayout()
-        Me.pnlDashboardHeader.SuspendLayout()
-        Me.tlpChartsGrid.SuspendLayout()
-        Me.pnlChartTopLeft.SuspendLayout()
-        CType(Me.chartKondisiStok, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlChartTopRight.SuspendLayout()
-        CType(Me.chartTopProduk, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlTopProdukHeader.SuspendLayout()
-        Me.pnlChartBottom.SuspendLayout()
-        CType(Me.chartTrenTransaksi, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlTrenHeader.SuspendLayout()
         Me.pnlDataBarang.SuspendLayout()
         Me.tlpDataBarang.SuspendLayout()
         Me.pnlJudulDataBarang.SuspendLayout()
@@ -566,8 +547,8 @@ Partial Class formUtamaAdmin
         'pnlKonten
         '
         Me.pnlKonten.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(247, Byte), Integer))
-        Me.pnlKonten.Controls.Add(Me.pnlRiwayatPenerimaan)
         Me.pnlKonten.Controls.Add(Me.pnlDashboard)
+        Me.pnlKonten.Controls.Add(Me.pnlRiwayatPenerimaan)
         Me.pnlKonten.Controls.Add(Me.pnlDataBarang)
         Me.pnlKonten.Controls.Add(Me.pnlBarangMasuk)
         Me.pnlKonten.Dock = System.Windows.Forms.DockStyle.Fill
@@ -575,6 +556,62 @@ Partial Class formUtamaAdmin
         Me.pnlKonten.Name = "pnlKonten"
         Me.pnlKonten.Size = New System.Drawing.Size(1100, 732)
         Me.pnlKonten.TabIndex = 0
+        '
+        'pnlDashboard
+        '
+        Me.pnlDashboard.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.pnlDashboard.Controls.Add(Me.tlpDashboard)
+        Me.pnlDashboard.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pnlDashboard.Location = New System.Drawing.Point(0, 0)
+        Me.pnlDashboard.Name = "pnlDashboard"
+        Me.pnlDashboard.Padding = New System.Windows.Forms.Padding(24, 18, 24, 18)
+        Me.pnlDashboard.Size = New System.Drawing.Size(1100, 732)
+        Me.pnlDashboard.TabIndex = 2
+        '
+        'tlpDashboard
+        '
+        Me.tlpDashboard.ColumnCount = 1
+        Me.tlpDashboard.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+        Me.tlpDashboard.Controls.Add(Me.pnlDashboardHeader, 0, 0)
+        Me.tlpDashboard.Controls.Add(Me.CrystalReportViewer1, 0, 1)
+        Me.tlpDashboard.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.tlpDashboard.Location = New System.Drawing.Point(24, 18)
+        Me.tlpDashboard.Margin = New System.Windows.Forms.Padding(0)
+        Me.tlpDashboard.Name = "tlpDashboard"
+        Me.tlpDashboard.RowCount = 2
+        Me.tlpDashboard.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60.0!))
+        Me.tlpDashboard.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+        Me.tlpDashboard.Size = New System.Drawing.Size(1052, 696)
+        Me.tlpDashboard.TabIndex = 0
+        '
+        'pnlDashboardHeader
+        '
+        Me.pnlDashboardHeader.BackColor = System.Drawing.Color.Transparent
+        Me.pnlDashboardHeader.Controls.Add(Me.lblDashboardTitle)
+        Me.pnlDashboardHeader.Controls.Add(Me.btnCetakDashboard)
+        Me.pnlDashboardHeader.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pnlDashboardHeader.Location = New System.Drawing.Point(0, 0)
+        Me.pnlDashboardHeader.Margin = New System.Windows.Forms.Padding(0)
+        Me.pnlDashboardHeader.Name = "pnlDashboardHeader"
+        Me.pnlDashboardHeader.Padding = New System.Windows.Forms.Padding(0, 8, 0, 0)
+        Me.pnlDashboardHeader.Size = New System.Drawing.Size(1052, 60)
+        Me.pnlDashboardHeader.TabIndex = 0
+        '
+        'btnCetakDashboard
+        '
+        Me.btnCetakDashboard.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnCetakDashboard.BackColor = System.Drawing.Color.FromArgb(CType(CType(46, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(50, Byte), Integer))
+        Me.btnCetakDashboard.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCetakDashboard.FlatAppearance.BorderSize = 0
+        Me.btnCetakDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnCetakDashboard.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
+        Me.btnCetakDashboard.ForeColor = System.Drawing.Color.White
+        Me.btnCetakDashboard.Location = New System.Drawing.Point(900, 12)
+        Me.btnCetakDashboard.Name = "btnCetakDashboard"
+        Me.btnCetakDashboard.Size = New System.Drawing.Size(140, 36)
+        Me.btnCetakDashboard.TabIndex = 1
+        Me.btnCetakDashboard.Text = "Cetak Diagram"
+        Me.btnCetakDashboard.UseVisualStyleBackColor = False
         '
         'pnlRiwayatPenerimaan
         '
@@ -1056,217 +1093,6 @@ Partial Class formUtamaAdmin
         Me.lblDetailJudul.Size = New System.Drawing.Size(254, 30)
         Me.lblDetailJudul.TabIndex = 0
         Me.lblDetailJudul.Text = "RINCIAN PENERIMAAN"
-        '
-        'pnlDashboard
-        '
-        Me.pnlDashboard.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(247, Byte), Integer))
-        Me.pnlDashboard.Controls.Add(Me.tlpDashboard)
-        Me.pnlDashboard.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlDashboard.Location = New System.Drawing.Point(0, 0)
-        Me.pnlDashboard.Name = "pnlDashboard"
-        Me.pnlDashboard.Padding = New System.Windows.Forms.Padding(24, 18, 24, 18)
-        Me.pnlDashboard.Size = New System.Drawing.Size(1100, 732)
-        Me.pnlDashboard.TabIndex = 2
-        '
-        'tlpDashboard
-        '
-        Me.tlpDashboard.ColumnCount = 1
-        Me.tlpDashboard.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.tlpDashboard.Controls.Add(Me.pnlDashboardHeader, 0, 0)
-        Me.tlpDashboard.Controls.Add(Me.tlpChartsGrid, 0, 1)
-        Me.tlpDashboard.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.tlpDashboard.Location = New System.Drawing.Point(24, 18)
-        Me.tlpDashboard.Margin = New System.Windows.Forms.Padding(0)
-        Me.tlpDashboard.Name = "tlpDashboard"
-        Me.tlpDashboard.RowCount = 2
-        Me.tlpDashboard.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60.0!))
-        Me.tlpDashboard.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.tlpDashboard.Size = New System.Drawing.Size(1052, 696)
-        Me.tlpDashboard.TabIndex = 0
-        '
-        'pnlDashboardHeader
-        '
-        Me.pnlDashboardHeader.BackColor = System.Drawing.Color.Transparent
-        Me.pnlDashboardHeader.Controls.Add(Me.lblDashboardTitle)
-        Me.pnlDashboardHeader.Controls.Add(Me.btnCetakDashboard)
-        Me.pnlDashboardHeader.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlDashboardHeader.Location = New System.Drawing.Point(0, 0)
-        Me.pnlDashboardHeader.Margin = New System.Windows.Forms.Padding(0)
-        Me.pnlDashboardHeader.Name = "pnlDashboardHeader"
-        Me.pnlDashboardHeader.Padding = New System.Windows.Forms.Padding(0, 8, 0, 0)
-        Me.pnlDashboardHeader.Size = New System.Drawing.Size(1052, 60)
-        Me.pnlDashboardHeader.TabIndex = 0
-        '
-        'lblDashboardTitle
-        '
-        Me.lblDashboardTitle.Dock = System.Windows.Forms.DockStyle.Left
-        Me.lblDashboardTitle.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold)
-        Me.lblDashboardTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
-        Me.lblDashboardTitle.Location = New System.Drawing.Point(0, 8)
-        Me.lblDashboardTitle.Name = "lblDashboardTitle"
-        Me.lblDashboardTitle.Size = New System.Drawing.Size(300, 52)
-        Me.lblDashboardTitle.TabIndex = 0
-        Me.lblDashboardTitle.Text = "Dashboard"
-        Me.lblDashboardTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'btnCetakDashboard
-        '
-        Me.btnCetakDashboard.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnCetakDashboard.BackColor = System.Drawing.Color.FromArgb(CType(CType(46, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(50, Byte), Integer))
-        Me.btnCetakDashboard.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnCetakDashboard.FlatAppearance.BorderSize = 0
-        Me.btnCetakDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnCetakDashboard.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
-        Me.btnCetakDashboard.ForeColor = System.Drawing.Color.White
-        Me.btnCetakDashboard.Location = New System.Drawing.Point(900, 12)
-        Me.btnCetakDashboard.Name = "btnCetakDashboard"
-        Me.btnCetakDashboard.Size = New System.Drawing.Size(140, 36)
-        Me.btnCetakDashboard.TabIndex = 1
-        Me.btnCetakDashboard.Text = "Cetak Diagram"
-        Me.btnCetakDashboard.UseVisualStyleBackColor = False
-        '
-        'tlpChartsGrid
-        '
-        Me.tlpChartsGrid.ColumnCount = 2
-        Me.tlpChartsGrid.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.tlpChartsGrid.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.tlpChartsGrid.Controls.Add(Me.pnlChartTopLeft, 0, 0)
-        Me.tlpChartsGrid.Controls.Add(Me.pnlChartTopRight, 1, 0)
-        Me.tlpChartsGrid.Controls.Add(Me.pnlChartBottom, 0, 1)
-        Me.tlpChartsGrid.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.tlpChartsGrid.Location = New System.Drawing.Point(0, 60)
-        Me.tlpChartsGrid.Margin = New System.Windows.Forms.Padding(0)
-        Me.tlpChartsGrid.Name = "tlpChartsGrid"
-        Me.tlpChartsGrid.RowCount = 2
-        Me.tlpChartsGrid.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 55.0!))
-        Me.tlpChartsGrid.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 45.0!))
-        Me.tlpChartsGrid.Size = New System.Drawing.Size(1052, 636)
-        Me.tlpChartsGrid.TabIndex = 1
-        '
-        'pnlChartTopLeft
-        '
-        Me.pnlChartTopLeft.BackColor = System.Drawing.Color.White
-        Me.pnlChartTopLeft.Controls.Add(Me.chartKondisiStok)
-        Me.pnlChartTopLeft.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlChartTopLeft.Location = New System.Drawing.Point(0, 0)
-        Me.pnlChartTopLeft.Margin = New System.Windows.Forms.Padding(0, 0, 6, 6)
-        Me.pnlChartTopLeft.Name = "pnlChartTopLeft"
-        Me.pnlChartTopLeft.Padding = New System.Windows.Forms.Padding(0, 12, 0, 12)
-        Me.pnlChartTopLeft.Size = New System.Drawing.Size(520, 343)
-        Me.pnlChartTopLeft.TabIndex = 0
-        '
-        'chartKondisiStok
-        '
-        Me.chartKondisiStok.BackColor = System.Drawing.Color.Transparent
-        Me.chartKondisiStok.BorderlineColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.chartKondisiStok.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid
-        Me.chartKondisiStok.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.chartKondisiStok.Location = New System.Drawing.Point(0, 12)
-        Me.chartKondisiStok.Margin = New System.Windows.Forms.Padding(0)
-        Me.chartKondisiStok.Name = "chartKondisiStok"
-        Me.chartKondisiStok.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None
-        Me.chartKondisiStok.Size = New System.Drawing.Size(520, 319)
-        Me.chartKondisiStok.TabIndex = 0
-        Me.chartKondisiStok.Text = "Kondisi Stok Barang"
-        '
-        'pnlChartTopRight
-        '
-        Me.pnlChartTopRight.BackColor = System.Drawing.Color.White
-        Me.pnlChartTopRight.Controls.Add(Me.chartTopProduk)
-        Me.pnlChartTopRight.Controls.Add(Me.pnlTopProdukHeader)
-        Me.pnlChartTopRight.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlChartTopRight.Location = New System.Drawing.Point(532, 0)
-        Me.pnlChartTopRight.Margin = New System.Windows.Forms.Padding(6, 0, 0, 6)
-        Me.pnlChartTopRight.Name = "pnlChartTopRight"
-        Me.pnlChartTopRight.Padding = New System.Windows.Forms.Padding(0, 12, 0, 12)
-        Me.pnlChartTopRight.Size = New System.Drawing.Size(520, 343)
-        Me.pnlChartTopRight.TabIndex = 1
-        '
-        'chartTopProduk
-        '
-        Me.chartTopProduk.BackColor = System.Drawing.Color.Transparent
-        Me.chartTopProduk.BorderlineColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.chartTopProduk.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid
-        Me.chartTopProduk.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.chartTopProduk.Location = New System.Drawing.Point(0, 48)
-        Me.chartTopProduk.Margin = New System.Windows.Forms.Padding(0)
-        Me.chartTopProduk.Name = "chartTopProduk"
-        Me.chartTopProduk.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None
-        Me.chartTopProduk.Size = New System.Drawing.Size(520, 283)
-        Me.chartTopProduk.TabIndex = 1
-        Me.chartTopProduk.Text = "5 Produk Paling Sering Dibeli"
-        '
-        'pnlTopProdukHeader
-        '
-        Me.pnlTopProdukHeader.BackColor = System.Drawing.Color.Transparent
-        Me.pnlTopProdukHeader.Controls.Add(Me.cmbTopProdukPeriod)
-        Me.pnlTopProdukHeader.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlTopProdukHeader.Location = New System.Drawing.Point(0, 12)
-        Me.pnlTopProdukHeader.Name = "pnlTopProdukHeader"
-        Me.pnlTopProdukHeader.Padding = New System.Windows.Forms.Padding(8, 0, 8, 8)
-        Me.pnlTopProdukHeader.Size = New System.Drawing.Size(520, 36)
-        Me.pnlTopProdukHeader.TabIndex = 0
-        '
-        'cmbTopProdukPeriod
-        '
-        Me.cmbTopProdukPeriod.Dock = System.Windows.Forms.DockStyle.Right
-        Me.cmbTopProdukPeriod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbTopProdukPeriod.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.cmbTopProdukPeriod.FormattingEnabled = True
-        Me.cmbTopProdukPeriod.Location = New System.Drawing.Point(332, 0)
-        Me.cmbTopProdukPeriod.Name = "cmbTopProdukPeriod"
-        Me.cmbTopProdukPeriod.Size = New System.Drawing.Size(180, 33)
-        Me.cmbTopProdukPeriod.TabIndex = 0
-        '
-        'pnlChartBottom
-        '
-        Me.pnlChartBottom.BackColor = System.Drawing.Color.White
-        Me.tlpChartsGrid.SetColumnSpan(Me.pnlChartBottom, 2)
-        Me.pnlChartBottom.Controls.Add(Me.chartTrenTransaksi)
-        Me.pnlChartBottom.Controls.Add(Me.pnlTrenHeader)
-        Me.pnlChartBottom.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlChartBottom.Location = New System.Drawing.Point(0, 349)
-        Me.pnlChartBottom.Margin = New System.Windows.Forms.Padding(0)
-        Me.pnlChartBottom.Name = "pnlChartBottom"
-        Me.pnlChartBottom.Padding = New System.Windows.Forms.Padding(0, 12, 0, 12)
-        Me.pnlChartBottom.Size = New System.Drawing.Size(1052, 287)
-        Me.pnlChartBottom.TabIndex = 2
-        '
-        'chartTrenTransaksi
-        '
-        Me.chartTrenTransaksi.BackColor = System.Drawing.Color.Transparent
-        Me.chartTrenTransaksi.BorderlineColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.chartTrenTransaksi.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid
-        Me.chartTrenTransaksi.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.chartTrenTransaksi.Location = New System.Drawing.Point(0, 48)
-        Me.chartTrenTransaksi.Margin = New System.Windows.Forms.Padding(0)
-        Me.chartTrenTransaksi.Name = "chartTrenTransaksi"
-        Me.chartTrenTransaksi.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None
-        Me.chartTrenTransaksi.Size = New System.Drawing.Size(1052, 227)
-        Me.chartTrenTransaksi.TabIndex = 1
-        Me.chartTrenTransaksi.Text = "Tren Transaksi"
-        '
-        'pnlTrenHeader
-        '
-        Me.pnlTrenHeader.BackColor = System.Drawing.Color.Transparent
-        Me.pnlTrenHeader.Controls.Add(Me.cmbTrenTransaksiYear)
-        Me.pnlTrenHeader.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlTrenHeader.Location = New System.Drawing.Point(0, 12)
-        Me.pnlTrenHeader.Name = "pnlTrenHeader"
-        Me.pnlTrenHeader.Padding = New System.Windows.Forms.Padding(8, 0, 8, 8)
-        Me.pnlTrenHeader.Size = New System.Drawing.Size(1052, 36)
-        Me.pnlTrenHeader.TabIndex = 0
-        '
-        'cmbTrenTransaksiYear
-        '
-        Me.cmbTrenTransaksiYear.Dock = System.Windows.Forms.DockStyle.Right
-        Me.cmbTrenTransaksiYear.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbTrenTransaksiYear.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.cmbTrenTransaksiYear.FormattingEnabled = True
-        Me.cmbTrenTransaksiYear.Location = New System.Drawing.Point(864, 0)
-        Me.cmbTrenTransaksiYear.Name = "cmbTrenTransaksiYear"
-        Me.cmbTrenTransaksiYear.Size = New System.Drawing.Size(180, 33)
-        Me.cmbTrenTransaksiYear.TabIndex = 0
         '
         'pnlDataBarang
         '
@@ -3769,6 +3595,29 @@ Partial Class formUtamaAdmin
         Me.DataGridViewImageColumn1.ReadOnly = True
         Me.DataGridViewImageColumn1.Width = 95
         '
+        'CrystalReportViewer1
+        '
+        Me.CrystalReportViewer1.ActiveViewIndex = -1
+        Me.CrystalReportViewer1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.CrystalReportViewer1.Cursor = System.Windows.Forms.Cursors.Default
+        Me.CrystalReportViewer1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.CrystalReportViewer1.Location = New System.Drawing.Point(3, 63)
+        Me.CrystalReportViewer1.Name = "CrystalReportViewer1"
+        Me.CrystalReportViewer1.Size = New System.Drawing.Size(1046, 630)
+        Me.CrystalReportViewer1.TabIndex = 1
+        '
+        'lblDashboardTitle
+        '
+        Me.lblDashboardTitle.Dock = System.Windows.Forms.DockStyle.Left
+        Me.lblDashboardTitle.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold)
+        Me.lblDashboardTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(82, Byte), Integer), CType(CType(44, Byte), Integer))
+        Me.lblDashboardTitle.Location = New System.Drawing.Point(0, 8)
+        Me.lblDashboardTitle.Name = "lblDashboardTitle"
+        Me.lblDashboardTitle.Size = New System.Drawing.Size(300, 52)
+        Me.lblDashboardTitle.TabIndex = 0
+        Me.lblDashboardTitle.Text = "Dashboard"
+        Me.lblDashboardTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
         'formUtamaAdmin
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 25.0!)
@@ -3790,6 +3639,9 @@ Partial Class formUtamaAdmin
         Me.pnlKeluar.ResumeLayout(False)
         Me.pnlUtama.ResumeLayout(False)
         Me.pnlKonten.ResumeLayout(False)
+        Me.pnlDashboard.ResumeLayout(False)
+        Me.tlpDashboard.ResumeLayout(False)
+        Me.pnlDashboardHeader.ResumeLayout(False)
         Me.pnlRiwayatPenerimaan.ResumeLayout(False)
         Me.tlpRiwayatPenerimaan.ResumeLayout(False)
         Me.pnlRiwayatHeader.ResumeLayout(False)
@@ -3802,18 +3654,6 @@ Partial Class formUtamaAdmin
         Me.pnlRiwayatDetail.ResumeLayout(False)
         Me.pnlRiwayatDetail.PerformLayout()
         CType(Me.dgvRiwayatDetail, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlDashboard.ResumeLayout(False)
-        Me.tlpDashboard.ResumeLayout(False)
-        Me.pnlDashboardHeader.ResumeLayout(False)
-        Me.tlpChartsGrid.ResumeLayout(False)
-        Me.pnlChartTopLeft.ResumeLayout(False)
-        CType(Me.chartKondisiStok, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlChartTopRight.ResumeLayout(False)
-        CType(Me.chartTopProduk, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlTopProdukHeader.ResumeLayout(False)
-        Me.pnlChartBottom.ResumeLayout(False)
-        CType(Me.chartTrenTransaksi, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlTrenHeader.ResumeLayout(False)
         Me.pnlDataBarang.ResumeLayout(False)
         Me.tlpDataBarang.ResumeLayout(False)
         Me.pnlJudulDataBarang.ResumeLayout(False)
@@ -3892,19 +3732,7 @@ Partial Class formUtamaAdmin
     ' DASHBOARD
     Friend WithEvents tlpDashboard As TableLayoutPanel
     Friend WithEvents pnlDashboardHeader As Panel
-    Friend WithEvents lblDashboardTitle As Label
     Friend WithEvents btnCetakDashboard As Button
-    Friend WithEvents tlpChartsGrid As TableLayoutPanel
-    Friend WithEvents pnlChartTopLeft As Panel
-    Friend WithEvents chartKondisiStok As System.Windows.Forms.DataVisualization.Charting.Chart
-    Friend WithEvents pnlChartTopRight As Panel
-    Friend WithEvents pnlTopProdukHeader As Panel
-    Friend WithEvents cmbTopProdukPeriod As ComboBox
-    Friend WithEvents chartTopProduk As System.Windows.Forms.DataVisualization.Charting.Chart
-    Friend WithEvents pnlChartBottom As Panel
-    Friend WithEvents pnlTrenHeader As Panel
-    Friend WithEvents cmbTrenTransaksiYear As ComboBox
-    Friend WithEvents chartTrenTransaksi As System.Windows.Forms.DataVisualization.Charting.Chart
 
     ' DATA BARANG
     Friend WithEvents tlpDataBarang As TableLayoutPanel
@@ -4135,4 +3963,6 @@ Partial Class formUtamaAdmin
     Friend WithEvents colDetailSatuan As DataGridViewTextBoxColumn
     Friend WithEvents colDetailHargaBeli As DataGridViewTextBoxColumn
     Friend WithEvents colDetailSubtotal As DataGridViewTextBoxColumn
+    Friend WithEvents lblDashboardTitle As Label
+    Friend WithEvents CrystalReportViewer1 As CrystalDecisions.Windows.Forms.CrystalReportViewer
 End Class
