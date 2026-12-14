@@ -1,5 +1,9 @@
 ﻿Public Class FormLogin
 
+    Private Sub chkTampilkanPassword_CheckedChanged(sender As Object, e As EventArgs) Handles chkTampilkanPassword.CheckedChanged
+        txtKataSandi.UseSystemPasswordChar = Not chkTampilkanPassword.Checked
+    End Sub
+
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnMasuk.Click
         Dim user As String = txtNamaPengguna.Text.Trim()
         Dim pass As String = txtKataSandi.Text.Trim()
@@ -19,8 +23,16 @@
                     Dim adminForm As New formUtamaAdmin()
                     adminForm.Show()
                 Case "Kasir"
-                    Dim kasirForm As New AgriMartv2.FrmUtamaKasir()
-                    kasirForm.Show()
+                    Try
+                        Using kasirForm As New FrmUtamaKasir With {
+            .UserMySql = user,
+            .PasswordMySql = pass
+        }
+                            kasirForm.ShowDialog()
+                        End Using
+                    Finally
+                        Me.Show()
+                    End Try
                 Case "Owner"
                     Dim ownerForm As New FrmUtamaOwner()
                     ownerForm.Show()
