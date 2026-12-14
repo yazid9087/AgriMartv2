@@ -215,6 +215,26 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="RiwayatPenerimaanDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RiwayatPenerimaanDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RiwayatPenerimaanDataSet.vb">
+      <DependentUpon>RiwayatPenerimaanDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="rptBarangTerlaris.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rptMetodeBayar.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rptPenjualan.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rptPersediaan.vb">
+      <SubType>Component</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="FormLogin.resx">
@@ -244,6 +264,22 @@
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="rptBarangTerlaris.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptBarangTerlaris1.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptMetodeBayar.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptMetodeBayar1.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptPenjualan.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptPenjualan1.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptPersediaan.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptPersediaan1.vb</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="DashboardDataSet.xsc">
@@ -267,6 +303,17 @@
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
     <None Include="App.config" />
+    <None Include="RiwayatPenerimaanDataSet.xsc">
+      <DependentUpon>RiwayatPenerimaanDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="RiwayatPenerimaanDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RiwayatPenerimaanDataSet.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="RiwayatPenerimaanDataSet.xss">
+      <DependentUpon>RiwayatPenerimaanDataSet.xsd</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -295,7 +342,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="CrystalReportRiwayat.rpt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
   <ItemGroup>
