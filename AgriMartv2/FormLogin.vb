@@ -1,5 +1,9 @@
 ﻿Public Class FormLogin
 
+    Private Sub chkTampilkanPassword_CheckedChanged(sender As Object, e As EventArgs) Handles chkTampilkanPassword.CheckedChanged
+        txtKataSandi.UseSystemPasswordChar = Not chkTampilkanPassword.Checked
+    End Sub
+
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnMasuk.Click
         Dim user As String = txtNamaPengguna.Text.Trim()
         Dim pass As String = txtKataSandi.Text.Trim()

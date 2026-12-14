@@ -2,13 +2,11 @@
 Imports System.Drawing
 Imports System.Drawing.Drawing2D
 Imports System.Windows.Forms
-Imports System.Windows.Forms.DataVisualization.Charting
 Imports System.IO
-Imports System.Threading
-Imports System.Threading.Tasks
 Imports CrystalDecisions.CrystalReports.Engine
 Imports CrystalDecisions.Shared
 Imports CrystalDecisions.ReportSource
+Imports CrystalDecisions.Windows.Forms
 Imports MySql.Data.MySqlClient
 
 Public Class formUtamaAdmin
@@ -25,20 +23,26 @@ Public Class formUtamaAdmin
     ' DataView for filtering Data Barang grid
     Private _dvDataBarang As DataView = Nothing
 
-    ' Dashboard chart state
-    Private _topProdukPeriod As Integer = 30 ' Default 30 days
-    Private _trenTransaksiYear As Integer = DateTime.Now.Year
-
-    ' Cancellation tokens for async chart loading (stale-result prevention)
-    Private _kondisiStokCts As CancellationTokenSource
-    Private _topProdukCts As CancellationTokenSource
-    Private _trenTransaksiCts As CancellationTokenSource
+    Private Const DashboardTopProdukHari As Integer = 30
+    Private _viewerDashboard As CrystalReportViewer
+    Private _laporanDashboard As ReportDocument
+    Private _dataLaporanDashboard As DataSet
+    Private _dashboardPerluDimuat As Boolean = True
 
     ' Riwayat Penerimaan filter state
     Private _riwayatFilterNomor As String = ""
     Private _riwayatFilterDari As DateTime? = Nothing
     Private _riwayatFilterSampai As DateTime? = Nothing
     Private _selectedRiwayatNoPenerimaan As String = ""
+
+    Private Shared ReadOnly KulturBarangMasuk As New Globalization.CultureInfo("id-ID")
+    Private Shared ReadOnly PrefiksBarangMasuk As New Dictionary(Of String, String)(StringComparer.OrdinalIgnoreCase) From {
+        {"Pupuk", "PPK"}, {"Pestisida", "PST"}, {"Herbisida", "HRB"},
+        {"Benih", "BNH"}, {"Perlengkapan", "ALT"}
+    }
+    Private _dtDraftPenerimaan As DataTable
+    Private _itemMasukDiubah As DataRow
+    Private _sedangSimpanPenerimaan As Boolean
 
 #End Region
 
@@ -57,7 +61,9 @@ Public Class formUtamaAdmin
         ' Initialize UI components
         InitializeDataBarangUI()
         InitializeBarangMasukUI()
-        InitializeDashboardCharts()
+        _viewerDashboard = TryCast(tlpDashboard.GetControlFromPosition(0, 1), CrystalReportViewer)
+        If _viewerDashboard IsNot Nothing Then _viewerDashboard.ShowPrintButton = False
+        btnCetakDashboard.Text = "Cetak Laporan"
 
         ' Show default panel
         TampilkanPanel(pnlDashboard, btnDashboard, "Dashboard")
@@ -69,275 +75,19 @@ Public Class formUtamaAdmin
         e As EventArgs
     ) Handles MyBase.Shown
 
-        ' Chart controls need handle created (form shown) before rendering
-        LoadAllDashboardCharts()
-
+        MuatLaporanDashboardJikaPerlu()
     End Sub
 
-#End Region
-
-#Region "Dashboard Initialization"
-
-    Private Sub InitializeDashboardCharts()
-        ConfigureChartKondisiStok()
-        ConfigureChartTopProduk()
-        ConfigureChartTrenTransaksi()
-        ConfigureDashboardComboBoxes()
-    End Sub
-
-    Private Sub ConfigureChartKondisiStok()
-        If chartKondisiStok Is Nothing Then Return
-
-        chartKondisiStok.Series.Clear()
-        chartKondisiStok.ChartAreas.Clear()
-        chartKondisiStok.Titles.Clear()
-        chartKondisiStok.Legends.Clear()
-
-        Dim ca As New ChartArea("KondisiArea") With {.BackColor = Color.White}
-        ca.AxisX.LabelStyle.Font = New Font("Segoe UI", 9)
-        ca.AxisX.MajorGrid.Enabled = False
-        ca.AxisX.LineColor = Color.FromArgb(207, 219, 211)
-        ca.AxisX.Title = ""
-        ca.AxisY.LabelStyle.Font = New Font("Segoe UI", 9)
-        ca.AxisY.MajorGrid.LineColor = Color.FromArgb(237, 242, 238)
-        ca.AxisY.LineColor = Color.FromArgb(207, 219, 211)
-        ca.AxisY.Title = "Jumlah Jenis Barang"
-        ca.AxisY.TitleFont = New Font("Segoe UI", 9, FontStyle.Bold)
-        ca.AxisY.TitleForeColor = Color.FromArgb(23, 82, 44)
-        ca.AxisY.Minimum = 0
-        ca.AxisY.IsMarginVisible = True
-        chartKondisiStok.ChartAreas.Add(ca)
-
-        Dim series As New Series("KondisiStok") With {
-            .ChartType = SeriesChartType.Column,
-            .ChartArea = "KondisiArea",
-            .IsValueShownAsLabel = True,
-            .LabelFormat = "N0",
-            .LabelForeColor = Color.FromArgb(23, 82, 44),
-            .Font = New Font("Segoe UI", 10, FontStyle.Bold),
-            .LabelAngle = 0
-        }
-        series.SmartLabelStyle.Enabled = False
-        series("PointWidth") = "0.55"
-        chartKondisiStok.Series.Add(series)
-
-        Dim title As New Title("Kondisi Stok Barang", Docking.Top, New Font("Segoe UI", 11, FontStyle.Bold), Color.FromArgb(23, 82, 44)) With {
-            .Name = "MainTitle",
-            .Alignment = ContentAlignment.TopLeft
-        }
-        chartKondisiStok.Titles.Add(title)
-    End Sub
-
-    Private Sub ConfigureChartTopProduk()
-        If chartTopProduk Is Nothing Then Return
-
-        chartTopProduk.Series.Clear()
-        chartTopProduk.ChartAreas.Clear()
-        chartTopProduk.Titles.Clear()
-        chartTopProduk.Legends.Clear()
-
-        Dim ca As New ChartArea("TopProdukArea") With {.BackColor = Color.White}
-        ca.AxisX.LabelStyle.Font = New Font("Segoe UI", 9)
-        ca.AxisX.MajorGrid.Enabled = False
-        ca.AxisX.LineColor = Color.FromArgb(207, 219, 211)
-        ca.AxisX.Interval = 1
-        ca.AxisX.IsReversed = True
-        ca.AxisX.IsMarginVisible = True
-        ca.AxisY.LabelStyle.Font = New Font("Segoe UI", 9)
-        ca.AxisY.MajorGrid.LineColor = Color.FromArgb(237, 242, 238)
-        ca.AxisY.LineColor = Color.FromArgb(207, 219, 211)
-        ca.AxisY.Title = "Jumlah Nota"
-        ca.AxisY.TitleFont = New Font("Segoe UI", 9, FontStyle.Bold)
-        ca.AxisY.TitleForeColor = Color.FromArgb(23, 82, 44)
-        ca.AxisY.Minimum = 0
-        ca.AxisY.IsMarginVisible = True
-        chartTopProduk.ChartAreas.Add(ca)
-
-        Dim series As New Series("TopProduk") With {
-            .ChartType = SeriesChartType.Bar,
-            .ChartArea = "TopProdukArea",
-            .IsValueShownAsLabel = True,
-            .LabelFormat = "N0",
-            .LabelForeColor = Color.FromArgb(23, 82, 44),
-            .Font = New Font("Segoe UI", 10, FontStyle.Bold),
-            .LabelAngle = 0
-        }
-        series.SmartLabelStyle.Enabled = False
-        series("PointWidth") = "0.55"
-        chartTopProduk.Series.Add(series)
-
-        Dim title As New Title("5 Produk Paling Sering Dibeli (30 hari terakhir)", Docking.Top, New Font("Segoe UI", 11, FontStyle.Bold), Color.FromArgb(23, 82, 44)) With {
-            .Name = "MainTitle",
-            .Alignment = ContentAlignment.TopLeft
-        }
-        chartTopProduk.Titles.Add(title)
-    End Sub
-
-    Private Sub ConfigureChartTrenTransaksi()
-        If chartTrenTransaksi Is Nothing Then Return
-
-        chartTrenTransaksi.Series.Clear()
-        chartTrenTransaksi.ChartAreas.Clear()
-        chartTrenTransaksi.Titles.Clear()
-        chartTrenTransaksi.Legends.Clear()
-
-        Dim ca As New ChartArea("TrenArea") With {.BackColor = Color.White}
-        ca.AxisX.LabelStyle.Font = New Font("Segoe UI", 9)
-        ca.AxisX.MajorGrid.Enabled = False
-        ca.AxisX.LineColor = Color.FromArgb(207, 219, 211)
-        ca.AxisX.Interval = 1
-        ca.AxisX.Minimum = 0.5
-        ca.AxisX.Maximum = 12.5
-        ca.AxisX.IsMarginVisible = False
-        ca.AxisY.LabelStyle.Font = New Font("Segoe UI", 9)
-        ca.AxisY.MajorGrid.LineColor = Color.FromArgb(237, 242, 238)
-        ca.AxisY.LineColor = Color.FromArgb(207, 219, 211)
-        ca.AxisY.Title = "Jumlah Transaksi"
-        ca.AxisY.TitleFont = New Font("Segoe UI", 9, FontStyle.Bold)
-        ca.AxisY.TitleForeColor = Color.FromArgb(23, 82, 44)
-        ca.AxisY.Minimum = 0
-        ca.AxisY.IsMarginVisible = True
-
-        Dim bulanLabels = {"Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"}
-        ca.AxisX.CustomLabels.Clear()
-        For m = 1 To 12
-            ca.AxisX.CustomLabels.Add(m - 0.5, m + 0.5, bulanLabels(m - 1))
-        Next
-
-        chartTrenTransaksi.ChartAreas.Add(ca)
-
-        Dim series As New Series("TrenTransaksi") With {
-            .ChartType = SeriesChartType.Line,
-            .ChartArea = "TrenArea",
-            .BorderWidth = 3,
-            .Color = Color.FromArgb(23, 82, 44),
-            .MarkerStyle = MarkerStyle.Circle,
-            .MarkerSize = 8,
-            .MarkerColor = Color.FromArgb(23, 82, 44),
-            .MarkerBorderColor = Color.White,
-            .MarkerBorderWidth = 2,
-            .IsValueShownAsLabel = True,
-            .LabelFormat = "N0",
-            .LabelForeColor = Color.FromArgb(23, 82, 44),
-            .Font = New Font("Segoe UI", 9, FontStyle.Bold)
-        }
-        series.SmartLabelStyle.Enabled = False
-        chartTrenTransaksi.Series.Add(series)
-
-        Dim title As New Title($"Tren Transaksi {_trenTransaksiYear}", Docking.Top, New Font("Segoe UI", 11, FontStyle.Bold), Color.FromArgb(23, 82, 44)) With {
-            .Name = "MainTitle",
-            .Alignment = ContentAlignment.TopLeft
-        }
-        chartTrenTransaksi.Titles.Add(title)
-    End Sub
-
-    Private Sub ConfigureDashboardComboBoxes()
-        ' cmbTopProdukPeriod - for chartTopProduk
-        If cmbTopProdukPeriod IsNot Nothing Then
-            RemoveHandler cmbTopProdukPeriod.SelectedIndexChanged, AddressOf cmbTopProdukPeriod_SelectedIndexChanged
-            cmbTopProdukPeriod.Items.Clear()
-            cmbTopProdukPeriod.Items.AddRange({"7 hari terakhir", "30 hari terakhir", "90 hari terakhir"})
-            cmbTopProdukPeriod.SelectedIndex = 1 ' Default 30 hari
-            cmbTopProdukPeriod.DropDownStyle = ComboBoxStyle.DropDownList
-            AddHandler cmbTopProdukPeriod.SelectedIndexChanged, AddressOf cmbTopProdukPeriod_SelectedIndexChanged
-        End If
-
-        ' cmbTrenTransaksiYear - for chartTrenTransaksi (populated with current year; data years merged when loaded)
-        If cmbTrenTransaksiYear IsNot Nothing Then
-            RemoveHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
-            cmbTrenTransaksiYear.Items.Clear()
-            Dim currentYear = DateTime.Now.Year
-            cmbTrenTransaksiYear.Items.Add(currentYear.ToString())
-            cmbTrenTransaksiYear.SelectedItem = currentYear.ToString()
-            cmbTrenTransaksiYear.DropDownStyle = ComboBoxStyle.DropDownList
-            AddHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
-        End If
-    End Sub
-
-    Private Async Function PopulateAvailableYearsAsync() As Task
-        If cmbTrenTransaksiYear Is Nothing OrElse String.IsNullOrWhiteSpace(Database.ConnString) Then Return
-
-        Dim years As New SortedSet(Of Integer)() From {DateTime.Now.Year}
+    Private Sub formUtamaAdmin_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Try
-            Await Task.Run(Sub()
-                               Using conn As New MySqlConnection(Database.ConnString)
-                                   conn.Open()
-                                   Dim query = "SELECT DISTINCT YEAR(tanggal_transaksi) AS thn FROM TRANSAKSI WHERE tanggal_transaksi IS NOT NULL ORDER BY thn"
-                                   Using cmd As New MySqlCommand(query, conn)
-                                       Using rd = cmd.ExecuteReader()
-                                           While rd.Read()
-                                               If Not rd.IsDBNull(0) Then years.Add(Convert.ToInt32(rd(0)))
-                                           End While
-                                       End Using
-                                   End Using
-                               End Using
-                           End Sub)
-        Catch
-            ' Keep current year fallback when permission denied or table empty
-        End Try
-
-        If Me.IsDisposed OrElse Not Me.IsHandleCreated Then Return
-
-        RemoveHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
-        Dim selectedVal = _trenTransaksiYear.ToString()
-        cmbTrenTransaksiYear.Items.Clear()
-        For Each y In years
-            cmbTrenTransaksiYear.Items.Add(y.ToString())
-        Next
-        If cmbTrenTransaksiYear.Items.Contains(selectedVal) Then
-            cmbTrenTransaksiYear.SelectedItem = selectedVal
-        Else
-            cmbTrenTransaksiYear.SelectedItem = DateTime.Now.Year.ToString()
-        End If
-        AddHandler cmbTrenTransaksiYear.SelectedIndexChanged, AddressOf cmbTrenTransaksiYear_SelectedIndexChanged
-    End Function
-
-    Private Async Sub LoadAllDashboardCharts()
-        Try
-            If String.IsNullOrWhiteSpace(Database.ConnString) Then
-                ShowChartError(chartKondisiStok, "Koneksi database belum siap. Silakan login ulang.")
-                ShowChartError(chartTopProduk, "Koneksi database belum siap. Silakan login ulang.")
-                ShowChartError(chartTrenTransaksi, "Koneksi database belum siap. Silakan login ulang.")
-                Return
+            If _viewerDashboard IsNot Nothing AndAlso Not _viewerDashboard.IsDisposed Then
+                _viewerDashboard.ReportSource = Nothing
             End If
-
-            Await PopulateAvailableYearsAsync()
-            LoadKondisiStokChart()
-            LoadTopProdukChart(_topProdukPeriod)
-            LoadTrenTransaksiChart(_trenTransaksiYear)
-        Catch ex As Exception
-            ShowChartError(chartKondisiStok, "Gagal memuat dashboard: " & ex.Message)
-            ShowChartError(chartTopProduk, "Gagal memuat dashboard: " & ex.Message)
-            ShowChartError(chartTrenTransaksi, "Gagal memuat dashboard: " & ex.Message)
+        Finally
+            LepasLaporanDashboard(_laporanDashboard, _dataLaporanDashboard)
+            _laporanDashboard = Nothing
+            _dataLaporanDashboard = Nothing
         End Try
-    End Sub
-
-    Private Sub cmbTopProdukPeriod_SelectedIndexChanged(sender As Object, e As EventArgs)
-        If cmbTopProdukPeriod.SelectedIndex < 0 Then Return
-        Dim selectedText = cmbTopProdukPeriod.SelectedItem.ToString()
-        Dim days As Integer = 30
-        If selectedText.Contains("7") Then
-            days = 7
-        ElseIf selectedText.Contains("90") Then
-            days = 90
-        End If
-        If days <> _topProdukPeriod Then
-            _topProdukPeriod = days
-            LoadTopProdukChart(_topProdukPeriod)
-        End If
-    End Sub
-
-    Private Sub cmbTrenTransaksiYear_SelectedIndexChanged(sender As Object, e As EventArgs)
-        If cmbTrenTransaksiYear.SelectedIndex < 0 Then Return
-        Dim year As Integer
-        If Integer.TryParse(cmbTrenTransaksiYear.SelectedItem.ToString(), year) Then
-            If year <> _trenTransaksiYear Then
-                _trenTransaksiYear = year
-                Dim mainTitle = chartTrenTransaksi?.Titles.FindByName("MainTitle")
-                If mainTitle IsNot Nothing Then mainTitle.Text = $"Tren Transaksi {year}"
-                LoadTrenTransaksiChart(_trenTransaksiYear)
-            End If
-        End If
     End Sub
 
 #End Region
@@ -375,70 +125,579 @@ Public Class formUtamaAdmin
 
 #End Region
 
-#Region "Barang Masuk UI Initialization"
+#Region "Barang Masuk"
 
     Private Sub InitializeBarangMasukUI()
-        ' Configure combo box
-        AddHandler cmbBarangMasuk.SelectedIndexChanged, AddressOf cmbBarangMasuk_SelectedIndexChanged
+        _dtDraftPenerimaan = New DataTable()
+        _dtDraftPenerimaan.Columns.Add("BarangId", GetType(Integer))
+        _dtDraftPenerimaan.Columns.Add("Kode", GetType(String))
+        _dtDraftPenerimaan.Columns.Add("Nama", GetType(String))
+        _dtDraftPenerimaan.Columns.Add("Kategori", GetType(String))
+        _dtDraftPenerimaan.Columns.Add("Satuan", GetType(String))
+        _dtDraftPenerimaan.Columns.Add("Jumlah", GetType(Integer))
+        _dtDraftPenerimaan.Columns.Add("HargaBeli", GetType(Decimal))
+        _dtDraftPenerimaan.Columns.Add("HargaJual", GetType(Decimal))
+        _dtDraftPenerimaan.Columns.Add("Subtotal", GetType(Decimal), "Jumlah * HargaBeli")
 
-        ' Configure search text box
-        AddHandler txtCariBarangMasuk.TextChanged, AddressOf txtCariBarangMasuk_TextChanged
+        For Each kolom As DataGridViewColumn In New DataGridViewColumn() {
+            colMasukHargaBeli, colMasukHargaJual, colMasukSubtotal
+        }
+            kolom.DefaultCellStyle.Format = "#,##0.##"
+            kolom.DefaultCellStyle.FormatProvider = KulturBarangMasuk
+        Next
 
-        ' Configure numeric up/down
-        nudJumlahMasuk.Minimum = 1
-        nudJumlahMasuk.Maximum = 1000000
-
-        ' Configure price text box
-        AddHandler txtHargaBeliMasuk.KeyPress, AddressOf txtHargaBeliMasuk_KeyPress
-        AddHandler txtHargaBeliMasuk.Leave, AddressOf txtHargaBeliMasuk_Leave
-
-        ' Configure buttons
-        AddHandler btnTambahBarangMasuk.Click, AddressOf btnTambahBarangMasuk_Click
-        AddHandler btnDaftarBarangBaruMasuk.Click, AddressOf btnDaftarBarangBaruMasuk_Click
-        AddHandler btnSimpanMasuk.Click, AddressOf btnSimpanMasuk_Click
-        AddHandler btnBatalMasuk.Click, AddressOf btnBatalMasuk_Click
-
-        ' Configure detail grid
-        ConfigureDetailBarangMasukGrid()
-        AddHandler dgvDetailBarangMasuk.CellClick, AddressOf dgvDetailBarangMasuk_CellClick
-
-        ' Configure history grid
-        ConfigureRiwayatBarangMasukGrid()
-
-        ' ========== NEW: Two-column Form Penerimaan ==========
-        ' Configure category combo box
-        LoadKategoriMasukComboBox()
-        AddHandler cmbKategoriMasuk.SelectedIndexChanged, AddressOf cmbKategoriMasuk_SelectedIndexChanged
-
-        ' Configure price text boxes
-        AddHandler txtHargaBeliMasukForm.KeyPress, AddressOf txtHargaBeliMasukForm_KeyPress
-        AddHandler txtHargaBeliMasukForm.Leave, AddressOf txtHargaBeliMasukForm_Leave
-        AddHandler txtHargaJualMasukForm.KeyPress, AddressOf txtHargaJualMasukForm_KeyPress
-        AddHandler txtHargaJualMasukForm.Leave, AddressOf txtHargaJualMasukForm_Leave
-
-        ' Configure numeric up/down
-        nudJumlahDiterimaForm.Minimum = 1
-        nudJumlahDiterimaForm.Maximum = 1000000
-        AddHandler nudJumlahDiterimaForm.ValueChanged, AddressOf nudJumlahDiterimaForm_ValueChanged
-
-        ' Configure form buttons
-        AddHandler btnSimpanPenerimaan.Click, AddressOf btnSimpanPenerimaan_Click
-        AddHandler btnBatalPenerimaan.Click, AddressOf btnBatalPenerimaan_Click
-
-        ' Configure NEW history grid
-        ConfigureRiwayatPenerimaanGrid()
-
-        ' Initialize receiving number and date
-        txtNomorMasuk.Text = GenerateNomorPenerimaan()
-        dtpTanggalMasuk.Value = Date.Today
-        txtPetugasMasuk.Text = If(String.IsNullOrWhiteSpace(lblNamaPengguna.Text), Database.SesiNamaPengguna, lblNamaPengguna.Text)
-
-        ' Load data from in-memory DataTable (design phase)
+        MuatKategoriBarangMasuk()
         LoadBarangMasukComboBox()
-        LoadRiwayatBarangMasuk()
+        ResetPenerimaan()
 
-        ' Clear form
-        ClearBarangMasukForm()
+        AddHandler txtCariBarangMasuk.TextChanged, AddressOf CariBarangMasuk
+        AddHandler cmbBarangMasuk.SelectedIndexChanged, AddressOf PilihBarangMasuk
+        AddHandler cmbKategoriMasuk.SelectedIndexChanged, AddressOf PilihKategoriBarangMasuk
+        AddHandler nudJumlahMasuk.ValueChanged, AddressOf PerbaruiSubtotalBarangMasuk
+        AddHandler nudJumlahDiterimaForm.ValueChanged, AddressOf PerbaruiSubtotalBarangMasuk
+        AddHandler txtHargaBeliMasuk.TextChanged, AddressOf PerbaruiSubtotalBarangMasuk
+        AddHandler txtHargaBeliMasukForm.TextChanged, AddressOf PerbaruiSubtotalBarangMasuk
+        AddHandler dtpTanggalMasuk.ValueChanged, AddressOf TanggalBarangMasukBerubah
+        AddHandler dgvDetailBarangMasuk.SelectionChanged, AddressOf SeleksiDaftarBarangMasuk
+        AddHandler btnTambahBarangMasuk.Click, AddressOf TambahAtauUbahItemMasuk
+        AddHandler btnTambahKeDaftarBaru.Click, AddressOf TambahAtauUbahItemMasuk
+        AddHandler btnUbahItem.Click, AddressOf UbahItemMasuk
+        AddHandler btnHapusItem.Click, AddressOf HapusItemMasuk
+        AddHandler btnBatalUbahTerdaftar.Click, AddressOf BatalUbahItemMasuk
+        AddHandler btnBatalPenerimaan.Click, AddressOf BatalUbahItemMasuk
+        AddHandler btnBatalMasuk.Click, AddressOf BatalPenerimaan
+        AddHandler btnSimpanMasuk.Click, AddressOf SimpanPenerimaan
+    End Sub
+
+    Private Sub LoadBarangMasukComboBox()
+        If _itemMasukDiubah IsNot Nothing AndAlso CInt(_itemMasukDiubah("BarangId")) > 0 Then Return
+
+        Dim pilihan = TryCast(cmbBarangMasuk.SelectedItem, BarangComboItem)
+        Dim cari = txtCariBarangMasuk.Text.Trim()
+        Dim barangAktif As New List(Of BarangComboItem)
+        Dim namaNonaktif As String = ""
+
+        If _dtDataBarang IsNot Nothing Then
+            For Each row As DataRow In _dtDataBarang.Rows
+                Dim kode = row("kode").ToString()
+                Dim nama = row("nama").ToString()
+                If kode.IndexOf(cari, StringComparison.OrdinalIgnoreCase) < 0 AndAlso
+                   nama.IndexOf(cari, StringComparison.OrdinalIgnoreCase) < 0 Then Continue For
+
+                If Not Convert.ToBoolean(row("status_aktif")) Then
+                    If namaNonaktif.Length = 0 Then namaNonaktif = nama
+                    Continue For
+                End If
+
+                barangAktif.Add(New BarangComboItem With {
+                    .IdBarang = Convert.ToInt32(row("id_barang")),
+                    .Kode = kode,
+                    .Nama = nama,
+                    .Satuan = row("satuan").ToString(),
+                    .Stok = Convert.ToInt32(row("stok")),
+                    .HargaBeliTerakhir = If(row.IsNull("harga_beli_terakhir"), 0D, Convert.ToDecimal(row("harga_beli_terakhir"))),
+                    .HargaJual = If(row.IsNull("harga_jual"), 0D, Convert.ToDecimal(row("harga_jual")))
+                })
+            Next
+        End If
+
+        cmbBarangMasuk.BeginUpdate()
+        Try
+            cmbBarangMasuk.DisplayMember = NameOf(BarangComboItem.DisplayText)
+            cmbBarangMasuk.Items.Clear()
+            cmbBarangMasuk.Items.AddRange(barangAktif.ToArray())
+            If pilihan IsNot Nothing Then
+                cmbBarangMasuk.SelectedIndex = barangAktif.FindIndex(Function(item) item.IdBarang = pilihan.IdBarang)
+            End If
+        Finally
+            cmbBarangMasuk.EndUpdate()
+        End Try
+
+        If cari.Length > 0 AndAlso barangAktif.Count = 0 Then
+            lblInfoBarangDiterima.Text = If(namaNonaktif.Length > 0,
+                                          "Barang nonaktif. Aktifkan di Data Barang untuk menerima stok.",
+                                          "Barang terdaftar tidak ditemukan.")
+        End If
+    End Sub
+
+    Private Sub CariBarangMasuk(sender As Object, e As EventArgs)
+        LoadBarangMasukComboBox()
+    End Sub
+
+    Private Sub PilihBarangMasuk(sender As Object, e As EventArgs)
+        Dim barang = TryCast(cmbBarangMasuk.SelectedItem, BarangComboItem)
+        If barang Is Nothing Then
+            lblInfoBarangDiterima.Text = "Pilih barang terdaftar untuk melihat stok."
+            txtHargaBeliMasuk.Clear()
+            txtHargaJualTerdaftar.Clear()
+            Return
+        End If
+
+        lblInfoBarangDiterima.Text = $"Stok saat ini: {barang.Stok.ToString("N0", KulturBarangMasuk)} {barang.Satuan}"
+        txtHargaBeliMasuk.Text = barang.HargaBeliTerakhir.ToString("#,##0.##", KulturBarangMasuk)
+        txtHargaJualTerdaftar.Text = barang.HargaJual.ToString("#,##0.##", KulturBarangMasuk)
+    End Sub
+
+    Private Sub MuatKategoriBarangMasuk()
+        Dim kategori = _dtDataBarang.AsEnumerable().
+            Select(Function(row) row("kategori").ToString()).
+            Where(Function(nama) Not String.IsNullOrWhiteSpace(nama)).
+            Distinct(StringComparer.OrdinalIgnoreCase).ToList()
+        If kategori.Count = 0 Then kategori.AddRange(PrefiksBarangMasuk.Keys)
+        kategori.Sort(StringComparer.CurrentCultureIgnoreCase)
+
+        Dim pilihan = cmbKategoriMasuk.Text
+        cmbKategoriMasuk.BeginUpdate()
+        Try
+            cmbKategoriMasuk.Items.Clear()
+            cmbKategoriMasuk.Items.AddRange(kategori.ToArray())
+            cmbKategoriMasuk.SelectedIndex = cmbKategoriMasuk.FindStringExact(pilihan)
+        Finally
+            cmbKategoriMasuk.EndUpdate()
+        End Try
+    End Sub
+
+    Private Sub PilihKategoriBarangMasuk(sender As Object, e As EventArgs)
+        Dim kategori = cmbKategoriMasuk.Text.Trim()
+        If kategori.Length = 0 Then
+            txtKodeBarangMasukForm.Clear()
+            Return
+        End If
+
+        If _itemMasukDiubah IsNot Nothing AndAlso CInt(_itemMasukDiubah("BarangId")) = 0 AndAlso
+           String.Equals(kategori, CStr(_itemMasukDiubah("Kategori")), StringComparison.OrdinalIgnoreCase) Then
+            Dim kodeLama = CStr(_itemMasukDiubah("Kode"))
+            If Not _dtDataBarang.AsEnumerable().Any(
+                Function(row) String.Equals(row("kode").ToString(), kodeLama, StringComparison.OrdinalIgnoreCase)) Then
+                txtKodeBarangMasukForm.Text = kodeLama
+                Return
+            End If
+        End If
+
+        txtKodeBarangMasukForm.Text = BuatKodeBarangMasuk(kategori)
+    End Sub
+
+    Private Function BuatKodeBarangMasuk(kategori As String) As String
+        Dim prefiks As String = Nothing
+        If Not PrefiksBarangMasuk.TryGetValue(kategori, prefiks) Then
+            prefiks = kategori.Substring(0, Math.Min(3, kategori.Length)).ToUpperInvariant()
+        End If
+        prefiks &= "-"
+
+        Dim nomorTerakhir As Long = 0
+        Dim kodeTerpakai = _dtDataBarang.AsEnumerable().Select(Function(row) row("kode").ToString()).
+            Concat(_dtDraftPenerimaan.AsEnumerable().
+                   Where(Function(row) row IsNot _itemMasukDiubah).
+                   Select(Function(row) CStr(row("Kode"))))
+        For Each kode In kodeTerpakai
+            Dim nomor As Integer
+            If kode.StartsWith(prefiks, StringComparison.OrdinalIgnoreCase) AndAlso
+               Integer.TryParse(kode.Substring(prefiks.Length), nomor) Then
+                nomorTerakhir = Math.Max(nomorTerakhir, CLng(nomor))
+            End If
+        Next
+
+        Return prefiks & (nomorTerakhir + 1).ToString("000", Globalization.CultureInfo.InvariantCulture)
+    End Function
+
+    Private Function BacaHargaBarangMasuk(teks As String, ByRef harga As Decimal) As Boolean
+        Dim nilai = teks.Trim()
+        If Not System.Text.RegularExpressions.Regex.IsMatch(nilai, "^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)(?:,[0-9]{1,2})?$") Then
+            Return False
+        End If
+        Return Decimal.TryParse(nilai, Globalization.NumberStyles.Number, KulturBarangMasuk, harga) AndAlso harga > 0D
+    End Function
+
+    Private Sub PerbaruiSubtotalBarangMasuk(sender As Object, e As EventArgs)
+        Dim hargaBeli As Decimal
+        Dim subtotal As Decimal
+        If BacaHargaBarangMasuk(txtHargaBeliMasuk.Text, hargaBeli) AndAlso hargaBeli <= Decimal.MaxValue / nudJumlahMasuk.Value Then
+            subtotal = hargaBeli * nudJumlahMasuk.Value
+        End If
+        lblSubtotalTerdaftarValue.Text = "Rp " & subtotal.ToString("#,##0.##", KulturBarangMasuk)
+
+        subtotal = 0D
+        If BacaHargaBarangMasuk(txtHargaBeliMasukForm.Text, hargaBeli) AndAlso hargaBeli <= Decimal.MaxValue / nudJumlahDiterimaForm.Value Then
+            subtotal = hargaBeli * nudJumlahDiterimaForm.Value
+        End If
+        lblTotalHargaBeliValue.Text = "Rp " & subtotal.ToString("#,##0.##", KulturBarangMasuk)
+    End Sub
+
+    Private Sub TambahAtauUbahItemMasuk(sender As Object, e As EventArgs)
+        Dim barangBaru = sender Is btnTambahKeDaftarBaru
+        Dim barang = TryCast(cmbBarangMasuk.SelectedItem, BarangComboItem)
+        Dim kategori = cmbKategoriMasuk.Text.Trim()
+        Dim nama = txtNamaBarangMasukForm.Text.Trim()
+        Dim satuan = txtSatuanMasukForm.Text.Trim()
+
+        If barangBaru Then
+            If kategori.Length = 0 OrElse txtKodeBarangMasukForm.TextLength = 0 Then
+                TampilkanValidasiBarangMasuk("Pilih kategori untuk mendapatkan kode barang.", cmbKategoriMasuk)
+                Return
+            End If
+            If nama.Length = 0 Then
+                TampilkanValidasiBarangMasuk("Isi nama barang.", txtNamaBarangMasukForm)
+                Return
+            End If
+            If satuan.Length = 0 Then
+                TampilkanValidasiBarangMasuk("Isi satuan barang.", txtSatuanMasukForm)
+                Return
+            End If
+        ElseIf barang Is Nothing Then
+            TampilkanValidasiBarangMasuk("Pilih barang yang akan direstok.", cmbBarangMasuk)
+            Return
+        End If
+
+        Dim jumlah = CInt(If(barangBaru, nudJumlahDiterimaForm.Value, nudJumlahMasuk.Value))
+        Dim kolomHargaBeli = If(barangBaru, txtHargaBeliMasukForm, txtHargaBeliMasuk)
+        Dim kolomHargaJual = If(barangBaru, txtHargaJualMasukForm, txtHargaJualTerdaftar)
+        Dim hargaBeli As Decimal
+        Dim hargaJual As Decimal
+
+        If Not BacaHargaBarangMasuk(kolomHargaBeli.Text, hargaBeli) OrElse hargaBeli > Decimal.MaxValue / jumlah Then
+            TampilkanValidasiBarangMasuk("Masukkan harga beli yang valid, misalnya 12.500 atau 12.500,50.", kolomHargaBeli)
+            Return
+        End If
+        If Not BacaHargaBarangMasuk(kolomHargaJual.Text, hargaJual) Then
+            TampilkanValidasiBarangMasuk("Masukkan harga jual yang lebih dari nol.", kolomHargaJual)
+            Return
+        End If
+        If hargaJual <= hargaBeli AndAlso MessageBox.Show(Me, "Harga jual sama dengan atau lebih rendah dari harga beli. Lanjutkan?",
+            "Periksa Harga", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) <> DialogResult.Yes Then
+            kolomHargaJual.Focus()
+            Return
+        End If
+
+        Dim kode = If(barangBaru, txtKodeBarangMasukForm.Text, barang.Kode)
+        If _dtDraftPenerimaan.AsEnumerable().Any(Function(row) row IsNot _itemMasukDiubah AndAlso
+            String.Equals(CStr(row("Kode")), kode, StringComparison.OrdinalIgnoreCase)) Then
+            TampilkanValidasiBarangMasuk("Barang sudah ada dalam daftar. Pilih barisnya, lalu klik Ubah.", dgvDetailBarangMasuk)
+            Return
+        End If
+
+        If barangBaru AndAlso _dtDataBarang.AsEnumerable().Any(
+            Function(row) String.Equals(row("kode").ToString(), kode, StringComparison.OrdinalIgnoreCase)) Then
+            PilihKategoriBarangMasuk(Nothing, EventArgs.Empty)
+            TampilkanValidasiBarangMasuk("Kode sebelumnya sudah terpakai. Periksa kode baru, lalu coba lagi.", txtNamaBarangMasukForm)
+            Return
+        End If
+
+        Dim totalItemLain = _dtDraftPenerimaan.AsEnumerable().
+            Where(Function(row) row IsNot _itemMasukDiubah).
+            Sum(Function(row) CDec(row("Subtotal")))
+        If hargaBeli * jumlah > Decimal.MaxValue - totalItemLain Then
+            TampilkanValidasiBarangMasuk("Total nilai penerimaan terlalu besar.", kolomHargaBeli)
+            Return
+        End If
+
+        Dim item = If(_itemMasukDiubah, _dtDraftPenerimaan.NewRow())
+        item("BarangId") = If(barangBaru, 0, barang.IdBarang)
+        item("Kode") = kode
+        item("Nama") = If(barangBaru, nama, barang.Nama)
+        item("Kategori") = If(barangBaru, kategori, "")
+        item("Satuan") = If(barangBaru, satuan, barang.Satuan)
+        item("Jumlah") = jumlah
+        item("HargaBeli") = hargaBeli
+        item("HargaJual") = hargaJual
+        If _dtDraftPenerimaan.Rows.Count = 0 Then txtNomorMasuk.Text = "Otomatis saat disimpan"
+        If _itemMasukDiubah Is Nothing Then _dtDraftPenerimaan.Rows.Add(item)
+        AkhiriUbahItemMasuk()
+        ResetIsianBarangMasuk(barangBaru)
+        TampilkanDaftarBarangMasuk()
+    End Sub
+
+    Private Sub TampilkanValidasiBarangMasuk(pesan As String, kontrol As Control)
+        MessageBox.Show(Me, pesan, "Barang Masuk", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        kontrol.Focus()
+    End Sub
+
+    Private Sub TampilkanDaftarBarangMasuk()
+        dgvDetailBarangMasuk.Rows.Clear()
+        Dim total As Decimal = 0D
+        For Each item As DataRow In _dtDraftPenerimaan.Rows
+            Dim jenis = If(CInt(item("BarangId")) = 0, "Barang Baru", "Restok")
+            Dim index = dgvDetailBarangMasuk.Rows.Add(item("Kode"), item("Nama"), jenis, item("Jumlah"),
+                                                    item("HargaBeli"), item("HargaJual"), item("Subtotal"))
+            dgvDetailBarangMasuk.Rows(index).Tag = item
+            total += CDec(item("Subtotal"))
+        Next
+        dgvDetailBarangMasuk.ClearSelection()
+        lblNominalBarangMasuk.Text = "Rp " & total.ToString("#,##0.##", KulturBarangMasuk)
+        AturAksiBarangMasuk()
+    End Sub
+
+    Private Function ItemMasukTerpilih() As DataRow
+        If dgvDetailBarangMasuk.SelectedRows.Count = 0 Then Return Nothing
+        Return TryCast(dgvDetailBarangMasuk.SelectedRows(0).Tag, DataRow)
+    End Function
+
+    Private Sub SeleksiDaftarBarangMasuk(sender As Object, e As EventArgs)
+        AturAksiBarangMasuk()
+    End Sub
+
+    Private Sub AturAksiBarangMasuk()
+        Dim bolehUbah = Not _sedangSimpanPenerimaan AndAlso _itemMasukDiubah Is Nothing AndAlso ItemMasukTerpilih() IsNot Nothing
+        btnUbahItem.Enabled = bolehUbah
+        btnHapusItem.Enabled = bolehUbah
+        btnSimpanMasuk.Enabled = Not _sedangSimpanPenerimaan AndAlso _itemMasukDiubah Is Nothing AndAlso _dtDraftPenerimaan.Rows.Count > 0
+    End Sub
+
+    Private Sub UbahItemMasuk(sender As Object, e As EventArgs)
+        Dim item = ItemMasukTerpilih()
+        If item Is Nothing OrElse _itemMasukDiubah IsNot Nothing Then Return
+
+        Dim barangBaru = CInt(item("BarangId")) = 0
+        If barangBaru Then
+            tabBarangMasuk.SelectedTab = tabBaru
+            _itemMasukDiubah = item
+            cmbKategoriMasuk.SelectedIndex = cmbKategoriMasuk.FindStringExact(CStr(item("Kategori")))
+            PilihKategoriBarangMasuk(Nothing, EventArgs.Empty)
+            txtNamaBarangMasukForm.Text = CStr(item("Nama"))
+            txtSatuanMasukForm.Text = CStr(item("Satuan"))
+            nudJumlahDiterimaForm.Value = CDec(item("Jumlah"))
+            txtHargaBeliMasukForm.Text = CDec(item("HargaBeli")).ToString("#,##0.##", KulturBarangMasuk)
+            txtHargaJualMasukForm.Text = CDec(item("HargaJual")).ToString("#,##0.##", KulturBarangMasuk)
+            btnTambahKeDaftarBaru.Text = "Simpan Perubahan"
+            btnBatalPenerimaan.Visible = True
+            btnTambahBarangMasuk.Enabled = False
+            txtNamaBarangMasukForm.Focus()
+        Else
+            txtCariBarangMasuk.Clear()
+            LoadBarangMasukComboBox()
+            Dim idBarang = CInt(item("BarangId"))
+            Dim cocok = cmbBarangMasuk.Items.OfType(Of BarangComboItem)().FirstOrDefault(Function(barang) barang.IdBarang = idBarang)
+            If cocok Is Nothing Then
+                TampilkanValidasiBarangMasuk("Barang sudah nonaktif atau tidak tersedia. Hapus dari daftar sebelum menyimpan.", dgvDetailBarangMasuk)
+                Return
+            End If
+
+            tabBarangMasuk.SelectedTab = tabTerdaftar
+            _itemMasukDiubah = item
+            cmbBarangMasuk.SelectedItem = cocok
+            cmbBarangMasuk.Enabled = False
+            txtCariBarangMasuk.Enabled = False
+            nudJumlahMasuk.Value = CDec(item("Jumlah"))
+            txtHargaBeliMasuk.Text = CDec(item("HargaBeli")).ToString("#,##0.##", KulturBarangMasuk)
+            txtHargaJualTerdaftar.Text = CDec(item("HargaJual")).ToString("#,##0.##", KulturBarangMasuk)
+            btnTambahBarangMasuk.Text = "Simpan Perubahan"
+            btnBatalUbahTerdaftar.Visible = True
+            btnTambahKeDaftarBaru.Enabled = False
+            nudJumlahMasuk.Focus()
+        End If
+        AturAksiBarangMasuk()
+    End Sub
+
+    Private Sub AkhiriUbahItemMasuk()
+        _itemMasukDiubah = Nothing
+        txtCariBarangMasuk.Enabled = True
+        cmbBarangMasuk.Enabled = True
+        btnTambahBarangMasuk.Text = "Tambah ke Daftar"
+        btnTambahKeDaftarBaru.Text = "Tambah ke Daftar"
+        btnTambahBarangMasuk.Enabled = True
+        btnTambahKeDaftarBaru.Enabled = True
+        btnBatalUbahTerdaftar.Visible = False
+        btnBatalPenerimaan.Visible = False
+        AturAksiBarangMasuk()
+    End Sub
+
+    Private Sub ResetIsianBarangMasuk(barangBaru As Boolean)
+        If barangBaru Then
+            cmbKategoriMasuk.SelectedIndex = -1
+            txtKodeBarangMasukForm.Clear()
+            txtNamaBarangMasukForm.Clear()
+            txtSatuanMasukForm.Clear()
+            nudJumlahDiterimaForm.Value = 1D
+            txtHargaBeliMasukForm.Clear()
+            txtHargaJualMasukForm.Clear()
+        Else
+            cmbBarangMasuk.SelectedIndex = -1
+            txtCariBarangMasuk.Clear()
+            nudJumlahMasuk.Value = 1D
+            txtHargaBeliMasuk.Clear()
+            txtHargaJualTerdaftar.Clear()
+            lblInfoBarangDiterima.Text = "Pilih barang terdaftar untuk melihat stok."
+        End If
+        PerbaruiSubtotalBarangMasuk(Nothing, EventArgs.Empty)
+    End Sub
+
+    Private Sub BatalUbahItemMasuk(sender As Object, e As EventArgs)
+        If _itemMasukDiubah Is Nothing Then Return
+        Dim barangBaru = CInt(_itemMasukDiubah("BarangId")) = 0
+        AkhiriUbahItemMasuk()
+        ResetIsianBarangMasuk(barangBaru)
+    End Sub
+
+    Private Sub HapusItemMasuk(sender As Object, e As EventArgs)
+        Dim item = ItemMasukTerpilih()
+        If item Is Nothing OrElse _itemMasukDiubah IsNot Nothing Then Return
+        If MessageBox.Show(Me, $"Hapus {item("Nama")} dari daftar penerimaan?", "Hapus Barang",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) <> DialogResult.Yes Then Return
+
+        _dtDraftPenerimaan.Rows.Remove(item)
+        TampilkanDaftarBarangMasuk()
+    End Sub
+
+    Private Sub ResetPenerimaan()
+        AkhiriUbahItemMasuk()
+        _dtDraftPenerimaan.Clear()
+        ResetIsianBarangMasuk(False)
+        ResetIsianBarangMasuk(True)
+        tabBarangMasuk.SelectedTab = tabTerdaftar
+        dtpTanggalMasuk.Value = Date.Today
+        txtNomorMasuk.Text = "Otomatis saat disimpan"
+        txtPetugasMasuk.Text = Database.SesiNamaPengguna
+        TampilkanDaftarBarangMasuk()
+    End Sub
+
+    Private Sub BatalPenerimaan(sender As Object, e As EventArgs)
+        If _dtDraftPenerimaan.Rows.Count > 0 AndAlso
+           MessageBox.Show(Me, "Batalkan penerimaan dan kosongkan daftar barang?", "Batal Penerimaan",
+                           MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) <> DialogResult.Yes Then Return
+        ResetPenerimaan()
+    End Sub
+
+    Private Sub TanggalBarangMasukBerubah(sender As Object, e As EventArgs)
+        txtNomorMasuk.Text = "Otomatis saat disimpan"
+    End Sub
+
+    Private Sub SimpanPenerimaan(sender As Object, e As EventArgs)
+        If _sedangSimpanPenerimaan OrElse _itemMasukDiubah IsNot Nothing OrElse _dtDraftPenerimaan.Rows.Count = 0 Then Return
+
+        _sedangSimpanPenerimaan = True
+        AturAksiBarangMasuk()
+        Try
+            Dim konfirmasi = $"Simpan {_dtDraftPenerimaan.Rows.Count} jenis barang dengan total {lblNominalBarangMasuk.Text}?"
+            If MessageBox.Show(Me, konfirmasi, "Simpan Penerimaan",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) <> DialogResult.Yes Then Return
+
+            Dim noPenerimaan As String
+            Try
+                noPenerimaan = SimpanDraftBarangMasuk(dtpTanggalMasuk.Value.Date.Add(Date.Now.TimeOfDay))
+            Catch ex As MySqlException When ex.Number = 1062
+                LoadDataBarang()
+                MessageBox.Show(Me, "Kode barang baru sudah digunakan. Pilih item tersebut, klik Ubah untuk mengambil kode baru, lalu coba lagi.",
+                                "Konflik Kode Barang", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            Catch ex As Exception
+                MessageBox.Show(Me, "Gagal menyimpan penerimaan. " & ex.Message,
+                                "Barang Masuk", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Return
+            End Try
+
+            Try
+                ResetPenerimaan()
+                txtNomorMasuk.Text = noPenerimaan
+                LoadDataBarang()
+                PopulateCategoryComboBoxes()
+                ApplyDataBarangFilters()
+                LoadBarangMasukComboBox()
+                MuatKategoriBarangMasuk()
+                RefreshDashboard()
+            Catch ex As Exception
+                MessageBox.Show(Me, $"Penerimaan {noPenerimaan} tersimpan, tetapi tampilan gagal diperbarui. {ex.Message}",
+                                "Barang Masuk", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            End Try
+            MessageBox.Show(Me, $"Penerimaan {noPenerimaan} berhasil disimpan.",
+                            "Barang Masuk", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Finally
+            _sedangSimpanPenerimaan = False
+            AturAksiBarangMasuk()
+        End Try
+    End Sub
+
+    Private Function SimpanDraftBarangMasuk(tanggal As DateTime) As String
+        Using koneksi As New MySqlConnection(Database.ConnString)
+            koneksi.Open()
+            Using transaksi = koneksi.BeginTransaction(IsolationLevel.ReadCommitted)
+                Dim pengguna = Database.SesiIdPengguna
+                If pengguna <= 0 Then
+                    Using cmd As New MySqlCommand("SELECT id_pengguna FROM PENGGUNA WHERE nama_pengguna = @nama", koneksi, transaksi)
+                        cmd.Parameters.AddWithValue("@nama", Database.SesiNamaPengguna)
+                        pengguna = Convert.ToInt32(cmd.ExecuteScalar())
+                    End Using
+                End If
+                If pengguna <= 0 Then Throw New InvalidOperationException("Sesi admin tidak tersedia. Masuk kembali.")
+
+                Dim noPenerimaan As String = ""
+                Dim penerimaanId As Long = 0
+                Dim prefiks = "BM-" & tanggal.ToString("yyyyMMdd", Globalization.CultureInfo.InvariantCulture) & "-"
+                For percobaan As Integer = 1 To 3
+                    Using cmd As New MySqlCommand("
+                        SELECT COALESCE(MAX(CAST(SUBSTRING_INDEX(no_penerimaan, '-', -1) AS UNSIGNED)), 0)
+                        FROM BARANG_MASUK WHERE no_penerimaan LIKE @prefiks", koneksi, transaksi)
+                        cmd.Parameters.AddWithValue("@prefiks", prefiks & "%")
+                        Dim urutan = Convert.ToInt64(cmd.ExecuteScalar()) + 1
+                        noPenerimaan = prefiks & urutan.ToString("000", Globalization.CultureInfo.InvariantCulture)
+                    End Using
+                    Try
+                        Using cmd As New MySqlCommand("
+                            INSERT INTO BARANG_MASUK (no_penerimaan, tanggal_masuk, id_pengguna)
+                            VALUES (@nomor, @tanggal, @pengguna)", koneksi, transaksi)
+                            cmd.Parameters.AddWithValue("@nomor", noPenerimaan)
+                            cmd.Parameters.AddWithValue("@tanggal", tanggal)
+                            cmd.Parameters.AddWithValue("@pengguna", pengguna)
+                            cmd.ExecuteNonQuery()
+                            penerimaanId = cmd.LastInsertedId
+                        End Using
+                        Exit For
+                    Catch ex As MySqlException When ex.Number = 1062
+                        If percobaan = 3 Then
+                            Throw New InvalidOperationException("Nomor penerimaan sedang dipakai. Coba simpan lagi.", ex)
+                        End If
+                    End Try
+                Next
+
+                For Each item As DataRow In _dtDraftPenerimaan.Rows
+                    SimpanDetailBarangMasuk(koneksi, transaksi, penerimaanId, item)
+                Next
+                transaksi.Commit()
+                Return noPenerimaan
+            End Using
+        End Using
+    End Function
+
+    Private Sub SimpanDetailBarangMasuk(koneksi As MySqlConnection, transaksi As MySqlTransaction, penerimaanId As Long, item As DataRow)
+        Dim barangId As Long = CLng(item("BarangId"))
+
+        If barangId = 0 Then
+            Using cmd As New MySqlCommand("
+                INSERT INTO BARANG (kode_barang, nama_barang, kategori, satuan, harga_beli, harga_jual, stok, status_aktif)
+                VALUES (@kode, @nama, @kategori, @satuan, @beli, @jual, @jumlah, 1)", koneksi, transaksi)
+                cmd.Parameters.AddWithValue("@kode", item("Kode"))
+                cmd.Parameters.AddWithValue("@nama", item("Nama"))
+                cmd.Parameters.AddWithValue("@kategori", item("Kategori"))
+                cmd.Parameters.AddWithValue("@satuan", item("Satuan"))
+                cmd.Parameters.AddWithValue("@beli", item("HargaBeli"))
+                cmd.Parameters.AddWithValue("@jual", item("HargaJual"))
+                cmd.Parameters.AddWithValue("@jumlah", item("Jumlah"))
+                cmd.ExecuteNonQuery()
+                barangId = cmd.LastInsertedId
+            End Using
+        Else
+            Using cmd As New MySqlCommand("
+                UPDATE BARANG
+                SET stok = stok + @jumlah, harga_beli = @beli, harga_jual = @jual
+                WHERE id_barang = @barang AND status_aktif = 1", koneksi, transaksi)
+                cmd.Parameters.AddWithValue("@jumlah", item("Jumlah"))
+                cmd.Parameters.AddWithValue("@beli", item("HargaBeli"))
+                cmd.Parameters.AddWithValue("@jual", item("HargaJual"))
+                cmd.Parameters.AddWithValue("@barang", barangId)
+                If cmd.ExecuteNonQuery() <> 1 Then
+                    Throw New InvalidOperationException($"Barang {item("Kode")} sudah nonaktif atau tidak tersedia. Hapus dari daftar.")
+                End If
+            End Using
+        End If
+
+        Using cmd As New MySqlCommand("
+            INSERT INTO DETAIL_BARANG_MASUK (id_barang_masuk, id_barang, jumlah, harga_beli)
+            VALUES (@penerimaan, @barang, @jumlah, @beli)", koneksi, transaksi)
+            cmd.Parameters.AddWithValue("@penerimaan", penerimaanId)
+            cmd.Parameters.AddWithValue("@barang", barangId)
+            cmd.Parameters.AddWithValue("@jumlah", item("Jumlah"))
+            cmd.Parameters.AddWithValue("@beli", item("HargaBeli"))
+            cmd.ExecuteNonQuery()
+        End Using
     End Sub
 
 #End Region
@@ -470,91 +729,6 @@ Public Class formUtamaAdmin
             cmbKategoriBarang.Items.Add(cat)
         Next
         cmbKategoriBarang.EndUpdate()
-    End Sub
-
-    Private Sub ConfigureDetailBarangMasukGrid()
-        With dgvDetailBarangMasuk
-            .EnableHeadersVisualStyles = False
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(247, 250, 247)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(23, 82, 44)
-            .ColumnHeadersDefaultCellStyle.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-            .ColumnHeadersDefaultCellStyle.Padding = New Padding(12, 8, 12, 8)
-            .ColumnHeadersHeight = 40
-            .ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-
-            .DefaultCellStyle.BackColor = Color.White
-            .DefaultCellStyle.ForeColor = Color.FromArgb(64, 82, 70)
-            .DefaultCellStyle.Font = New Font("Segoe UI", 9.0F)
-            .DefaultCellStyle.Padding = New Padding(12, 6, 12, 6)
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(215, 234, 220)
-            .DefaultCellStyle.SelectionForeColor = Color.FromArgb(23, 82, 44)
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 252, 250)
-
-            .RowTemplate.Height = 40
-            .RowTemplate.MinimumHeight = 40
-
-            .GridColor = Color.FromArgb(231, 241, 233)
-            .CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
-
-            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            .MultiSelect = False
-            .AllowUserToAddRows = False
-            .AllowUserToDeleteRows = False
-            .AllowUserToResizeRows = False
-            .AllowUserToOrderColumns = False
-
-            ' Column alignment and formatting
-            colMasukKode.DefaultCellStyle.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-            colMasukJumlah.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-            colMasukJumlah.DefaultCellStyle.Format = "N0"
-            colMasukHarga.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-            colMasukHarga.DefaultCellStyle.Format = "N0"
-            colMasukSubtotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-            colMasukSubtotal.DefaultCellStyle.Format = "N0"
-
-            ' Action column
-            colMasukHapus.Width = 90
-            colMasukHapus.MinimumWidth = 90
-            colMasukHapus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None
-        End With
-    End Sub
-
-    Private Sub ConfigureRiwayatBarangMasukGrid()
-        With dgvRiwayatBarangMasuk
-            .EnableHeadersVisualStyles = False
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(247, 250, 247)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(23, 82, 44)
-            .ColumnHeadersDefaultCellStyle.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-            .ColumnHeadersDefaultCellStyle.Padding = New Padding(12, 8, 12, 8)
-            .ColumnHeadersHeight = 40
-            .ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-
-            .DefaultCellStyle.BackColor = Color.White
-            .DefaultCellStyle.ForeColor = Color.FromArgb(64, 82, 70)
-            .DefaultCellStyle.Font = New Font("Segoe UI", 9.0F)
-            .DefaultCellStyle.Padding = New Padding(12, 6, 12, 6)
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(215, 234, 220)
-            .DefaultCellStyle.SelectionForeColor = Color.FromArgb(23, 82, 44)
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 252, 250)
-
-            .RowTemplate.Height = 40
-            .RowTemplate.MinimumHeight = 40
-
-            .GridColor = Color.FromArgb(231, 241, 233)
-            .CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
-
-            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            .MultiSelect = False
-            .AllowUserToAddRows = False
-            .AllowUserToDeleteRows = False
-            .AllowUserToResizeRows = False
-            .AllowUserToOrderColumns = False
-
-            ' Total column formatting
-            colRiwayatMasukTotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        End With
     End Sub
 
     Private Sub ConfigureDataBarangGrid()
@@ -1205,7 +1379,6 @@ Public Class formUtamaAdmin
         tombolAktif As Button,
         judul As String
     )
-
         ' Sembunyikan semua panel.
         pnlDashboard.Visible = False
         pnlDataBarang.Visible = False
@@ -1230,376 +1403,9 @@ Public Class formUtamaAdmin
 
 #End Region
 
-#Region "Dashboard Chart Loading"
-
-    Private Sub SetChartStatusTitle(chart As Chart, message As String, isError As Boolean)
-        If chart Is Nothing Then Return
-
-        Dim existing = chart.Titles.FindByName("StatusTitle")
-        If String.IsNullOrEmpty(message) Then
-            If existing IsNot Nothing Then chart.Titles.Remove(existing)
-            Return
-        End If
-
-        Dim color As Color = If(isError, Color.FromArgb(198, 72, 69), Color.FromArgb(100, 108, 117))
-        If existing Is Nothing Then
-            existing = New Title(message, Docking.Top, New Font("Segoe UI", 9.5F, FontStyle.Regular), color) With {
-                .Name = "StatusTitle",
-                .Alignment = ContentAlignment.MiddleCenter
-            }
-            If chart.ChartAreas.Count > 0 Then
-                existing.DockedToChartArea = chart.ChartAreas(0).Name
-                existing.IsDockedInsideChartArea = True
-            End If
-            chart.Titles.Add(existing)
-        Else
-            existing.Text = message
-            existing.ForeColor = color
-        End If
-    End Sub
-
-    Private Sub ShowChartError(chart As Chart, message As String, Optional isError As Boolean = True)
-        If chart Is Nothing Then Return
-        For Each s As Series In chart.Series
-            s.Points.Clear()
-        Next
-        SetChartStatusTitle(chart, message, isError)
-        chart.Invalidate()
-    End Sub
-
-    ' Chart 1: Kondisi Stok Barang (Top-Left - Vertical Column Chart)
-    Private Async Sub LoadKondisiStokChart()
-        If chartKondisiStok Is Nothing Then Return
-
-        _kondisiStokCts?.Cancel()
-        _kondisiStokCts = New CancellationTokenSource()
-        Dim token = _kondisiStokCts.Token
-
-        Dim habisCount = 0, menipisCount = 0, tersediaCount = 0, nonaktifCount = 0
-        Dim errorMsg As String = ""
-
-        Try
-            Using conn As New MySqlConnection(Database.ConnString)
-                Await conn.OpenAsync(token)
-
-                Dim query As String = "
-                    SELECT 
-                        SUM(CASE WHEN status_aktif = 1 AND stok = 0 THEN 1 ELSE 0 END) AS habis,
-                        SUM(CASE WHEN status_aktif = 1 AND stok > 0 AND stok <= 10 THEN 1 ELSE 0 END) AS menipis,
-                        SUM(CASE WHEN status_aktif = 1 AND stok > 10 THEN 1 ELSE 0 END) AS tersedia,
-                        SUM(CASE WHEN status_aktif = 0 THEN 1 ELSE 0 END) AS nonaktif
-                    FROM BARANG"
-
-                Using cmd As New MySqlCommand(query, conn)
-                    Using rd = Await cmd.ExecuteReaderAsync(token)
-                        If Await rd.ReadAsync(token) Then
-                            habisCount = If(rd.IsDBNull(0), 0, Convert.ToInt32(rd("habis")))
-                            menipisCount = If(rd.IsDBNull(1), 0, Convert.ToInt32(rd("menipis")))
-                            tersediaCount = If(rd.IsDBNull(2), 0, Convert.ToInt32(rd("tersedia")))
-                            nonaktifCount = If(rd.IsDBNull(3), 0, Convert.ToInt32(rd("nonaktif")))
-                        End If
-                    End Using
-                End Using
-            End Using
-        Catch ex As OperationCanceledException
-            Return
-        Catch ex As Exception
-            errorMsg = "Gagal memuat data: " & ex.Message
-        End Try
-
-        If token.IsCancellationRequested OrElse Me.IsDisposed Then Return
-
-        If Not String.IsNullOrEmpty(errorMsg) Then
-            ShowChartError(chartKondisiStok, errorMsg)
-            Return
-        End If
-
-        UpdateKondisiStokChart(habisCount, menipisCount, tersediaCount, nonaktifCount)
-    End Sub
-
-    Private Sub UpdateKondisiStokChart(habisCount As Integer, menipisCount As Integer, tersediaCount As Integer, nonaktifCount As Integer)
-        If chartKondisiStok Is Nothing Then Return
-
-        Dim series = chartKondisiStok.Series("KondisiStok")
-        If series Is Nothing Then Return
-
-        SetChartStatusTitle(chartKondisiStok, Nothing, False)
-
-        Dim labels = {"Habis", "Menipis", "Tersedia", "Nonaktif"}
-        Dim values = {habisCount, menipisCount, tersediaCount, nonaktifCount}
-        Dim colors = {
-            Color.FromArgb(198, 72, 69),   ' Habis: #C64845
-            Color.FromArgb(180, 120, 38),  ' Menipis: #B47826
-            Color.FromArgb(34, 110, 56),   ' Tersedia: #226E38
-            Color.FromArgb(100, 108, 117)  ' Nonaktif: #646C75
-        }
-
-        series.Points.Clear()
-        Dim maxVal = 0
-        For i = 0 To 3
-            If values(i) > maxVal Then maxVal = values(i)
-            Dim ptIndex = series.Points.AddXY(labels(i), values(i))
-            Dim pt = series.Points(ptIndex)
-            pt.Color = colors(i)
-            pt.ToolTip = $"{labels(i)}: {values(i)} jenis barang"
-            pt.Label = values(i).ToString("N0")
-            If i = 0 OrElse i = 1 Then
-                pt.BorderWidth = 2
-                pt.BorderColor = Color.FromArgb(23, 82, 44)
-                pt.Font = New Font("Segoe UI", 10, FontStyle.Bold)
-            End If
-        Next
-
-        If chartKondisiStok.ChartAreas.Count > 0 Then
-            chartKondisiStok.ChartAreas("KondisiArea").AxisY.Maximum = Math.Max(maxVal * 1.25, 1)
-        End If
-
-        Dim mainTitle = chartKondisiStok.Titles.FindByName("MainTitle")
-        If mainTitle IsNot Nothing Then
-            Dim perluDiperiksa = habisCount + menipisCount
-            mainTitle.Text = $"Kondisi Stok Barang  •  Perlu diperiksa: {perluDiperiksa} jenis"
-        End If
-
-        chartKondisiStok.Invalidate()
-    End Sub
-
-    ' Chart 2: 5 Produk Paling Sering Dibeli (Top-Right - Horizontal Bar Chart)
-    Private Async Sub LoadTopProdukChart(days As Integer)
-        If chartTopProduk Is Nothing Then Return
-
-        _topProdukCts?.Cancel()
-        _topProdukCts = New CancellationTokenSource()
-        Dim token = _topProdukCts.Token
-
-        Dim dt As New DataTable()
-        Dim hasPermission As Boolean = True
-        Dim errorMsg As String = ""
-
-        Try
-            Using conn As New MySqlConnection(Database.ConnString)
-                Await conn.OpenAsync(token)
-
-                Dim startDate As DateTime = DateTime.Today.AddDays(1 - days)
-                Dim endDate As DateTime = DateTime.Now.Date.AddDays(1).AddSeconds(-1)
-
-                Dim query As String = "
-                    SELECT 
-                        b.nama_barang,
-                        COUNT(DISTINCT t.id_transaksi) AS jumlah_nota
-                    FROM DETAIL_TRANSAKSI dt
-                    INNER JOIN TRANSAKSI t ON dt.id_transaksi = t.id_transaksi
-                    INNER JOIN BARANG b ON dt.id_barang = b.id_barang
-                    WHERE t.tanggal_transaksi >= @startDate AND t.tanggal_transaksi <= @endDate
-                    GROUP BY b.id_barang, b.nama_barang
-                    ORDER BY jumlah_nota DESC, b.nama_barang ASC, b.id_barang ASC
-                    LIMIT 5"
-
-                Using cmd As New MySqlCommand(query, conn)
-                    cmd.Parameters.AddWithValue("@startDate", startDate)
-                    cmd.Parameters.AddWithValue("@endDate", endDate)
-                    Using rd = Await cmd.ExecuteReaderAsync(token)
-                        dt.Load(rd)
-                    End Using
-                End Using
-            End Using
-        Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
-            hasPermission = False
-        Catch ex As OperationCanceledException
-            Return
-        Catch ex As Exception
-            errorMsg = "Gagal memuat data: " & ex.Message
-        End Try
-
-        If token.IsCancellationRequested OrElse Me.IsDisposed Then Return
-
-        UpdateTopProdukChart(dt, hasPermission, errorMsg, days)
-    End Sub
-
-    Private Sub UpdateTopProdukChart(dt As DataTable, hasPermission As Boolean, errorMsg As String, days As Integer)
-        If chartTopProduk Is Nothing Then Return
-
-        Dim series = chartTopProduk.Series("TopProduk")
-        If series Is Nothing Then Return
-
-        Dim periodText = "30 hari terakhir"
-        If days = 7 Then periodText = "7 hari terakhir" Else If days = 90 Then periodText = "90 hari terakhir"
-        Dim mainTitle = chartTopProduk.Titles.FindByName("MainTitle")
-        If mainTitle IsNot Nothing Then
-            mainTitle.Text = $"5 Produk Paling Sering Dibeli ({periodText})"
-        End If
-
-        If Not hasPermission Then
-            ShowChartError(chartTopProduk, "Data penjualan belum dapat ditampilkan. Akses baca data transaksi diperlukan.")
-            Return
-        End If
-
-        If Not String.IsNullOrEmpty(errorMsg) Then
-            ShowChartError(chartTopProduk, errorMsg)
-            Return
-        End If
-
-        If dt.Rows.Count = 0 Then
-            ShowChartError(chartTopProduk, "Belum ada data penjualan pada periode ini.", isError:=False)
-            Return
-        End If
-
-        SetChartStatusTitle(chartTopProduk, Nothing, False)
-        series.Points.Clear()
-
-        Dim maxNota = 0
-        For Each row As DataRow In dt.Rows
-            Dim notaCount = Convert.ToInt32(row("jumlah_nota"))
-            If notaCount > maxNota Then maxNota = notaCount
-        Next
-
-        For Each row As DataRow In dt.Rows
-            Dim namaBarang = row("nama_barang").ToString()
-            Dim notaCount = Convert.ToInt32(row("jumlah_nota"))
-            Dim ptIndex = series.Points.AddXY(namaBarang, notaCount)
-            Dim pt = series.Points(ptIndex)
-            pt.Color = Color.FromArgb(34, 110, 56) ' Brand green #226E38
-            pt.ToolTip = $"{namaBarang}: {notaCount} nota"
-            pt.Label = notaCount.ToString("N0")
-        Next
-
-        If chartTopProduk.ChartAreas.Count > 0 Then
-            Dim ca = chartTopProduk.ChartAreas("TopProdukArea")
-            ca.AxisX.Interval = 1
-            ca.AxisY.Maximum = Math.Max(maxNota * 1.25, 1)
-        End If
-
-        chartTopProduk.Invalidate()
-    End Sub
-
-    ' Chart 3: Tren Transaksi (Bottom - Line Chart)
-    Private Async Sub LoadTrenTransaksiChart(year As Integer)
-        If chartTrenTransaksi Is Nothing Then Return
-
-        _trenTransaksiCts?.Cancel()
-        _trenTransaksiCts = New CancellationTokenSource()
-        Dim token = _trenTransaksiCts.Token
-
-        Dim dt As New DataTable()
-        Dim hasPermission As Boolean = True
-        Dim errorMsg As String = ""
-
-        Try
-            Using conn As New MySqlConnection(Database.ConnString)
-                Await conn.OpenAsync(token)
-
-                Dim query As String = "
-                    SELECT 
-                        MONTH(tanggal_transaksi) AS bulan,
-                        COUNT(DISTINCT id_transaksi) AS jumlah_transaksi
-                    FROM TRANSAKSI
-                    WHERE YEAR(tanggal_transaksi) = @year
-                    GROUP BY MONTH(tanggal_transaksi)
-                    ORDER BY MONTH(tanggal_transaksi)"
-
-                Using cmd As New MySqlCommand(query, conn)
-                    cmd.Parameters.AddWithValue("@year", year)
-                    Using rd = Await cmd.ExecuteReaderAsync(token)
-                        dt.Load(rd)
-                    End Using
-                End Using
-            End Using
-        Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
-            hasPermission = False
-        Catch ex As OperationCanceledException
-            Return
-        Catch ex As Exception
-            errorMsg = "Gagal memuat data: " & ex.Message
-        End Try
-
-        If token.IsCancellationRequested OrElse Me.IsDisposed Then Return
-
-        UpdateTrenTransaksiChart(dt, hasPermission, errorMsg, year)
-    End Sub
-
-    Private Sub UpdateTrenTransaksiChart(dt As DataTable, hasPermission As Boolean, errorMsg As String, year As Integer)
-        If chartTrenTransaksi Is Nothing Then Return
-
-        Dim series = chartTrenTransaksi.Series("TrenTransaksi")
-        If series Is Nothing Then Return
-
-        Dim mainTitle = chartTrenTransaksi.Titles.FindByName("MainTitle")
-        If mainTitle IsNot Nothing Then
-            mainTitle.Text = $"Tren Transaksi {year}"
-        End If
-
-        If Not hasPermission Then
-            ShowChartError(chartTrenTransaksi, "Data penjualan belum dapat ditampilkan. Akses baca data transaksi diperlukan.")
-            Return
-        End If
-
-        If Not String.IsNullOrEmpty(errorMsg) Then
-            ShowChartError(chartTrenTransaksi, errorMsg)
-            Return
-        End If
-
-        SetChartStatusTitle(chartTrenTransaksi, Nothing, False)
-        series.Points.Clear()
-
-        Dim currentMonth = DateTime.Now.Month
-        Dim currentYear = DateTime.Now.Year
-        Dim maxTransaksi = 0
-        Dim hasAnyData = (dt.Rows.Count > 0)
-
-        ' Build lookup for O(1) access instead of O(n) loop per month
-        Dim transaksiByMonth As New Dictionary(Of Integer, Integer)
-        For Each row As DataRow In dt.Rows
-            Dim bulan = Convert.ToInt32(row("bulan"))
-            Dim count = Convert.ToInt32(row("jumlah_transaksi"))
-            transaksiByMonth(bulan) = count
-            If count > maxTransaksi Then maxTransaksi = count
-        Next
-
-        For m As Integer = 1 To 12
-            Dim transaksiCount = 0
-            transaksiByMonth.TryGetValue(m, transaksiCount)
-
-            Dim isFuture = (year = currentYear AndAlso m > currentMonth) OrElse (year > currentYear)
-            Dim ptIndex = series.Points.AddXY(m, transaksiCount)
-            Dim pt = series.Points(ptIndex)
-            Dim monthName = New DateTime(year, m, 1).ToString("MMMM", New Globalization.CultureInfo("id-ID"))
-
-            If isFuture Then
-                pt.IsEmpty = True
-                pt.IsValueShownAsLabel = False
-                pt.ToolTip = $"{monthName} {year} (belum ada data)"
-            Else
-                pt.Color = Color.FromArgb(23, 82, 44)
-                Dim statusText = If(year = currentYear AndAlso m = currentMonth, " (sementara)", "")
-                pt.ToolTip = $"{monthName} {year}{statusText}: {transaksiCount} transaksi"
-                pt.Label = transaksiCount.ToString("N0")
-
-                If year = currentYear AndAlso m = currentMonth Then
-                    pt.MarkerStyle = MarkerStyle.Circle
-                    pt.MarkerSize = 10
-                    pt.MarkerColor = Color.FromArgb(198, 72, 69)
-                    pt.MarkerBorderColor = Color.White
-                    pt.MarkerBorderWidth = 2
-                End If
-            End If
-        Next
-
-        If Not hasAnyData Then
-            SetChartStatusTitle(chartTrenTransaksi, $"Belum ada transaksi tercatat pada tahun {year}.", False)
-        End If
-
-        If chartTrenTransaksi.ChartAreas.Count > 0 Then
-            Dim ca = chartTrenTransaksi.ChartAreas("TrenArea")
-            ca.AxisY.Maximum = Math.Max(maxTransaksi * 1.25, 1)
-        End If
-
-        chartTrenTransaksi.Invalidate()
-    End Sub
-
-#End Region
-
-    ' Refresh Dashboard - called after Barang Masuk saved to update chart
     Private Sub RefreshDashboard()
-        LoadAllDashboardCharts()
+        _dashboardPerluDimuat = True
+        If pnlDashboard.Visible Then MuatLaporanDashboardJikaPerlu()
     End Sub
 
 #Region "Navigation Click Handlers"
@@ -1610,7 +1416,7 @@ Public Class formUtamaAdmin
     ) Handles btnDashboard.Click
 
         TampilkanPanel(pnlDashboard, btnDashboard, "Dashboard")
-        LoadAllDashboardCharts()
+        RefreshDashboard()
     End Sub
 
     Private Sub btnDataBarang_Click(
@@ -1703,28 +1509,13 @@ Public Class formUtamaAdmin
     End Sub
 
     Private Sub btnCetakDashboard_Click(sender As Object, e As EventArgs) Handles btnCetakDashboard.Click
+        If Not MuatLaporanDashboardJikaPerlu() Then Return
+
         Try
-            Dim rptPath As String = GenerateDashboardReportRpt()
-            If Not String.IsNullOrEmpty(rptPath) AndAlso IO.File.Exists(rptPath) Then
-                Dim viewerForm As New Form() With {
-                    .Text = "Laporan Dashboard Admin",
-                    .WindowState = FormWindowState.Maximized,
-                    .StartPosition = FormStartPosition.CenterParent
-                }
-                Dim viewer As New CrystalDecisions.Windows.Forms.CrystalReportViewer() With {.Dock = DockStyle.Fill}
-                Dim rpt As New ReportDocument()
-                rpt.Load(rptPath)
-                viewer.ReportSource = rpt
-                viewer.Refresh()
-                viewerForm.Controls.Add(viewer)
-                viewerForm.ShowDialog(Me)
-                rpt.Close()
-                rpt.Dispose()
-            Else
-                MessageBox.Show("Gagal membuat file laporan dashboard.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End If
+            _viewerDashboard.PrintReport()
         Catch ex As Exception
-            MessageBox.Show("Gagal mencetak laporan dashboard: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            MessageBox.Show(Me, "Gagal membuka dialog cetak. " & ex.Message,
+                            "Cetak Laporan", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
 
@@ -1736,1120 +1527,19 @@ Public Class formUtamaAdmin
         TampilkanPanel(pnlDataBarang, btnDataBarang, "Kelola Data Barang")
     End Sub
 
+    Private Sub btnCatatBarangMasuk_Click(sender As Object, e As EventArgs) Handles btnCatatBarangMasuk.Click
+        pnlBerandaStok.Visible = False
+        pnlFormPenerimaanStok.Visible = True
+        pnlFormPenerimaanStok.BringToFront()
+        ResetPenerimaan()
+    End Sub
+
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
         Dim result = MessageBox.Show("Keluar dari aplikasi?", "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
         If result = DialogResult.Yes Then Application.Exit()
     End Sub
 
 #End Region
-
-    ' ========== BARANG MASUK EVENT HANDLERS ==========
-
-    Private Sub cmbBarangMasuk_SelectedIndexChanged(sender As Object, e As EventArgs)
-        lblInfoBarangDiterima.ForeColor = Color.FromArgb(105, 124, 111)
-
-        If cmbBarangMasuk.SelectedIndex >= 0 Then
-            Dim stok = GetSelectedBarangStok()
-            Dim satuan = GetSelectedBarangSatuan()
-            Dim hargaBeliTerakhir = GetSelectedBarangHargaBeliTerakhir()
-
-            If stok >= 0 Then
-                Dim hargaFormatted As String = If(hargaBeliTerakhir > 0, hargaBeliTerakhir.ToString("C0", New Globalization.CultureInfo("id-ID")), "—")
-                lblInfoBarangDiterima.Text = $"Satuan: {satuan}     |     Stok saat ini: {stok:N0}     |     Harga Beli Terakhir: {hargaFormatted}"
-            Else
-                lblInfoBarangDiterima.Text = "Satuan: —     |     Stok saat ini: —     |     Harga Beli Terakhir: —"
-            End If
-        Else
-            lblInfoBarangDiterima.Text = "Satuan: —     |     Stok saat ini: —     |     Harga Beli Terakhir: —"
-        End If
-    End Sub
-
-    Private Sub txtCariBarangMasuk_TextChanged(sender As Object, e As EventArgs)
-        Dim searchText = txtCariBarangMasuk.Text.Trim()
-        LoadBarangMasukComboBox(searchText)
-
-        ' Check if search matches inactive products (when no active matches)
-        If Not String.IsNullOrWhiteSpace(searchText) AndAlso _dtDataBarang IsNot Nothing Then
-            Dim safeFilter = searchText.Replace("'", "''")
-            Dim inactiveFilter = $"status = 'Nonaktif' AND (kode LIKE '%{safeFilter}%' OR nama LIKE '%{safeFilter}%')"
-            Dim inactiveRows = _dtDataBarang.Select(inactiveFilter)
-
-            Dim activeFilter = $"status = 'Aktif' AND (kode LIKE '%{safeFilter}%' OR nama LIKE '%{safeFilter}%')"
-            Dim activeRows = _dtDataBarang.Select(activeFilter)
-
-            If inactiveRows.Length > 0 AndAlso activeRows.Length = 0 Then
-                Dim nama = inactiveRows(0)("nama").ToString()
-                lblInfoBarangDiterima.Text = $"⚠ Barang ""{nama}"" status Nonaktif. Aktifkan di Data Barang untuk menerima stok."
-                lblInfoBarangDiterima.ForeColor = Color.FromArgb(170, 66, 49)
-            ElseIf activeRows.Length > 0 Then
-                lblInfoBarangDiterima.ForeColor = Color.FromArgb(105, 124, 111)
-            End If
-        End If
-    End Sub
-
-    Private Sub btnDaftarBarangBaruMasuk_Click(sender As Object, e As EventArgs)
-        ' Show in-panel registration form for new product (stays in Barang Masuk)
-        TutupFormDaftarBarangMasuk() ' Reset form first
-        TampilkanFormDaftarBarangMasuk(True)
-
-        ' Populate category combo box
-        PopulateKategoriBarangMasukComboBox()
-
-        ' Set default status to Aktif
-        If cmbStatusBarangMasuk IsNot Nothing Then cmbStatusBarangMasuk.SelectedIndex = 0
-
-        ' Focus on kode field
-        If txtKodeBarangMasuk IsNot Nothing Then txtKodeBarangMasuk.Focus()
-    End Sub
-
-    ' ========== IN-PANEL PRODUCT REGISTRATION (BARANG MASUK) ==========
-
-    Private Sub TampilkanFormDaftarBarangMasuk(show As Boolean)
-        If pnlFormDaftarBarangMasuk Is Nothing OrElse tlpBarangMasukContainer Is Nothing Then Return
-        If show Then
-            pnlFormDaftarBarangMasuk.Visible = True
-            tlpBarangMasukContainer.ColumnStyles(1).SizeType = SizeType.Absolute
-            tlpBarangMasukContainer.ColumnStyles(1).Width = 380
-        Else
-            pnlFormDaftarBarangMasuk.Visible = False
-            tlpBarangMasukContainer.ColumnStyles(1).SizeType = SizeType.Absolute
-            tlpBarangMasukContainer.ColumnStyles(1).Width = 0
-        End If
-    End Sub
-
-    Private Sub TutupFormDaftarBarangMasuk()
-        TampilkanFormDaftarBarangMasuk(False)
-        ' Reset form fields
-        If txtKodeBarangMasuk IsNot Nothing Then txtKodeBarangMasuk.Clear()
-        If txtNamaBarangMasuk IsNot Nothing Then txtNamaBarangMasuk.Clear()
-        If cmbKategoriBarangMasuk IsNot Nothing Then cmbKategoriBarangMasuk.SelectedIndex = -1
-        If txtSatuanBarangMasuk IsNot Nothing Then txtSatuanBarangMasuk.Clear()
-        If txtHargaBeliBarangMasuk IsNot Nothing Then txtHargaBeliBarangMasuk.Clear()
-        If txtHargaJualBarangMasuk IsNot Nothing Then txtHargaJualBarangMasuk.Clear()
-        If cmbStatusBarangMasuk IsNot Nothing Then cmbStatusBarangMasuk.SelectedIndex = 0
-        If txtKodeBarangMasuk IsNot Nothing Then
-            txtKodeBarangMasuk.ReadOnly = False
-            txtKodeBarangMasuk.BackColor = Color.White
-        End If
-    End Sub
-
-    Private Sub PopulateKategoriBarangMasukComboBox()
-        If _dtDataBarang Is Nothing Then Return
-        If cmbKategoriBarangMasuk Is Nothing Then Return
-
-        Dim categories = _dtDataBarang.AsEnumerable() _
-            .Select(Function(r) r.Field(Of String)("kategori")) _
-            .Distinct() _
-            .OrderBy(Function(c) c) _
-            .ToList()
-
-        cmbKategoriBarangMasuk.BeginUpdate()
-        cmbKategoriBarangMasuk.Items.Clear()
-        For Each cat In categories
-            cmbKategoriBarangMasuk.Items.Add(cat)
-        Next
-        cmbKategoriBarangMasuk.EndUpdate()
-    End Sub
-
-    Private Sub btnBatalDaftarBarangMasuk_Click(sender As Object, e As EventArgs) Handles btnBatalDaftarBarangMasuk.Click
-        TutupFormDaftarBarangMasuk()
-    End Sub
-
-    Private Sub btnSimpanDaftarBarangMasuk_Click(sender As Object, e As EventArgs) Handles btnSimpanDaftarBarangMasuk.Click
-        ' Validate controls exist
-        If txtKodeBarangMasuk Is Nothing OrElse txtNamaBarangMasuk Is Nothing OrElse cmbKategoriBarangMasuk Is Nothing OrElse txtSatuanBarangMasuk Is Nothing OrElse txtHargaBeliBarangMasuk Is Nothing OrElse txtHargaJualBarangMasuk Is Nothing OrElse cmbStatusBarangMasuk Is Nothing Then
-            MessageBox.Show("Form pendaftaran belum siap. Tutup dan buka lagi panel Barang Masuk.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Return
-        End If
-
-        ' Validate required fields
-        If String.IsNullOrWhiteSpace(txtKodeBarangMasuk.Text) Then
-            MessageBox.Show("Kode barang wajib diisi.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtKodeBarangMasuk.Focus()
-            Return
-        End If
-
-        If String.IsNullOrWhiteSpace(txtNamaBarangMasuk.Text) Then
-            MessageBox.Show("Nama barang wajib diisi.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtNamaBarangMasuk.Focus()
-            Return
-        End If
-
-        If cmbKategoriBarangMasuk.SelectedIndex < 0 Then
-            MessageBox.Show("Kategori barang wajib dipilih.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            cmbKategoriBarangMasuk.Focus()
-            Return
-        End If
-
-        If String.IsNullOrWhiteSpace(txtSatuanBarangMasuk.Text) Then
-            MessageBox.Show("Satuan barang wajib diisi.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtSatuanBarangMasuk.Focus()
-            Return
-        End If
-
-        ' Validate harga beli
-        Dim hargaBeli As Decimal = 0
-        If Not Decimal.TryParse(txtHargaBeliBarangMasuk.Text.Replace(".", "").Replace(",", ""), hargaBeli) OrElse hargaBeli < 0 Then
-            MessageBox.Show("Harga beli per unit wajib diisi dan harus berupa angka valid.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtHargaBeliBarangMasuk.Focus()
-            Return
-        End If
-
-        ' Validate harga jual
-        Dim hargaJual As Decimal = 0
-        If Not Decimal.TryParse(txtHargaJualBarangMasuk.Text.Replace(".", "").Replace(",", ""), hargaJual) OrElse hargaJual < 0 Then
-            MessageBox.Show("Harga jual harus berupa angka valid.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtHargaJualBarangMasuk.Focus()
-            Return
-        End If
-
-        ' Check for duplicate kode in _dtDataBarang
-        Dim kodeBarang = txtKodeBarangMasuk.Text.Trim()
-        If _dtDataBarang IsNot Nothing Then
-            For Each row As DataRow In _dtDataBarang.Rows
-                If row("kode").ToString().Equals(kodeBarang, StringComparison.OrdinalIgnoreCase) Then
-                    MessageBox.Show("Kode barang sudah terdaftar. Gunakan kode lain.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                    txtKodeBarangMasuk.Focus()
-                    Return
-                End If
-            Next
-        End If
-
-        ' Also check database for duplicate kode
-        Try
-            Using conn As New MySqlConnection(Database.ConnString)
-                conn.Open()
-                Dim checkQuery As String = "SELECT COUNT(*) FROM BARANG WHERE kode_barang = @kode"
-                Using cmd As New MySqlCommand(checkQuery, conn)
-                    cmd.Parameters.AddWithValue("@kode", kodeBarang)
-                    Dim count = Convert.ToInt32(cmd.ExecuteScalar())
-                    If count > 0 Then
-                        MessageBox.Show("Kode barang sudah terdaftar. Gunakan kode lain.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                        txtKodeBarangMasuk.Focus()
-                        Return
-                    End If
-                End Using
-
-                ' Insert new barang into database (stok = 0 for new product registration)
-                Dim statusAktif = If(cmbStatusBarangMasuk.SelectedIndex = 0, 1, 0)
-                Dim insertQuery As String = "
-                    INSERT INTO BARANG (kode_barang, nama_barang, kategori, satuan, harga_beli, harga_jual, stok, status_aktif)
-                    VALUES (@kode, @nama, @kategori, @satuan, @harga_beli, @harga_jual, 0, @status_aktif)"
-
-                Using cmd As New MySqlCommand(insertQuery, conn)
-                    cmd.Parameters.AddWithValue("@kode", kodeBarang)
-                    cmd.Parameters.AddWithValue("@nama", txtNamaBarangMasuk.Text.Trim())
-                    cmd.Parameters.AddWithValue("@kategori", cmbKategoriBarangMasuk.Text)
-                    cmd.Parameters.AddWithValue("@satuan", txtSatuanBarangMasuk.Text.Trim())
-                    cmd.Parameters.AddWithValue("@harga_beli", hargaBeli)
-                    cmd.Parameters.AddWithValue("@harga_jual", hargaJual)
-                    cmd.Parameters.AddWithValue("@status_aktif", statusAktif)
-
-                    Dim affected = cmd.ExecuteNonQuery()
-                    If affected = 0 Then
-                        MessageBox.Show("Gagal mendaftarkan barang baru.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                        Return
-                    End If
-                End Using
-            End Using
-
-            ' Reload data from database
-            LoadDataBarang()
-            PopulateCategoryComboBoxes()
-            PopulateKategoriBarangMasukComboBox()
-
-            ' Refresh the Barang Masuk combo box and auto-select the new product
-            Dim currentSearch As String = ""
-            If txtCariBarangMasuk IsNot Nothing Then currentSearch = txtCariBarangMasuk.Text.Trim()
-            LoadBarangMasukComboBox(currentSearch)
-
-            ' Auto-select the new product in cmbBarangMasuk (find by kode since we don't have the new ID)
-            If cmbBarangMasuk IsNot Nothing Then
-                For i As Integer = 0 To cmbBarangMasuk.Items.Count - 1
-                    Dim item = TryCast(cmbBarangMasuk.Items(i), BarangComboItem)
-                    If item IsNot Nothing AndAlso item.Kode.Equals(kodeBarang, StringComparison.OrdinalIgnoreCase) Then
-                        cmbBarangMasuk.SelectedIndex = i
-                        Exit For
-                    End If
-                Next
-            End If
-
-            ' Close registration form, focus on quantity for immediate entry
-            TutupFormDaftarBarangMasuk()
-
-            ' Trigger the SelectedIndexChanged to update info label
-            If cmbBarangMasuk IsNot Nothing AndAlso cmbBarangMasuk.SelectedIndex >= 0 Then
-                cmbBarangMasuk_SelectedIndexChanged(cmbBarangMasuk, EventArgs.Empty)
-            End If
-
-            ' Pre-fill harga beli in reception entry with registered purchase price
-            If txtHargaBeliMasuk IsNot Nothing AndAlso hargaBeli > 0 Then
-                txtHargaBeliMasuk.Text = hargaBeli.ToString("N0", New Globalization.CultureInfo("id-ID"))
-            End If
-
-            If nudJumlahMasuk IsNot Nothing Then nudJumlahMasuk.Focus()
-            MessageBox.Show("Barang berhasil didaftarkan. Harga beli telah diisi otomatis. Masukkan jumlah lalu klik + Tambahkan.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-        Catch ex As MySqlException
-            If ex.Number = 1062 Then ' Duplicate entry
-                MessageBox.Show("Kode barang sudah terdaftar. Gunakan kode lain.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                txtKodeBarangMasuk.Focus()
-            Else
-                MessageBox.Show("Gagal mendaftarkan barang: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End If
-        Catch ex As Exception
-            MessageBox.Show("Gagal mendaftarkan barang: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
-    End Sub
-
-    Private Sub txtHargaBeliMasuk_KeyPress(sender As Object, e As KeyPressEventArgs)
-        ' Only allow digits, backspace, and decimal separator
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-            e.Handled = True
-        End If
-    End Sub
-
-    Private Sub txtHargaBeliMasuk_Leave(sender As Object, e As EventArgs)
-        ' Format as number with thousands separator
-        If Decimal.TryParse(txtHargaBeliMasuk.Text, Nothing) Then
-            txtHargaBeliMasuk.Text = FormatNumber(txtHargaBeliMasuk.Text, 0, TriState.False, TriState.False, TriState.False)
-        End If
-    End Sub
-
-    Private Sub btnTambahBarangMasuk_Click(sender As Object, e As EventArgs)
-        ' Validate selection
-        If cmbBarangMasuk.SelectedIndex < 0 Then
-            MessageBox.Show("Pilih barang terlebih dahulu.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            cmbBarangMasuk.Focus()
-            Return
-        End If
-
-        ' Validate quantity
-        Dim jumlah As Integer = CInt(nudJumlahMasuk.Value)
-        If jumlah <= 0 Then
-            MessageBox.Show("Jumlah diterima minimal 1.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            nudJumlahMasuk.Focus()
-            Return
-        End If
-
-        ' Validate price
-        Dim hargaBeli As Decimal = 0
-        If Not Decimal.TryParse(txtHargaBeliMasuk.Text.Replace(".", "").Replace(",", ""), hargaBeli) OrElse hargaBeli <= 0 Then
-            MessageBox.Show("Harga beli per unit wajib diisi dan harus lebih dari 0.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtHargaBeliMasuk.Focus()
-            Return
-        End If
-
-        ' Get selected barang ID
-        Dim barangId = GetSelectedBarangId()
-        If barangId = 0 Then
-            MessageBox.Show("Data barang tidak valid.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Return
-        End If
-
-        ' Check if item already in detail grid
-        Dim kodeBarang = GetSelectedBarangKode()
-        For Each row As DataGridViewRow In dgvDetailBarangMasuk.Rows
-            Dim cellValue = row.Cells("colMasukKode").Value
-            If cellValue IsNot Nothing AndAlso cellValue.ToString() = kodeBarang Then
-                Dim result = MessageBox.Show("Barang ini sudah ada dalam daftar penerimaan. Tambahkan jumlah ke baris yang ada?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-                If result = DialogResult.Yes Then
-                    Dim existingJumlah = CInt(row.Cells("colMasukJumlah").Value)
-                    Dim newJumlah = existingJumlah + jumlah
-                    row.Cells("colMasukJumlah").Value = newJumlah
-                    row.Cells("colMasukHarga").Value = hargaBeli
-                    row.Cells("colMasukSubtotal").Value = newJumlah * hargaBeli
-                    UpdateTotalBarangMasuk()
-
-                    cmbBarangMasuk.SelectedIndex = -1
-                    nudJumlahMasuk.Value = 1
-                    txtHargaBeliMasuk.Clear()
-                    lblInfoBarangDiterima.Text = "Satuan: —     |     Stok saat ini: —     |     Harga Beli Terakhir: —"
-                End If
-                Return
-            End If
-        Next
-
-        ' Add new row
-        Dim subtotal = jumlah * hargaBeli
-        Dim rowIndex = dgvDetailBarangMasuk.Rows.Add()
-        Dim newRow = dgvDetailBarangMasuk.Rows(rowIndex)
-        newRow.Cells("colMasukKode").Value = kodeBarang
-        newRow.Cells("colMasukKode").Tag = barangId ' Store barang ID for save
-        newRow.Cells("colMasukNama").Value = GetSelectedBarangNama()
-        newRow.Cells("colMasukJumlah").Value = jumlah
-        newRow.Cells("colMasukHarga").Value = hargaBeli
-        newRow.Cells("colMasukSubtotal").Value = subtotal
-
-        UpdateTotalBarangMasuk()
-
-        ' Reset input fields
-        cmbBarangMasuk.SelectedIndex = -1
-        nudJumlahMasuk.Value = 1
-        txtHargaBeliMasuk.Clear()
-        lblInfoBarangDiterima.Text = "Satuan: —     |     Stok saat ini: —     |     Harga Beli Terakhir: —"
-    End Sub
-
-    Private Sub dgvDetailBarangMasuk_CellClick(sender As Object, e As DataGridViewCellEventArgs)
-        If e.RowIndex < 0 Then Return
-
-        Dim dgv = DirectCast(sender, DataGridView)
-        Dim colName = dgv.Columns(e.ColumnIndex).Name
-
-        ' Hapus (Keluarkan) button clicked
-        If colName = "colMasukHapus" Then
-            Dim result = MessageBox.Show("Keluarkan barang ini dari daftar penerimaan?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-            If result = DialogResult.Yes Then
-                dgv.Rows.RemoveAt(e.RowIndex)
-                UpdateTotalBarangMasuk()
-            End If
-        End If
-    End Sub
-
-    Private Sub btnBatalMasuk_Click(sender As Object, e As EventArgs)
-        Dim result = MessageBox.Show("Batalkan penerimaan ini? Data yang belum disimpan akan hilang.", "Konfirmasi Batal", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-        If result = DialogResult.Yes Then
-            ClearBarangMasukForm()
-            txtNomorMasuk.Text = GenerateNomorPenerimaan()
-            dtpTanggalMasuk.Value = Date.Today
-        End If
-    End Sub
-
-    Private Sub UpdateTotalBarangMasuk()
-        Dim total As Decimal = 0
-        For Each row As DataGridViewRow In dgvDetailBarangMasuk.Rows
-            Dim subtotal As Decimal = 0
-            Dim cellValue = row.Cells("colMasukSubtotal").Value
-            If cellValue IsNot Nothing AndAlso Decimal.TryParse(cellValue.ToString(), subtotal) Then
-                total += subtotal
-            End If
-        Next
-        lblNominalBarangMasuk.Text = total.ToString("C0", New Globalization.CultureInfo("id-ID"))
-    End Sub
-
-    Private Sub ClearBarangMasukForm()
-        txtCariBarangMasuk.Clear()
-        cmbBarangMasuk.SelectedIndex = -1
-        nudJumlahMasuk.Value = 1
-        txtHargaBeliMasuk.Clear()
-        lblInfoBarangDiterima.Text = "Satuan: —     |     Stok saat ini: —     |     Harga Beli Terakhir: —"
-        dgvDetailBarangMasuk.Rows.Clear()
-        lblNominalBarangMasuk.Text = "Rp —"
-    End Sub
-
-    Private Sub AddRiwayatBarangMasuk()
-        Dim total As Decimal = 0
-        Dim totalUnit As Integer = 0
-        For Each row As DataGridViewRow In dgvDetailBarangMasuk.Rows
-            Dim subtotal As Decimal = 0
-            Dim cellValue = row.Cells("colMasukSubtotal").Value
-            If cellValue IsNot Nothing AndAlso Decimal.TryParse(cellValue.ToString(), subtotal) Then
-                total += subtotal
-            End If
-            Dim qty As Integer = 0
-            Dim qtyValue = row.Cells("colMasukJumlah").Value
-            If qtyValue IsNot Nothing AndAlso Integer.TryParse(qtyValue.ToString(), qty) Then
-                totalUnit += qty
-            End If
-        Next
-
-        Dim totalFormatted = total.ToString("C0", New Globalization.CultureInfo("id-ID"))
-        Dim tanggalText = dtpTanggalMasuk.Value.ToString("dd/MM/yyyy")
-
-        Dim rowIndex = dgvRiwayatBarangMasuk.Rows.Add()
-        Dim newRow = dgvRiwayatBarangMasuk.Rows(rowIndex)
-        newRow.Cells("colRiwayatMasukNomor").Value = txtNomorMasuk.Text
-        newRow.Cells("colRiwayatMasukTanggal").Value = tanggalText
-        newRow.Cells("colRiwayatMasukPetugas").Value = txtPetugasMasuk.Text
-        newRow.Cells("colRiwayatMasukTotal").Value = totalFormatted
-    End Sub
-
-#Region "Barang Masuk Database Methods"
-
-    ' Load active products into cmbBarangMasuk combo box from database-loaded DataTable
-    ' Optional searchFilter parameter filters by kode or nama (case-insensitive)
-    Private Sub LoadBarangMasukComboBox(Optional searchFilter As String = "")
-        ' Ensure data is loaded from database
-        If _dtDataBarang Is Nothing Then LoadDataBarang()
-
-        cmbBarangMasuk.BeginUpdate()
-        cmbBarangMasuk.DataSource = Nothing
-        cmbBarangMasuk.Items.Clear()
-
-        Dim filter = "status = 'Aktif'"
-        If Not String.IsNullOrWhiteSpace(searchFilter) Then
-            Dim safeFilter = searchFilter.Replace("'", "''")
-            filter &= $" AND (kode LIKE '%{safeFilter}%' OR nama LIKE '%{safeFilter}%')"
-        End If
-
-        Dim activeRows = _dtDataBarang.Select(filter)
-        If activeRows.Length > 0 Then
-            Dim displayList As New List(Of BarangComboItem)()
-            For Each row As DataRow In activeRows
-                Dim item As New BarangComboItem() With {
-                    .IdBarang = Convert.ToInt32(row("id_barang")),
-                    .Kode = row("kode").ToString(),
-                    .Nama = row("nama").ToString(),
-                    .Satuan = row("satuan").ToString(),
-                    .Stok = Convert.ToInt32(row("stok")),
-                    .HargaBeliTerakhir = Convert.ToDecimal(row("harga_beli_terakhir"))
-                }
-                displayList.Add(item)
-            Next
-
-            cmbBarangMasuk.DataSource = displayList
-            cmbBarangMasuk.DisplayMember = "DisplayText"
-            cmbBarangMasuk.ValueMember = "IdBarang"
-            cmbBarangMasuk.SelectedIndex = -1
-        End If
-
-        cmbBarangMasuk.EndUpdate()
-    End Sub
-
-    ' Load receiving history into dgvRiwayatBarangMasuk from database
-    Private Sub LoadRiwayatBarangMasuk()
-        Try
-            Using conn As New MySqlConnection(Database.ConnString)
-                conn.Open()
-
-                Dim query As String = "
-                    SELECT 
-                        bm.no_penerimaan,
-                        bm.tanggal_masuk,
-                        p.nama_pengguna AS petugas,
-                        SUM(dbm.jumlah * dbm.harga_beli) AS total_nilai
-                    FROM BARANG_MASUK bm
-                    JOIN PENGGUNA p ON p.id_pengguna = bm.id_pengguna
-                    JOIN DETAIL_BARANG_MASUK dbm ON dbm.id_barang_masuk = bm.id_barang_masuk
-                    GROUP BY bm.id_barang_masuk, bm.no_penerimaan, bm.tanggal_masuk, p.nama_pengguna
-                    ORDER BY bm.tanggal_masuk DESC, bm.id_barang_masuk DESC"
-
-                Using cmd As New MySqlCommand(query, conn)
-                    Using da As New MySqlDataAdapter(cmd)
-                        Dim dt As New DataTable()
-                        da.Fill(dt)
-
-                        dgvRiwayatBarangMasuk.Rows.Clear()
-                        For Each row As DataRow In dt.Rows
-                            Dim noPenerimaan = row("no_penerimaan").ToString()
-                            Dim tanggal = Convert.ToDateTime(row("tanggal_masuk")).ToString("dd/MM/yyyy")
-                            Dim petugas = row("petugas").ToString()
-                            Dim totalNilai = Convert.ToDecimal(row("total_nilai"))
-                            Dim totalFormatted = totalNilai.ToString("C0", New Globalization.CultureInfo("id-ID"))
-
-                            dgvRiwayatBarangMasuk.Rows.Add(noPenerimaan, tanggal, petugas, totalFormatted)
-                        Next
-                    End Using
-                End Using
-            End Using
-        Catch ex As Exception
-            ' Silent fail - keep empty grid
-            dgvRiwayatBarangMasuk.Rows.Clear()
-        End Try
-    End Sub
-
-    ' Generate next sequential receiving number from database
-    Private Function GenerateNomorPenerimaan() As String
-        Dim prefix = "BM-" & Date.Today.ToString("yyyyMMdd") & "-"
-        Dim nextSeq As Integer = 1
-
-        Try
-            Using conn As New MySqlConnection(Database.ConnString)
-                conn.Open()
-                Dim query As String = "
-                    SELECT MAX(CAST(SUBSTRING_INDEX(no_penerimaan, '-', -1) AS UNSIGNED))
-                    FROM BARANG_MASUK
-                    WHERE no_penerimaan LIKE @prefix"
-                Using cmd As New MySqlCommand(query, conn)
-                    cmd.Parameters.AddWithValue("@prefix", prefix & "%")
-                    Dim result = cmd.ExecuteScalar()
-                    If result IsNot Nothing AndAlso Not IsDBNull(result) Then
-                        nextSeq = Convert.ToInt32(result) + 1
-                    End If
-                End Using
-            End Using
-        Catch ex As Exception
-            ' Fallback to timestamp-based suffix if DB unavailable
-            nextSeq = CInt(DateTime.Now.Ticks Mod 1000)
-        End Try
-
-        Return prefix & nextSeq.ToString("000")
-    End Function
-
-    ' Get selected barang ID from combo box
-    Private Function GetSelectedBarangId() As Integer
-        If cmbBarangMasuk.SelectedValue IsNot Nothing AndAlso Integer.TryParse(cmbBarangMasuk.SelectedValue.ToString(), Nothing) Then
-            Return Convert.ToInt32(cmbBarangMasuk.SelectedValue)
-        End If
-        Return 0
-    End Function
-
-    ' Get selected barang kode from combo box (via database-loaded DataTable)
-    Private Function GetSelectedBarangKode() As String
-        Dim id = GetSelectedBarangId()
-        If id > 0 AndAlso _dtDataBarang IsNot Nothing Then
-            For Each row As DataRow In _dtDataBarang.Rows
-                If Convert.ToInt32(row("id_barang")) = id Then
-                    Return row("kode").ToString()
-                End If
-            Next
-        End If
-        Return ""
-    End Function
-
-    ' Get selected barang nama from combo box (via database-loaded DataTable)
-    Private Function GetSelectedBarangNama() As String
-        Dim id = GetSelectedBarangId()
-        If id > 0 AndAlso _dtDataBarang IsNot Nothing Then
-            For Each row As DataRow In _dtDataBarang.Rows
-                If Convert.ToInt32(row("id_barang")) = id Then
-                    Return row("nama").ToString()
-                End If
-            Next
-        End If
-        Return ""
-    End Function
-
-    ' Get selected barang satuan from combo box (via database-loaded DataTable)
-    Private Function GetSelectedBarangSatuan() As String
-        Dim id = GetSelectedBarangId()
-        If id > 0 AndAlso _dtDataBarang IsNot Nothing Then
-            For Each row As DataRow In _dtDataBarang.Rows
-                If Convert.ToInt32(row("id_barang")) = id Then
-                    Return row("satuan").ToString()
-                End If
-            Next
-        End If
-        Return ""
-    End Function
-
-    ' Get selected barang stok from combo box (via database-loaded DataTable)
-    Private Function GetSelectedBarangStok() As Integer
-        Dim id = GetSelectedBarangId()
-        If id > 0 AndAlso _dtDataBarang IsNot Nothing Then
-            For Each row As DataRow In _dtDataBarang.Rows
-                If Convert.ToInt32(row("id_barang")) = id Then
-                    Return Convert.ToInt32(row("stok"))
-                End If
-            Next
-        End If
-        Return 0
-    End Function
-
-    ' Get selected barang harga beli terakhir from combo box (via database-loaded DataTable)
-    Private Function GetSelectedBarangHargaBeliTerakhir() As Decimal
-        Dim id = GetSelectedBarangId()
-        If id > 0 AndAlso _dtDataBarang IsNot Nothing Then
-            For Each row As DataRow In _dtDataBarang.Rows
-                If Convert.ToInt32(row("id_barang")) = id Then
-                    Return Convert.ToDecimal(row("harga_beli_terakhir"))
-                End If
-            Next
-        End If
-        Return 0D
-    End Function
-
-    ' Save penerimaan (design phase - in-memory only)
-    Private Sub btnSimpanMasuk_Click(sender As Object, e As EventArgs)
-        ' Guard against double-submit
-        btnSimpanMasuk.Enabled = False
-        Try
-            ' Validate header
-            If String.IsNullOrWhiteSpace(txtNomorMasuk.Text) Then
-                MessageBox.Show("Nomor penerimaan tidak valid.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Return
-            End If
-
-            ' Validate detail
-            If dgvDetailBarangMasuk.Rows.Count = 0 Then
-                MessageBox.Show("Belum ada barang yang diterima. Tambahkan barang terlebih dahulu.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Return
-            End If
-
-            ' Calculate total
-            Dim totalNilai As Decimal = 0
-            For Each row As DataGridViewRow In dgvDetailBarangMasuk.Rows
-                Dim subtotal As Decimal = 0
-                Dim cellValue = row.Cells("colMasukSubtotal").Value
-                If cellValue IsNot Nothing AndAlso Decimal.TryParse(cellValue.ToString(), subtotal) Then
-                    totalNilai += subtotal
-                End If
-            Next
-
-            ' Confirm save
-            Dim totalFormatted = totalNilai.ToString("C0", New Globalization.CultureInfo("id-ID"))
-            Dim result = MessageBox.Show("Simpan penerimaan stok ini?" & vbCrLf &
-                                         "Nomor: " & txtNomorMasuk.Text & vbCrLf &
-                                         "Total: " & totalFormatted & vbCrLf &
-                                         "Item: " & dgvDetailBarangMasuk.Rows.Count & " barang",
-                                         "Konfirmasi Simpan", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-            If result <> DialogResult.Yes Then Return
-
-            Using conn As New MySqlConnection(Database.ConnString)
-                conn.Open()
-
-                ' Start transaction
-                Using tran = conn.BeginTransaction()
-                    Try
-                        ' Insert header into BARANG_MASUK
-                        Dim idPengguna As Integer = 0
-                        If Database.SesiIdPengguna > 0 Then
-                            idPengguna = Database.SesiIdPengguna
-                        Else
-                            ' Fallback: get from username
-                            Dim userQuery As String = "SELECT id_pengguna FROM PENGGUNA WHERE nama_pengguna = @nama"
-                            Using cmd As New MySqlCommand(userQuery, conn, tran)
-                                cmd.Parameters.AddWithValue("@nama", Database.SesiNamaPengguna)
-                                Dim obj = cmd.ExecuteScalar()
-                                If obj IsNot Nothing Then idPengguna = Convert.ToInt32(obj)
-                            End Using
-                        End If
-
-                        Dim noPenerimaan = txtNomorMasuk.Text.Trim()
-                        Dim tanggalMasuk = dtpTanggalMasuk.Value
-
-                        Dim headerQuery As String = "
-                            INSERT INTO BARANG_MASUK (no_penerimaan, tanggal_masuk, id_pengguna)
-                            VALUES (@no_penerimaan, @tanggal_masuk, @id_pengguna)"
-                        Dim idBarangMasuk As Integer
-
-                        Using cmd As New MySqlCommand(headerQuery, conn, tran)
-                            cmd.Parameters.AddWithValue("@no_penerimaan", noPenerimaan)
-                            cmd.Parameters.AddWithValue("@tanggal_masuk", tanggalMasuk)
-                            cmd.Parameters.AddWithValue("@id_pengguna", idPengguna)
-                            cmd.ExecuteNonQuery()
-                            idBarangMasuk = Convert.ToInt32(cmd.LastInsertedId)
-                        End Using
-
-                        ' Insert details and update BARANG stock
-                        For Each row As DataGridViewRow In dgvDetailBarangMasuk.Rows
-                            Dim barangId = Convert.ToInt32(row.Cells("colMasukKode").Tag)
-                            Dim jumlah = Convert.ToInt32(row.Cells("colMasukJumlah").Value)
-                            Dim hargaBeli = Convert.ToDecimal(row.Cells("colMasukHarga").Value)
-
-                            ' Insert detail
-                            Dim detailQuery As String = "
-                                INSERT INTO DETAIL_BARANG_MASUK (id_barang_masuk, id_barang, jumlah, harga_beli)
-                                VALUES (@id_barang_masuk, @id_barang, @jumlah, @harga_beli)"
-                            Using cmd As New MySqlCommand(detailQuery, conn, tran)
-                                cmd.Parameters.AddWithValue("@id_barang_masuk", idBarangMasuk)
-                                cmd.Parameters.AddWithValue("@id_barang", barangId)
-                                cmd.Parameters.AddWithValue("@jumlah", jumlah)
-                                cmd.Parameters.AddWithValue("@harga_beli", hargaBeli)
-                                cmd.ExecuteNonQuery()
-                            End Using
-
-                            ' Update BARANG stock and harga_beli
-                            Dim updateBarangQuery As String = "
-                                UPDATE BARANG 
-                                SET stok = stok + @jumlah, harga_beli = @harga_beli
-                                WHERE id_barang = @id_barang"
-                            Using cmd As New MySqlCommand(updateBarangQuery, conn, tran)
-                                cmd.Parameters.AddWithValue("@jumlah", jumlah)
-                                cmd.Parameters.AddWithValue("@harga_beli", hargaBeli)
-                                cmd.Parameters.AddWithValue("@id_barang", barangId)
-                                cmd.ExecuteNonQuery()
-                            End Using
-                        Next
-
-                        ' Commit transaction
-                        tran.Commit()
-                    Catch ex As Exception
-                        tran.Rollback()
-                        Throw
-                    End Try
-                End Using
-            End Using
-
-            ' Reload data from database
-            LoadDataBarang()
-            PopulateCategoryComboBoxes()
-
-            ' Add to history grid (refresh from database)
-            LoadRiwayatBarangMasuk()
-
-            ' Success
-            MessageBox.Show("Penerimaan stok berhasil disimpan." & vbCrLf &
-                            "Stok barang telah diperbarui di database." & vbCrLf &
-                            "Riwayat penerimaan telah diperbarui.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-            ' Refresh Data Barang grid (stok, harga beli, kondisi)
-            ApplyDataBarangFilters()
-
-            ' Refresh Dashboard KPIs
-            RefreshDashboard()
-
-            ' Reset form for new entry
-            ClearBarangMasukForm()
-            txtNomorMasuk.Text = GenerateNomorPenerimaan()
-            dtpTanggalMasuk.Value = Date.Today
-
-            ' Reload combo box with updated stock
-            LoadBarangMasukComboBox()
-
-        Catch ex As MySqlException
-            MessageBox.Show("Gagal menyimpan penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        Catch ex As Exception
-            MessageBox.Show("Gagal menyimpan penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        Finally
-            btnSimpanMasuk.Enabled = True
-        End Try
-    End Sub
-
-    ' ========== NEW: TWO-COLUMN FORM PENERIMAAN METHODS ==========
-
-    ' Load categories into cmbKategoriMasuk from in-memory DataTable
-    Private Sub LoadKategoriMasukComboBox()
-        If _dtDataBarang Is Nothing Then LoadDataBarang()
-
-        cmbKategoriMasuk.BeginUpdate()
-        cmbKategoriMasuk.Items.Clear()
-        cmbKategoriMasuk.Items.Add("") ' Empty option for "Pilih Kategori"
-
-        Dim categories = _dtDataBarang.AsEnumerable() _
-            .Select(Function(r) r.Field(Of String)("kategori")) _
-            .Where(Function(c) Not String.IsNullOrWhiteSpace(c)) _
-            .Distinct() _
-            .OrderBy(Function(c) c) _
-            .ToList()
-
-        For Each cat In categories
-            cmbKategoriMasuk.Items.Add(cat)
-        Next
-
-        cmbKategoriMasuk.SelectedIndex = 0 ' Select empty option by default
-        cmbKategoriMasuk.EndUpdate()
-    End Sub
-
-    ' Generate Kode Barang based on selected category
-    ' Format: KAT-XXX where KAT is first 3 letters of category, XXX is sequential number
-    Private Function GenerateKodeBarang(kategori As String) As String
-        If String.IsNullOrWhiteSpace(kategori) Then Return ""
-
-        ' Get prefix from first 3 letters of category (uppercase)
-        Dim prefix = kategori.Substring(0, Math.Min(3, kategori.Length)).ToUpper()
-
-        ' Find max sequence number for this prefix in existing products
-        Dim maxSeq As Integer = 0
-        If _dtDataBarang IsNot Nothing Then
-            For Each row As DataRow In _dtDataBarang.Rows
-                Dim existingKode = row("kode").ToString()
-                If existingKode.StartsWith(prefix & "-") Then
-                    Dim seqPart = existingKode.Substring(prefix.Length + 1)
-                    Dim seq As Integer
-                    If Integer.TryParse(seqPart, seq) AndAlso seq > maxSeq Then
-                        maxSeq = seq
-                    End If
-                End If
-            Next
-        End If
-
-        Return $"{prefix}-{(maxSeq + 1):000}"
-    End Function
-
-    ' Category selection changed - update Kode Barang, Nama Barang, Satuan, Harga Beli, Harga Jual
-    Private Sub cmbKategoriMasuk_SelectedIndexChanged(sender As Object, e As EventArgs)
-        ' Reset form fields
-        txtKodeBarangMasukForm.Clear()
-        txtNamaBarangMasukForm.Clear()
-        txtSatuanMasukForm.Clear()
-        txtHargaBeliMasukForm.Clear()
-        txtHargaJualMasukForm.Clear()
-        nudJumlahDiterimaForm.Value = 1
-        lblTotalHargaBeliValue.Text = "Rp —"
-
-        If cmbKategoriMasuk.SelectedIndex <= 0 Then
-            ' Empty option selected
-            Return
-        End If
-
-        Dim selectedKategori = cmbKategoriMasuk.SelectedItem.ToString()
-
-        ' Generate Kode Barang
-        Dim kodeBarang = GenerateKodeBarang(selectedKategori)
-        txtKodeBarangMasukForm.Text = kodeBarang
-
-        ' Find first active product with this category to get satuan, harga beli terakhir, harga jual
-        If _dtDataBarang IsNot Nothing Then
-            Dim filter = $"kategori = '{selectedKategori.Replace("'", "''")}' AND status = 'Aktif'"
-            Dim rows = _dtDataBarang.Select(filter, "id_barang ASC")
-            If rows.Length > 0 Then
-                Dim firstRow = rows(0)
-                txtSatuanMasukForm.Text = firstRow("satuan").ToString()
-                Dim hargaBeli = Convert.ToDecimal(firstRow("harga_beli_terakhir"))
-                Dim hargaJual = Convert.ToDecimal(firstRow("harga_jual"))
-                If hargaBeli > 0 Then txtHargaBeliMasukForm.Text = hargaBeli.ToString("N0")
-                If hargaJual > 0 Then txtHargaJualMasukForm.Text = hargaJual.ToString("N0")
-            End If
-        End If
-
-        ' Focus on Nama Barang
-        txtNamaBarangMasukForm.Focus()
-    End Sub
-
-    ' Price text box key press - allow only numbers, backspace, and decimal separator
-    Private Sub txtHargaBeliMasukForm_KeyPress(sender As Object, e As KeyPressEventArgs)
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-            e.Handled = True
-        End If
-    End Sub
-
-    Private Sub txtHargaBeliMasukForm_Leave(sender As Object, e As EventArgs)
-        FormatCurrencyTextBox(txtHargaBeliMasukForm)
-        UpdateTotalHargaBeli()
-    End Sub
-
-    Private Sub txtHargaJualMasukForm_KeyPress(sender As Object, e As KeyPressEventArgs)
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-            e.Handled = True
-        End If
-    End Sub
-
-    Private Sub txtHargaJualMasukForm_Leave(sender As Object, e As EventArgs)
-        FormatCurrencyTextBox(txtHargaJualMasukForm)
-    End Sub
-
-    ' Quantity changed - update total
-    Private Sub nudJumlahDiterimaForm_ValueChanged(sender As Object, e As EventArgs)
-        UpdateTotalHargaBeli()
-    End Sub
-
-    ' Calculate and display total harga beli
-    Private Sub UpdateTotalHargaBeli()
-        Dim hargaBeli As Decimal = 0
-        Dim jumlah As Integer = CInt(nudJumlahDiterimaForm.Value)
-
-        If Decimal.TryParse(txtHargaBeliMasukForm.Text.Replace(".", ""), hargaBeli) Then
-            Dim total = hargaBeli * jumlah
-            lblTotalHargaBeliValue.Text = total.ToString("C0", New Globalization.CultureInfo("id-ID"))
-        Else
-            lblTotalHargaBeliValue.Text = "Rp —"
-        End If
-    End Sub
-
-    ' Format text box as currency (N0)
-    Private Sub FormatCurrencyTextBox(tb As TextBox)
-        Dim value As Decimal = 0
-        If Decimal.TryParse(tb.Text.Replace(".", ""), value) Then
-            tb.Text = value.ToString("N0")
-        End If
-    End Sub
-
-    ' Clear the new two-column form
-    Private Sub ClearFormPenerimaan()
-        cmbKategoriMasuk.SelectedIndex = 0
-        txtKodeBarangMasukForm.Clear()
-        txtNamaBarangMasukForm.Clear()
-        txtSatuanMasukForm.Clear()
-        txtHargaBeliMasukForm.Clear()
-        txtHargaJualMasukForm.Clear()
-        nudJumlahDiterimaForm.Value = 1
-        lblTotalHargaBeliValue.Text = "Rp —"
-        txtNamaBarangMasukForm.Focus()
-    End Sub
-
-    ' Validate the new form
-    Private Function ValidateFormPenerimaan() As Boolean
-        If cmbKategoriMasuk.SelectedIndex <= 0 Then
-            MessageBox.Show("Kategori wajib dipilih.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            cmbKategoriMasuk.Focus()
-            Return False
-        End If
-
-        If String.IsNullOrWhiteSpace(txtNamaBarangMasukForm.Text) Then
-            MessageBox.Show("Nama barang wajib diisi.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtNamaBarangMasukForm.Focus()
-            Return False
-        End If
-
-        If String.IsNullOrWhiteSpace(txtSatuanMasukForm.Text) Then
-            MessageBox.Show("Satuan barang wajib diisi.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtSatuanMasukForm.Focus()
-            Return False
-        End If
-
-        Dim hargaBeli As Decimal = 0
-        If Not Decimal.TryParse(txtHargaBeliMasukForm.Text.Replace(".", ""), hargaBeli) OrElse hargaBeli <= 0 Then
-            MessageBox.Show("Harga beli harus berupa angka valid dan lebih dari 0.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtHargaBeliMasukForm.Focus()
-            Return False
-        End If
-
-        Dim hargaJual As Decimal = 0
-        If Not Decimal.TryParse(txtHargaJualMasukForm.Text.Replace(".", ""), hargaJual) OrElse hargaJual <= 0 Then
-            MessageBox.Show("Harga jual harus berupa angka valid dan lebih dari 0.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtHargaJualMasukForm.Focus()
-            Return False
-        End If
-
-        If hargaJual <= hargaBeli Then
-            Dim result = MessageBox.Show("Harga jual lebih kecil atau sama dengan harga beli. Lanjutkan?", "Peringatan", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
-            If result = DialogResult.No Then
-                txtHargaJualMasukForm.Focus()
-                Return False
-            End If
-        End If
-
-        If nudJumlahDiterimaForm.Value < 1 Then
-            MessageBox.Show("Jumlah diterima minimal 1.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            nudJumlahDiterimaForm.Focus()
-            Return False
-        End If
-
-        ' Check if Kode Barang already exists
-        If _dtDataBarang IsNot Nothing Then
-            Dim kodeBarang = txtKodeBarangMasukForm.Text.Trim()
-            Dim existingRows = _dtDataBarang.Select($"kode = '{kodeBarang.Replace("'", "''")}'")
-            If existingRows.Length > 0 Then
-                MessageBox.Show($"Kode barang ""{kodeBarang}"" sudah terdaftar. Silakan pilih kategori lain atau edit barang yang ada.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                cmbKategoriMasuk.Focus()
-                Return False
-            End If
-        End If
-
-        Return True
-    End Function
-
-    ' Save penerimaan using the new two-column form
-    Private Sub btnSimpanPenerimaan_Click(sender As Object, e As EventArgs)
-        If Not ValidateFormPenerimaan() Then Return
-
-        ' Confirm save
-        Dim totalHargaBeli = CDec(lblTotalHargaBeliValue.Text.Replace("Rp ", "").Replace(".", ""))
-        Dim totalFormatted = totalHargaBeli.ToString("C0", New Globalization.CultureInfo("id-ID"))
-
-        Dim result = MessageBox.Show("Simpan penerimaan barang baru ini?" & vbCrLf &
-                                     "Kode: " & txtKodeBarangMasukForm.Text & vbCrLf &
-                                     "Nama: " & txtNamaBarangMasukForm.Text & vbCrLf &
-                                     "Kategori: " & cmbKategoriMasuk.SelectedItem.ToString() & vbCrLf &
-                                     "Satuan: " & txtSatuanMasukForm.Text & vbCrLf &
-                                     "Harga Beli: " & txtHargaBeliMasukForm.Text & vbCrLf &
-                                     "Harga Jual: " & txtHargaJualMasukForm.Text & vbCrLf &
-                                     "Jumlah: " & nudJumlahDiterimaForm.Value.ToString("N0") & " " & txtSatuanMasukForm.Text & vbCrLf &
-                                     "Total: " & totalFormatted,
-                                     "Konfirmasi Simpan", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-        If result <> DialogResult.Yes Then Return
-
-        Try
-            Using conn As New MySqlConnection(Database.ConnString)
-                conn.Open()
-
-                Using tran = conn.BeginTransaction()
-                    Try
-                        Dim idPengguna As Integer = 0
-                        If Database.SesiIdPengguna > 0 Then
-                            idPengguna = Database.SesiIdPengguna
-                        Else
-                            Dim userQuery As String = "SELECT id_pengguna FROM PENGGUNA WHERE nama_pengguna = @nama"
-                            Using cmd As New MySqlCommand(userQuery, conn, tran)
-                                cmd.Parameters.AddWithValue("@nama", Database.SesiNamaPengguna)
-                                Dim obj = cmd.ExecuteScalar()
-                                If obj IsNot Nothing Then idPengguna = Convert.ToInt32(obj)
-                            End Using
-                        End If
-
-                        ' Insert new BARANG
-                        Dim insertBarangQuery As String = "
-                            INSERT INTO BARANG (kode_barang, nama_barang, kategori, satuan, harga_beli, harga_jual, stok, status_aktif)
-                            VALUES (@kode, @nama, @kategori, @satuan, @harga_beli, @harga_jual, @stok, @status)"
-                        Dim idBarang As Integer
-
-                        Using cmd As New MySqlCommand(insertBarangQuery, conn, tran)
-                            cmd.Parameters.AddWithValue("@kode", txtKodeBarangMasukForm.Text.Trim())
-                            cmd.Parameters.AddWithValue("@nama", txtNamaBarangMasukForm.Text.Trim())
-                            cmd.Parameters.AddWithValue("@kategori", cmbKategoriMasuk.SelectedItem.ToString())
-                            cmd.Parameters.AddWithValue("@satuan", txtSatuanMasukForm.Text.Trim())
-                            cmd.Parameters.AddWithValue("@harga_beli", CDec(txtHargaBeliMasukForm.Text.Replace(".", "")))
-                            cmd.Parameters.AddWithValue("@harga_jual", CDec(txtHargaJualMasukForm.Text.Replace(".", "")))
-                            cmd.Parameters.AddWithValue("@stok", CInt(nudJumlahDiterimaForm.Value))
-                            cmd.Parameters.AddWithValue("@status", "Aktif")
-                            cmd.ExecuteNonQuery()
-                            idBarang = Convert.ToInt32(cmd.LastInsertedId)
-                        End Using
-
-                        ' Create BARANG_MASUK header
-                        Dim noPenerimaan = GenerateNomorPenerimaan()
-                        Dim tanggalMasuk = Date.Today
-
-                        Dim headerQuery As String = "
-                            INSERT INTO BARANG_MASUK (no_penerimaan, tanggal_masuk, id_pengguna)
-                            VALUES (@no_penerimaan, @tanggal_masuk, @id_pengguna)"
-                        Dim idBarangMasuk As Integer
-
-                        Using cmd As New MySqlCommand(headerQuery, conn, tran)
-                            cmd.Parameters.AddWithValue("@no_penerimaan", noPenerimaan)
-                            cmd.Parameters.AddWithValue("@tanggal_masuk", tanggalMasuk)
-                            cmd.Parameters.AddWithValue("@id_pengguna", idPengguna)
-                            cmd.ExecuteNonQuery()
-                            idBarangMasuk = Convert.ToInt32(cmd.LastInsertedId)
-                        End Using
-
-                        ' Insert DETAIL_BARANG_MASUK
-                        Dim detailQuery As String = "
-                            INSERT INTO DETAIL_BARANG_MASUK (id_barang_masuk, id_barang, jumlah, harga_beli)
-                            VALUES (@id_barang_masuk, @id_barang, @jumlah, @harga_beli)"
-                        Using cmd As New MySqlCommand(detailQuery, conn, tran)
-                            cmd.Parameters.AddWithValue("@id_barang_masuk", idBarangMasuk)
-                            cmd.Parameters.AddWithValue("@id_barang", idBarang)
-                            cmd.Parameters.AddWithValue("@jumlah", CInt(nudJumlahDiterimaForm.Value))
-                            cmd.Parameters.AddWithValue("@harga_beli", CDec(txtHargaBeliMasukForm.Text.Replace(".", "")))
-                            cmd.ExecuteNonQuery()
-                        End Using
-
-                        ' Commit transaction
-                        tran.Commit()
-                    Catch ex As Exception
-                        tran.Rollback()
-                        Throw
-                    End Try
-                End Using
-            End Using
-
-            ' Reload data from database
-            LoadDataBarang()
-            PopulateCategoryComboBoxes()
-            LoadKategoriMasukComboBox()
-
-            ' Refresh history grids
-            LoadRiwayatBarangMasuk()
-            LoadRiwayatPenerimaanGrid()
-
-            ' Success
-            MessageBox.Show("Penerimaan barang baru berhasil disimpan." & vbCrLf &
-                            "Barang baru telah didaftarkan dan stok diperbarui." & vbCrLf &
-                            "Riwayat penerimaan telah diperbarui.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-            ' Refresh Data Barang grid
-            ApplyDataBarangFilters()
-
-            ' Refresh Dashboard KPIs
-            RefreshDashboard()
-
-            ' Reset form for new entry
-            ClearFormPenerimaan()
-            txtNomorMasuk.Text = GenerateNomorPenerimaan()
-            dtpTanggalMasuk.Value = Date.Today
-
-            ' Reload combo box with updated stock
-            LoadBarangMasukComboBox()
-
-        Catch ex As MySqlException
-            MessageBox.Show("Gagal menyimpan penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        Catch ex As Exception
-            MessageBox.Show("Gagal menyimpan penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
-    End Sub
-
-    Private Sub btnBatalPenerimaan_Click(sender As Object, e As EventArgs)
-        Dim result = MessageBox.Show("Batalkan penerimaan ini? Data yang belum disimpan akan hilang.", "Konfirmasi Batal", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-        If result = DialogResult.Yes Then
-            ClearFormPenerimaan()
-            txtNomorMasuk.Text = GenerateNomorPenerimaan()
-            dtpTanggalMasuk.Value = Date.Today
-        End If
-    End Sub
-
-    ' ========== NEW: RIWAYAT PENERIMAAN GRID ==========
 
     Private Sub ConfigureRiwayatPenerimaanGrid()
         ' Standard desktop table styling for both grids
@@ -3076,8 +1766,6 @@ Public Class formUtamaAdmin
 
     End Sub
 
-#End Region
-
 #Region "Crystal Report Generation"
 
     ' ============================================================
@@ -3088,8 +1776,128 @@ Public Class formUtamaAdmin
     '   - TrenTransaksiChart (Bulan, JumlahTransaksi, Urutan, IsCurrentMonth, IsFutureMonth)
     '   - Summary (ReportTitle, ReportDate, ReportTime, TopProdukPeriod, TrenTransaksiYear)
     ' ============================================================
-    Public Function GenerateDashboardReportRpt() As String
+    Private Function MuatLaporanDashboardJikaPerlu() As Boolean
+        If Not _dashboardPerluDimuat Then Return True
+
+        Dim peringatan As New List(Of String)
+        Dim laporanBaru As ReportDocument = Nothing
+        Dim dataBaru As DataSet = Nothing
+
+        Try
+            If _viewerDashboard Is Nothing Then
+                Throw New InvalidOperationException("CrystalReportViewer belum terpasang di baris kedua panel Dashboard.")
+            End If
+
+            Dim templatePath As String = Path.Combine(Application.StartupPath, "CrystalReportDashboard.rpt")
+            If Not File.Exists(templatePath) Then
+                Throw New FileNotFoundException("Template Dashboard tidak ditemukan di " & templatePath)
+            End If
+
+            dataBaru = BuatDataDashboard(peringatan)
+            laporanBaru = New ReportDocument()
+            laporanBaru.Load(templatePath)
+
+            If laporanBaru.Database.Tables.Count > 0 Then
+                laporanBaru.SetDataSource(dataBaru)
+            End If
+
+            For Each bagian As Section In laporanBaru.ReportDefinition.Sections
+                For Each objek As ReportObject In bagian.ReportObjects
+                    Dim sublaporan As SubreportObject = TryCast(objek, SubreportObject)
+                    If sublaporan Is Nothing Then Continue For
+
+                    ' Trim to handle trailing spaces in template subreport names
+                    Dim srName As String = sublaporan.SubreportName.Trim()
+
+                    Dim namaTabel As String
+                    Select Case srName
+                        Case "KondisiStokSubreport"
+                            namaTabel = "KondisiStokChart"
+                        Case "TopProdukSubreport"
+                            namaTabel = "TopProdukChart"
+                        Case "TrenTransaksiSubreport"
+                            namaTabel = "TrenTransaksiChart"
+                        Case Else
+                            Continue For
+                    End Select
+
+                    Try
+                        Dim srpt = laporanBaru.OpenSubreport(srName)
+                        If srpt IsNot Nothing AndAlso dataBaru.Tables.Contains(namaTabel) Then
+                            ' Clear wrong RecordSelectionFormula from template (filters out all data)
+                            If srName = "TopProdukSubreport" OrElse srName = "TrenTransaksiSubreport" Then
+                                srpt.RecordSelectionFormula = ""
+                            End If
+                            srpt.SetDataSource(dataBaru.Tables(namaTabel))
+                            System.Diagnostics.Debug.WriteLine("Subreport bound: " & srName & " -> " & namaTabel & " (" & dataBaru.Tables(namaTabel).Rows.Count & " rows)")
+                        Else
+                            System.Diagnostics.Debug.WriteLine("Subreport NOT bound: " & srName & " -> " & namaTabel & " (srpt=" & If(srpt Is Nothing, "null", "ok") & ", table exists=" & dataBaru.Tables.Contains(namaTabel) & ")")
+                        End If
+                    Catch ex As Exception
+                        System.Diagnostics.Debug.WriteLine("Subreport BIND ERROR: " & srName & " -> " & ex.Message)
+                    End Try
+                Next
+            Next
+
+            Dim ringkasan As DataRow = dataBaru.Tables("Summary").Rows(0)
+            For Each parameter As ParameterFieldDefinition In laporanBaru.DataDefinition.ParameterFields
+                If Not String.IsNullOrEmpty(parameter.ReportName) Then Continue For
+
+                Dim kolom As String = If(parameter.Name = "PrintTime", "ReportTime", parameter.Name)
+                If ringkasan.Table.Columns.Contains(kolom) Then
+                    laporanBaru.SetParameterValue(parameter.Name, ringkasan(kolom))
+                End If
+            Next
+
+            Dim laporanLama As ReportDocument = _laporanDashboard
+            Dim dataLama As DataSet = _dataLaporanDashboard
+
+            _viewerDashboard.ReportSource = laporanBaru
+            _laporanDashboard = laporanBaru
+            _dataLaporanDashboard = dataBaru
+            laporanBaru = Nothing
+            dataBaru = Nothing
+            LepasLaporanDashboard(laporanLama, dataLama)
+
+            _viewerDashboard.Visible = True
+            _dashboardPerluDimuat = False
+        Catch ex As Exception
+            If _viewerDashboard IsNot Nothing Then _viewerDashboard.Visible = False
+            MessageBox.Show(Me, ex.Message, "Gagal memuat Dashboard",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Return False
+        Finally
+            LepasLaporanDashboard(laporanBaru, dataBaru)
+        End Try
+
+        If peringatan.Count > 0 Then
+            MessageBox.Show(Me, String.Join(Environment.NewLine, peringatan), "Data Dashboard",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End If
+        Return True
+    End Function
+
+    Private Shared Sub LepasLaporanDashboard(laporan As ReportDocument, data As DataSet)
+        Try
+            If laporan IsNot Nothing Then
+                Try
+                    laporan.Close()
+                Finally
+                    laporan.Dispose()
+                End Try
+            End If
+        Catch ex As Exception
+            System.Diagnostics.Debug.WriteLine(ex.ToString())
+        Finally
+            If data IsNot Nothing Then data.Dispose()
+        End Try
+    End Sub
+
+    Private Function BuatDataDashboard(peringatan As List(Of String)) As DataSet
         Dim ds As New DataSet("DashboardDataSet")
+        Dim hariIni As DateTime = Date.Today
+        Dim tahunTren As Integer = hariIni.Year
+        Dim budayaIndonesia = Globalization.CultureInfo.GetCultureInfo("id-ID")
 
         Try
             Using conn As New MySqlConnection(Database.ConnString)
@@ -3134,8 +1942,8 @@ Public Class formUtamaAdmin
                 dtChart2.Columns.Add("JumlahNota", GetType(Integer))
                 dtChart2.Columns.Add("Urutan", GetType(Integer))
 
-                Dim startDate As DateTime = DateTime.Now.AddDays(-_topProdukPeriod).Date
-                Dim endDate As DateTime = DateTime.Now.Date.AddDays(1).AddSeconds(-1)
+                Dim startDate As DateTime = hariIni.AddDays(1 - DashboardTopProdukHari)
+                Dim endDate As DateTime = hariIni.AddDays(1)
                 Dim query2 As String = "
                     SELECT 
                         b.nama_barang,
@@ -3143,11 +1951,10 @@ Public Class formUtamaAdmin
                     FROM DETAIL_TRANSAKSI dt
                     INNER JOIN TRANSAKSI t ON dt.id_transaksi = t.id_transaksi
                     INNER JOIN BARANG b ON dt.id_barang = b.id_barang
-                    WHERE t.tanggal_transaksi >= @startDate AND t.tanggal_transaksi <= @endDate
+                    WHERE t.tanggal_transaksi >= @startDate AND t.tanggal_transaksi < @endDate
                     GROUP BY b.id_barang, b.nama_barang
                     ORDER BY jumlah_nota DESC, b.nama_barang ASC, b.id_barang ASC
                     LIMIT 5"
-                Dim hasPermissionChart2 As Boolean = True
                 Try
                     Using cmd As New MySqlCommand(query2, conn)
                         cmd.Parameters.AddWithValue("@startDate", startDate)
@@ -3160,8 +1967,9 @@ Public Class formUtamaAdmin
                             End While
                         End Using
                     End Using
-                Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
-                    hasPermissionChart2 = False
+                Catch ex As MySqlException When ex.Number = 1044 OrElse ex.Number = 1142 OrElse ex.Number = 1143
+                    peringatan.Add("Top 5 Produk memerlukan akses baca data transaksi dan detail transaksi.")
+                    System.Diagnostics.Debug.WriteLine(ex.ToString())
                 End Try
                 ds.Tables.Add(dtChart2)
 
@@ -3178,33 +1986,34 @@ Public Class formUtamaAdmin
                         MONTH(tanggal_transaksi) AS bulan,
                         COUNT(DISTINCT id_transaksi) AS jumlah_transaksi
                     FROM TRANSAKSI
-                    WHERE YEAR(tanggal_transaksi) = @year
+                    WHERE tanggal_transaksi >= @awalTahun AND tanggal_transaksi < @awalTahunBerikutnya
                     GROUP BY MONTH(tanggal_transaksi)
                     ORDER BY MONTH(tanggal_transaksi)"
-                Dim hasPermissionChart3 As Boolean = True
                 Try
                     Using cmd As New MySqlCommand(query3, conn)
-                        cmd.Parameters.AddWithValue("@year", _trenTransaksiYear)
+                        Dim awalTahun As New DateTime(tahunTren, 1, 1)
+                        cmd.Parameters.AddWithValue("@awalTahun", awalTahun)
+                        cmd.Parameters.AddWithValue("@awalTahunBerikutnya", awalTahun.AddYears(1))
                         Using rd = cmd.ExecuteReader()
                             Dim transaksiByMonth As New Dictionary(Of Integer, Integer)
                             While rd.Read()
                                 transaksiByMonth(Convert.ToInt32(rd("bulan"))) = Convert.ToInt32(rd("jumlah_transaksi"))
                             End While
 
-                            Dim currentMonth = DateTime.Now.Month
-                            Dim currentYear = DateTime.Now.Year
+                            Dim currentMonth = hariIni.Month
                             For m = 1 To 12
                                 Dim count = 0
                                 transaksiByMonth.TryGetValue(m, count)
-                                Dim isCurrent = (_trenTransaksiYear = currentYear AndAlso m = currentMonth)
-                                Dim isFuture = (_trenTransaksiYear = currentYear AndAlso m > currentMonth) OrElse (_trenTransaksiYear > currentYear)
-                                Dim monthName = New DateTime(_trenTransaksiYear, m, 1).ToString("MMM")
+                                Dim isCurrent = (m = currentMonth)
+                                Dim isFuture = (m > currentMonth)
+                                Dim monthName = New DateTime(tahunTren, m, 1).ToString("MMM", budayaIndonesia)
                                 dtChart3.Rows.Add(monthName, count, m, isCurrent, isFuture)
                             Next
                         End Using
                     End Using
-                Catch ex As MySqlException When ex.Number = 1142 OrElse ex.Number = 1044
-                    hasPermissionChart3 = False
+                Catch ex As MySqlException When ex.Number = 1044 OrElse ex.Number = 1142 OrElse ex.Number = 1143
+                    peringatan.Add("Tren Transaksi memerlukan akses baca data transaksi.")
+                    System.Diagnostics.Debug.WriteLine(ex.ToString())
                 End Try
                 ds.Tables.Add(dtChart3)
 
@@ -3216,65 +2025,19 @@ Public Class formUtamaAdmin
                 dtSummary.Columns.Add("TotalItems", GetType(Integer))
                 dtSummary.Columns.Add("TopProdukPeriod", GetType(String))
                 dtSummary.Columns.Add("TrenTransaksiYear", GetType(Integer))
-                Dim periodText = "30 hari terakhir"
-                If _topProdukPeriod = 7 Then periodText = "7 hari terakhir" Else If _topProdukPeriod = 90 Then periodText = "90 hari terakhir"
+                Dim periodText As String = $"{DashboardTopProdukHari} hari terakhir"
                 dtSummary.Rows.Add("DASHBOARD ADMIN",
-                                   Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")),
+                                   hariIni.ToString("dd MMMM yyyy", budayaIndonesia),
                                    DateTime.Now.ToString("HH:mm"),
                                    habisCount + menipisCount + tersediaCount + nonaktifCount,
                                    periodText,
-                                   _trenTransaksiYear)
+                                   tahunTren)
                 ds.Tables.Add(dtSummary)
-
-                ' LOAD TEMPLATE AND SET DATA SOURCE (with subreport binding)
-                Dim rpt As New ReportDocument()
-                Dim rptPath = Path.Combine(Path.GetTempPath(), "DashboardReport.rpt")
-                Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReportDashboard.rpt")
-                If Not File.Exists(templatePath) Then
-                    templatePath = Path.Combine(Application.StartupPath, "CrystalReport2.rpt")
-                End If
-
-                If Not File.Exists(templatePath) Then
-                    rpt.Dispose()
-                    Throw New FileNotFoundException("Template laporan tidak ditemukan: CrystalReportDashboard.rpt atau CrystalReport2.rpt")
-                End If
-
-                rpt.Load(templatePath)
-
-                ' Set main report data source (Summary table)
-                rpt.SetDataSource(ds.Tables("Summary"))
-
-                ' Bind subreports to their respective DataTables
-                BindSubreport(rpt, "KondisiStokSubreport", ds.Tables("KondisiStokChart"))
-                BindSubreport(rpt, "TopProdukSubreport", ds.Tables("TopProdukChart"))
-                BindSubreport(rpt, "TrenTransaksiSubreport", ds.Tables("TrenTransaksiChart"))
-
-                ' Set parameter values for main report
-                Try
-                    rpt.SetParameterValue("ReportTitle", "DASHBOARD ADMIN")
-                    rpt.SetParameterValue("ReportDate", Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")))
-                    rpt.SetParameterValue("PrintTime", DateTime.Now.ToString("HH:mm"))
-                    rpt.SetParameterValue("TotalItems", habisCount + menipisCount + tersediaCount + nonaktifCount)
-                    rpt.SetParameterValue("TopProdukPeriod", periodText)
-                    rpt.SetParameterValue("TrenTransaksiYear", _trenTransaksiYear)
-                Catch
-                    ' Parameters may not exist in template - ignore
-                End Try
-
-                ' Save the populated report
-                rpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.CrystalReport, rptPath)
-                rpt.Close()
-                rpt.Dispose()
-
-                Return rptPath
-
             End Using
-        Catch ex As Exception
-            Try
-                ds.Dispose()
-            Catch
-            End Try
-            Throw New Exception("Gagal membuat laporan dashboard: " & ex.Message)
+            Return ds
+        Catch
+            ds.Dispose()
+            Throw
         End Try
     End Function
 
@@ -3450,6 +2213,21 @@ Public Class formUtamaAdmin
     End Function
 
     Private Sub chartKondisiStok_Click(sender As Object, e As EventArgs)
+        With CrystalDashboard
+            .Dock = DockStyle.Fill
+            .ToolPanelView = CrystalDecisions.Windows.Forms.ToolPanelViewType.None
+            .ShowGroupTreeButton = False
+            .ShowCloseButton = False
+            .ShowParameterPanelButton = False
+            .Zoom(1) ' 1 = page width, 2 = whole page
+        End With
+    End Sub
+
+    Private Sub CrystalDashboard_Load(sender As Object, e As EventArgs) Handles CrystalDashboard.Load
+
+    End Sub
+
+    Private Sub pnlDashboard_Paint(sender As Object, e As PaintEventArgs) Handles pnlDashboard.Paint
 
     End Sub
 
@@ -3482,6 +2260,7 @@ Public Class BarangComboItem
     Public Property Satuan As String
     Public Property Stok As Integer
     Public Property HargaBeliTerakhir As Decimal
+    Public Property HargaJual As Decimal
 
     Public ReadOnly Property DisplayText As String
         Get
