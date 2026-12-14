@@ -97,6 +97,9 @@ Public Class formUtamaAdmin
     Private Sub InitializeDataBarangUI()
         ' Set default active status filter
         UpdateStatusFilterButtons("Semua")
+        txtHargaBeliBarang.ReadOnly = False
+        txtHargaBeliBarang.TabStop = True
+        txtHargaBeliBarang.BackColor = SystemColors.Window
 
         ' Set default stock condition filter
         UpdateStockConditionFilterButtons("Semua")
@@ -146,6 +149,9 @@ Public Class formUtamaAdmin
             kolom.DefaultCellStyle.FormatProvider = KulturBarangMasuk
         Next
 
+        lblKodeBarangMasukForm.Text = "Kode"
+        txtCariBarangMasuk.AutoCompleteSource = AutoCompleteSource.CustomSource
+        txtCariBarangMasuk.AutoCompleteMode = AutoCompleteMode.Suggest
         MuatKategoriBarangMasuk()
         LoadBarangMasukComboBox()
         ResetPenerimaan()
@@ -169,6 +175,19 @@ Public Class formUtamaAdmin
         AddHandler btnSimpanMasuk.Click, AddressOf SimpanPenerimaan
     End Sub
 
+    Private Sub MuatSaranBarangMasuk()
+        Dim saran As New AutoCompleteStringCollection()
+        For Each row As DataRow In _dtDataBarang.Rows
+            If Convert.ToBoolean(row("status_aktif")) Then
+                Dim kode = row("kode").ToString()
+                Dim nama = row("nama").ToString()
+                saran.Add(nama & " [" & kode & "]")
+                saran.Add(kode & " - " & nama)
+            End If
+        Next
+        txtCariBarangMasuk.AutoCompleteCustomSource = saran
+    End Sub
+
     Private Sub LoadBarangMasukComboBox()
         If _itemMasukDiubah IsNot Nothing AndAlso CInt(_itemMasukDiubah("BarangId")) > 0 Then Return
 
@@ -176,12 +195,16 @@ Public Class formUtamaAdmin
         Dim cari = txtCariBarangMasuk.Text.Trim()
         Dim barangAktif As New List(Of BarangComboItem)
         Dim namaNonaktif As String = ""
+        Dim indeksTepat As Integer = -1
 
         If _dtDataBarang IsNot Nothing Then
             For Each row As DataRow In _dtDataBarang.Rows
                 Dim kode = row("kode").ToString()
                 Dim nama = row("nama").ToString()
-                If kode.IndexOf(cari, StringComparison.OrdinalIgnoreCase) < 0 AndAlso
+                Dim tepat = String.Equals(cari, nama & " [" & kode & "]", StringComparison.OrdinalIgnoreCase) OrElse
+                            String.Equals(cari, kode & " - " & nama, StringComparison.OrdinalIgnoreCase) OrElse
+                            String.Equals(cari, kode, StringComparison.OrdinalIgnoreCase)
+                If Not tepat AndAlso kode.IndexOf(cari, StringComparison.OrdinalIgnoreCase) < 0 AndAlso
                    nama.IndexOf(cari, StringComparison.OrdinalIgnoreCase) < 0 Then Continue For
 
                 If Not Convert.ToBoolean(row("status_aktif")) Then
@@ -189,6 +212,7 @@ Public Class formUtamaAdmin
                     Continue For
                 End If
 
+                If tepat Then indeksTepat = barangAktif.Count
                 barangAktif.Add(New BarangComboItem With {
                     .IdBarang = Convert.ToInt32(row("id_barang")),
                     .Kode = kode,
@@ -206,13 +230,16 @@ Public Class formUtamaAdmin
             cmbBarangMasuk.DisplayMember = NameOf(BarangComboItem.DisplayText)
             cmbBarangMasuk.Items.Clear()
             cmbBarangMasuk.Items.AddRange(barangAktif.ToArray())
-            If pilihan IsNot Nothing Then
+            If indeksTepat >= 0 Then
+                cmbBarangMasuk.SelectedIndex = indeksTepat
+            ElseIf pilihan IsNot Nothing Then
                 cmbBarangMasuk.SelectedIndex = barangAktif.FindIndex(Function(item) item.IdBarang = pilihan.IdBarang)
             End If
         Finally
             cmbBarangMasuk.EndUpdate()
         End Try
 
+        PilihBarangMasuk(Nothing, EventArgs.Empty)
         If cari.Length > 0 AndAlso barangAktif.Count = 0 Then
             lblInfoBarangDiterima.Text = If(namaNonaktif.Length > 0,
                                           "Barang nonaktif. Aktifkan di Data Barang untuk menerima stok.",
@@ -300,12 +327,12 @@ Public Class formUtamaAdmin
         Return prefiks & (nomorTerakhir + 1).ToString("000", Globalization.CultureInfo.InvariantCulture)
     End Function
 
-    Private Function BacaHargaBarangMasuk(teks As String, ByRef harga As Decimal) As Boolean
+    Private Function BacaHargaBarangMasuk(teks As String, ByRef harga As Decimal, Optional izinkanNol As Boolean = False) As Boolean
         Dim nilai = teks.Trim()
         If Not System.Text.RegularExpressions.Regex.IsMatch(nilai, "^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)(?:,[0-9]{1,2})?$") Then
             Return False
         End If
-        Return Decimal.TryParse(nilai, Globalization.NumberStyles.Number, KulturBarangMasuk, harga) AndAlso harga > 0D
+        Return Decimal.TryParse(nilai, Globalization.NumberStyles.Number, KulturBarangMasuk, harga) AndAlso (izinkanNol OrElse harga > 0D)
     End Function
 
     Private Sub PerbaruiSubtotalBarangMasuk(sender As Object, e As EventArgs)
@@ -399,7 +426,6 @@ Public Class formUtamaAdmin
         item("Jumlah") = jumlah
         item("HargaBeli") = hargaBeli
         item("HargaJual") = hargaJual
-        If _dtDraftPenerimaan.Rows.Count = 0 Then txtNomorMasuk.Text = "Otomatis saat disimpan"
         If _itemMasukDiubah Is Nothing Then _dtDraftPenerimaan.Rows.Add(item)
         AkhiriUbahItemMasuk()
         ResetIsianBarangMasuk(barangBaru)
@@ -543,8 +569,11 @@ Public Class formUtamaAdmin
         ResetIsianBarangMasuk(False)
         ResetIsianBarangMasuk(True)
         tabBarangMasuk.SelectedTab = tabTerdaftar
-        dtpTanggalMasuk.Value = Date.Today
-        txtNomorMasuk.Text = "Otomatis saat disimpan"
+        If dtpTanggalMasuk.Value.Date <> Date.Today Then
+            dtpTanggalMasuk.Value = Date.Today
+        ElseIf pnlBarangMasuk.Visible Then
+            TampilkanNomorPenerimaan()
+        End If
         txtPetugasMasuk.Text = Database.SesiNamaPengguna
         TampilkanDaftarBarangMasuk()
     End Sub
@@ -557,7 +586,27 @@ Public Class formUtamaAdmin
     End Sub
 
     Private Sub TanggalBarangMasukBerubah(sender As Object, e As EventArgs)
-        txtNomorMasuk.Text = "Otomatis saat disimpan"
+        If pnlBarangMasuk.Visible Then TampilkanNomorPenerimaan()
+    End Sub
+
+    Private Sub TampilkanNomorPenerimaan()
+        txtNomorMasuk.Clear()
+        Try
+            Dim prefiks = "BM-" & dtpTanggalMasuk.Value.ToString("yyyyMMdd", Globalization.CultureInfo.InvariantCulture) & "-"
+            Using koneksi As New MySqlConnection(Database.ConnString)
+                koneksi.Open()
+                Using cmd As New MySqlCommand("
+                    SELECT COALESCE(MAX(CAST(SUBSTRING_INDEX(no_penerimaan, '-', -1) AS UNSIGNED)), 0)
+                    FROM BARANG_MASUK WHERE no_penerimaan LIKE @prefiks", koneksi)
+                    cmd.Parameters.AddWithValue("@prefiks", prefiks & "%")
+                    Dim urutan = Convert.ToInt64(cmd.ExecuteScalar()) + 1
+                    txtNomorMasuk.Text = prefiks & urutan.ToString("000", Globalization.CultureInfo.InvariantCulture)
+                End Using
+            End Using
+        Catch ex As MySqlException
+            MessageBox.Show(Me, "Nomor penerimaan belum bisa dimuat. " & ex.Message,
+                            "Penerimaan Stok", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
     End Sub
 
     Private Sub SimpanPenerimaan(sender As Object, e As EventArgs)
@@ -566,13 +615,20 @@ Public Class formUtamaAdmin
         _sedangSimpanPenerimaan = True
         AturAksiBarangMasuk()
         Try
-            Dim konfirmasi = $"Simpan {_dtDraftPenerimaan.Rows.Count} jenis barang dengan total {lblNominalBarangMasuk.Text}?"
+            If txtNomorMasuk.TextLength = 0 Then TampilkanNomorPenerimaan()
+            Dim noPenerimaan = txtNomorMasuk.Text
+            If noPenerimaan.Length = 0 Then Return
+            Dim konfirmasi = $"Simpan penerimaan {noPenerimaan} berisi {_dtDraftPenerimaan.Rows.Count} jenis barang dengan total {lblNominalBarangMasuk.Text}?"
             If MessageBox.Show(Me, konfirmasi, "Simpan Penerimaan",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) <> DialogResult.Yes Then Return
 
-            Dim noPenerimaan As String
             Try
-                noPenerimaan = SimpanDraftBarangMasuk(dtpTanggalMasuk.Value.Date.Add(Date.Now.TimeOfDay))
+                If Not SimpanDraftBarangMasuk(dtpTanggalMasuk.Value.Date.Add(Date.Now.TimeOfDay), noPenerimaan) Then
+                    TampilkanNomorPenerimaan()
+                    MessageBox.Show(Me, "Nomor sebelumnya sudah terpakai. Daftar barang masih tersedia. Periksa nomor lalu klik Simpan lagi.",
+                                    "Penerimaan Stok", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Return
+                End If
             Catch ex As MySqlException When ex.Number = 1062
                 LoadDataBarang()
                 MessageBox.Show(Me, "Kode barang baru sudah digunakan. Pilih item tersebut, klik Ubah untuk mengambil kode baru, lalu coba lagi.",
@@ -586,7 +642,6 @@ Public Class formUtamaAdmin
 
             Try
                 ResetPenerimaan()
-                txtNomorMasuk.Text = noPenerimaan
                 LoadDataBarang()
                 PopulateCategoryComboBoxes()
                 ApplyDataBarangFilters()
@@ -606,7 +661,7 @@ Public Class formUtamaAdmin
         End Try
     End Sub
 
-    Private Function SimpanDraftBarangMasuk(tanggal As DateTime) As String
+    Private Function SimpanDraftBarangMasuk(tanggal As DateTime, noPenerimaan As String) As Boolean
         Using koneksi As New MySqlConnection(Database.ConnString)
             koneksi.Open()
             Using transaksi = koneksi.BeginTransaction(IsolationLevel.ReadCommitted)
@@ -619,40 +674,27 @@ Public Class formUtamaAdmin
                 End If
                 If pengguna <= 0 Then Throw New InvalidOperationException("Sesi admin tidak tersedia. Masuk kembali.")
 
-                Dim noPenerimaan As String = ""
-                Dim penerimaanId As Long = 0
-                Dim prefiks = "BM-" & tanggal.ToString("yyyyMMdd", Globalization.CultureInfo.InvariantCulture) & "-"
-                For percobaan As Integer = 1 To 3
+                Dim penerimaanId As Long
+                Try
                     Using cmd As New MySqlCommand("
-                        SELECT COALESCE(MAX(CAST(SUBSTRING_INDEX(no_penerimaan, '-', -1) AS UNSIGNED)), 0)
-                        FROM BARANG_MASUK WHERE no_penerimaan LIKE @prefiks", koneksi, transaksi)
-                        cmd.Parameters.AddWithValue("@prefiks", prefiks & "%")
-                        Dim urutan = Convert.ToInt64(cmd.ExecuteScalar()) + 1
-                        noPenerimaan = prefiks & urutan.ToString("000", Globalization.CultureInfo.InvariantCulture)
+                        INSERT INTO BARANG_MASUK (no_penerimaan, tanggal_masuk, id_pengguna)
+                        VALUES (@nomor, @tanggal, @pengguna)", koneksi, transaksi)
+                        cmd.Parameters.AddWithValue("@nomor", noPenerimaan)
+                        cmd.Parameters.AddWithValue("@tanggal", tanggal)
+                        cmd.Parameters.AddWithValue("@pengguna", pengguna)
+                        cmd.ExecuteNonQuery()
+                        penerimaanId = cmd.LastInsertedId
                     End Using
-                    Try
-                        Using cmd As New MySqlCommand("
-                            INSERT INTO BARANG_MASUK (no_penerimaan, tanggal_masuk, id_pengguna)
-                            VALUES (@nomor, @tanggal, @pengguna)", koneksi, transaksi)
-                            cmd.Parameters.AddWithValue("@nomor", noPenerimaan)
-                            cmd.Parameters.AddWithValue("@tanggal", tanggal)
-                            cmd.Parameters.AddWithValue("@pengguna", pengguna)
-                            cmd.ExecuteNonQuery()
-                            penerimaanId = cmd.LastInsertedId
-                        End Using
-                        Exit For
-                    Catch ex As MySqlException When ex.Number = 1062
-                        If percobaan = 3 Then
-                            Throw New InvalidOperationException("Nomor penerimaan sedang dipakai. Coba simpan lagi.", ex)
-                        End If
-                    End Try
-                Next
+                Catch ex As MySqlException When ex.Number = 1062
+                    transaksi.Rollback()
+                    Return False
+                End Try
 
                 For Each item As DataRow In _dtDraftPenerimaan.Rows
                     SimpanDetailBarangMasuk(koneksi, transaksi, penerimaanId, item)
                 Next
                 transaksi.Commit()
-                Return noPenerimaan
+                Return True
             End Using
         End Using
     End Function
@@ -804,6 +846,9 @@ Public Class formUtamaAdmin
         colBarangHargaBeliTerakhir.DefaultCellStyle.NullValue = "—"
         colBarangHargaBeliTerakhir.FillWeight = 13
         colBarangHargaBeliTerakhir.MinimumWidth = 100
+        colBarangHargaBeli.DataPropertyName = "harga_beli_terakhir"
+        colBarangHargaBeli.DefaultCellStyle.Format = "#,##0.##"
+        colBarangHargaBeli.DefaultCellStyle.FormatProvider = KulturBarangMasuk
 
         colBarangHargaJual.DataPropertyName = "harga_jual"
         colBarangHargaJual.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
@@ -891,6 +936,7 @@ Public Class formUtamaAdmin
             _dtDataBarang = New DataTable()
             BindDataBarangGrid()
         End Try
+        MuatSaranBarangMasuk()
     End Sub
 
     ' Bind DataTable to DataGridView with filtering support
@@ -1156,7 +1202,7 @@ Public Class formUtamaAdmin
         cmbKategoriBarang.Text = row("kategori").ToString()
         txtSatuanBarang.Text = row("satuan").ToString()
         txtStokBarang.Text = Convert.ToInt32(row("stok")).ToString("N0")
-        txtHargaBeliBarang.Text = Convert.ToDecimal(row("harga_beli_terakhir")).ToString("N0")
+        txtHargaBeliBarang.Text = If(row.IsNull("harga_beli_terakhir"), "", Convert.ToDecimal(row("harga_beli_terakhir")).ToString("#,##0.##", KulturBarangMasuk))
         txtHargaJualBarang.Text = Convert.ToDecimal(row("harga_jual")).ToString("N0")
         cmbStatusBarang.SelectedIndex = If(row("status").ToString() = "Aktif", 0, 1)
 
@@ -1243,10 +1289,9 @@ Public Class formUtamaAdmin
             Return
         End If
 
-        ' Validate harga beli (read-only info, but parse if present)
         Dim hargaBeli As Decimal = 0
         If Not String.IsNullOrWhiteSpace(txtHargaBeliBarang.Text) Then
-            If Not Decimal.TryParse(txtHargaBeliBarang.Text.Replace(".", "").Replace(",", ""), hargaBeli) OrElse hargaBeli < 0 Then
+            If Not BacaHargaBarangMasuk(txtHargaBeliBarang.Text, hargaBeli, izinkanNol:=True) Then
                 MessageBox.Show("Harga beli harus berupa angka valid.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 txtHargaBeliBarang.Focus()
                 Return
@@ -1433,6 +1478,7 @@ Public Class formUtamaAdmin
     ) Handles btnBarangMasuk.Click
 
         TampilkanPanel(pnlBarangMasuk, btnBarangMasuk, "Penerimaan Stok")
+        If _dtDraftPenerimaan.Rows.Count = 0 OrElse txtNomorMasuk.TextLength = 0 Then TampilkanNomorPenerimaan()
     End Sub
 
     Private Sub btnRiwayatPenerimaan_Click(
