@@ -649,7 +649,7 @@ Partial Class formUtamaAdmin
         Me.lblJudulRiwayatPenerimaan.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblJudulRiwayatPenerimaan.Location = New System.Drawing.Point(0, 0)
         Me.lblJudulRiwayatPenerimaan.Name = "lblJudulRiwayatPenerimaan"
-        Me.lblJudulRiwayatPenerimaan.Size = New System.Drawing.Size(251, 29)
+        Me.lblJudulRiwayatPenerimaan.Size = New System.Drawing.Size(208, 25)
         Me.lblJudulRiwayatPenerimaan.TabIndex = 0
         Me.lblJudulRiwayatPenerimaan.Text = "Riwayat Penerimaan"
         '
@@ -660,7 +660,7 @@ Partial Class formUtamaAdmin
         Me.lblDeskripsiRiwayatPenerimaan.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblDeskripsiRiwayatPenerimaan.Location = New System.Drawing.Point(0, 30)
         Me.lblDeskripsiRiwayatPenerimaan.Name = "lblDeskripsiRiwayatPenerimaan"
-        Me.lblDeskripsiRiwayatPenerimaan.Size = New System.Drawing.Size(483, 22)
+        Me.lblDeskripsiRiwayatPenerimaan.Size = New System.Drawing.Size(394, 18)
         Me.lblDeskripsiRiwayatPenerimaan.TabIndex = 1
         Me.lblDeskripsiRiwayatPenerimaan.Text = "Daftar riwayat penerimaan stok barang yang telah disimpan"
         '
@@ -710,7 +710,7 @@ Partial Class formUtamaAdmin
         Me.lblCariNomor.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblCariNomor.Location = New System.Drawing.Point(3, 0)
         Me.lblCariNomor.Name = "lblCariNomor"
-        Me.lblCariNomor.Size = New System.Drawing.Size(106, 34)
+        Me.lblCariNomor.Size = New System.Drawing.Size(87, 34)
         Me.lblCariNomor.TabIndex = 0
         Me.lblCariNomor.Text = "No. Penerimaan"
         '
@@ -720,7 +720,7 @@ Partial Class formUtamaAdmin
         Me.txtCariNomor.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!)
         Me.txtCariNomor.Location = New System.Drawing.Point(123, 3)
         Me.txtCariNomor.Name = "txtCariNomor"
-        Me.txtCariNomor.Size = New System.Drawing.Size(194, 28)
+        Me.txtCariNomor.Size = New System.Drawing.Size(194, 24)
         Me.txtCariNomor.TabIndex = 1
         '
         'lblDariTanggal
@@ -729,9 +729,9 @@ Partial Class formUtamaAdmin
         Me.lblDariTanggal.AutoSize = True
         Me.lblDariTanggal.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!)
         Me.lblDariTanggal.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.lblDariTanggal.Location = New System.Drawing.Point(323, 0)
+        Me.lblDariTanggal.Location = New System.Drawing.Point(323, 8)
         Me.lblDariTanggal.Name = "lblDariTanggal"
-        Me.lblDariTanggal.Size = New System.Drawing.Size(76, 34)
+        Me.lblDariTanggal.Size = New System.Drawing.Size(91, 18)
         Me.lblDariTanggal.TabIndex = 2
         Me.lblDariTanggal.Text = "Dari Tanggal"
         '
@@ -743,7 +743,7 @@ Partial Class formUtamaAdmin
         Me.dtpDariTanggal.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpDariTanggal.Location = New System.Drawing.Point(423, 3)
         Me.dtpDariTanggal.Name = "dtpDariTanggal"
-        Me.dtpDariTanggal.Size = New System.Drawing.Size(174, 28)
+        Me.dtpDariTanggal.Size = New System.Drawing.Size(174, 24)
         Me.dtpDariTanggal.TabIndex = 3
         '
         'lblSampaiTanggal
@@ -754,7 +754,7 @@ Partial Class formUtamaAdmin
         Me.lblSampaiTanggal.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblSampaiTanggal.Location = New System.Drawing.Point(603, 0)
         Me.lblSampaiTanggal.Name = "lblSampaiTanggal"
-        Me.lblSampaiTanggal.Size = New System.Drawing.Size(76, 34)
+        Me.lblSampaiTanggal.Size = New System.Drawing.Size(62, 34)
         Me.lblSampaiTanggal.TabIndex = 4
         Me.lblSampaiTanggal.Text = "Sampai Tanggal"
         '
@@ -766,7 +766,7 @@ Partial Class formUtamaAdmin
         Me.dtpSampaiTanggal.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpSampaiTanggal.Location = New System.Drawing.Point(703, 3)
         Me.dtpSampaiTanggal.Name = "dtpSampaiTanggal"
-        Me.dtpSampaiTanggal.Size = New System.Drawing.Size(174, 28)
+        Me.dtpSampaiTanggal.Size = New System.Drawing.Size(174, 24)
         Me.dtpSampaiTanggal.TabIndex = 5
         '
         'btnTerapkanFilter
@@ -983,7 +983,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailTanggalValue.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblDetailTanggalValue.Location = New System.Drawing.Point(566, 32)
         Me.lblDetailTanggalValue.Name = "lblDetailTanggalValue"
-        Me.lblDetailTanggalValue.Size = New System.Drawing.Size(116, 22)
+        Me.lblDetailTanggalValue.Size = New System.Drawing.Size(93, 18)
         Me.lblDetailTanggalValue.TabIndex = 4
         Me.lblDetailTanggalValue.Text = "— Pilih data —"
         '
@@ -994,7 +994,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailTanggal.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblDetailTanggal.Location = New System.Drawing.Point(400, 32)
         Me.lblDetailTanggal.Name = "lblDetailTanggal"
-        Me.lblDetailTanggal.Size = New System.Drawing.Size(182, 22)
+        Me.lblDetailTanggal.Size = New System.Drawing.Size(147, 18)
         Me.lblDetailTanggal.TabIndex = 3
         Me.lblDetailTanggal.Text = "Tanggal Penerimaan:"
         '
@@ -1005,7 +1005,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailNomorValue.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblDetailNomorValue.Location = New System.Drawing.Point(160, 32)
         Me.lblDetailNomorValue.Name = "lblDetailNomorValue"
-        Me.lblDetailNomorValue.Size = New System.Drawing.Size(116, 22)
+        Me.lblDetailNomorValue.Size = New System.Drawing.Size(93, 18)
         Me.lblDetailNomorValue.TabIndex = 2
         Me.lblDetailNomorValue.Text = "— Pilih data —"
         '
@@ -1016,7 +1016,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailNomor.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblDetailNomor.Location = New System.Drawing.Point(4, 32)
         Me.lblDetailNomor.Name = "lblDetailNomor"
-        Me.lblDetailNomor.Size = New System.Drawing.Size(169, 22)
+        Me.lblDetailNomor.Size = New System.Drawing.Size(142, 18)
         Me.lblDetailNomor.TabIndex = 1
         Me.lblDetailNomor.Text = "Nomor Penerimaan:"
         '
@@ -1027,7 +1027,7 @@ Partial Class formUtamaAdmin
         Me.lblDetailJudul.ForeColor = System.Drawing.SystemColors.ControlText
         Me.lblDetailJudul.Location = New System.Drawing.Point(4, 6)
         Me.lblDetailJudul.Name = "lblDetailJudul"
-        Me.lblDetailJudul.Size = New System.Drawing.Size(189, 22)
+        Me.lblDetailJudul.Size = New System.Drawing.Size(158, 18)
         Me.lblDetailJudul.TabIndex = 0
         Me.lblDetailJudul.Text = "Rincian Penerimaan"
         '
@@ -1167,12 +1167,12 @@ Partial Class formUtamaAdmin
         Me.tlpInformasiMasuk.Controls.Add(Me.lblPetugasMasuk, 2, 0)
         Me.tlpInformasiMasuk.Controls.Add(Me.txtPetugasMasuk, 2, 1)
         Me.tlpInformasiMasuk.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.tlpInformasiMasuk.Location = New System.Drawing.Point(12, 30)
+        Me.tlpInformasiMasuk.Location = New System.Drawing.Point(12, 26)
         Me.tlpInformasiMasuk.Name = "tlpInformasiMasuk"
         Me.tlpInformasiMasuk.RowCount = 2
         Me.tlpInformasiMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24.0!))
         Me.tlpInformasiMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.tlpInformasiMasuk.Size = New System.Drawing.Size(1028, 58)
+        Me.tlpInformasiMasuk.Size = New System.Drawing.Size(1028, 62)
         Me.tlpInformasiMasuk.TabIndex = 0
         '
         'lblNomorMasuk
@@ -1194,7 +1194,7 @@ Partial Class formUtamaAdmin
         Me.txtNomorMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtNomorMasuk.Name = "txtNomorMasuk"
         Me.txtNomorMasuk.ReadOnly = True
-        Me.txtNomorMasuk.Size = New System.Drawing.Size(327, 34)
+        Me.txtNomorMasuk.Size = New System.Drawing.Size(327, 30)
         Me.txtNomorMasuk.TabIndex = 1
         Me.txtNomorMasuk.TabStop = False
         '
@@ -1216,7 +1216,7 @@ Partial Class formUtamaAdmin
         Me.dtpTanggalMasuk.Location = New System.Drawing.Point(345, 27)
         Me.dtpTanggalMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.dtpTanggalMasuk.Name = "dtpTanggalMasuk"
-        Me.dtpTanggalMasuk.Size = New System.Drawing.Size(327, 34)
+        Me.dtpTanggalMasuk.Size = New System.Drawing.Size(327, 30)
         Me.dtpTanggalMasuk.TabIndex = 0
         '
         'lblPetugasMasuk
@@ -1238,7 +1238,7 @@ Partial Class formUtamaAdmin
         Me.txtPetugasMasuk.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtPetugasMasuk.Name = "txtPetugasMasuk"
         Me.txtPetugasMasuk.ReadOnly = True
-        Me.txtPetugasMasuk.Size = New System.Drawing.Size(329, 34)
+        Me.txtPetugasMasuk.Size = New System.Drawing.Size(329, 30)
         Me.txtPetugasMasuk.TabIndex = 4
         Me.txtPetugasMasuk.TabStop = False
         '
@@ -1260,10 +1260,10 @@ Partial Class formUtamaAdmin
         Me.tabTerdaftar.BackColor = System.Drawing.SystemColors.Control
         Me.tabTerdaftar.Controls.Add(Me.grpTambahBarangMasuk)
         Me.tabTerdaftar.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.tabTerdaftar.Location = New System.Drawing.Point(4, 29)
+        Me.tabTerdaftar.Location = New System.Drawing.Point(4, 26)
         Me.tabTerdaftar.Name = "tabTerdaftar"
         Me.tabTerdaftar.Padding = New System.Windows.Forms.Padding(6, 2, 6, 4)
-        Me.tabTerdaftar.Size = New System.Drawing.Size(1044, 175)
+        Me.tabTerdaftar.Size = New System.Drawing.Size(1044, 178)
         Me.tabTerdaftar.TabIndex = 0
         Me.tabTerdaftar.Text = "Barang Terdaftar"
         '
@@ -1276,7 +1276,7 @@ Partial Class formUtamaAdmin
         Me.grpTambahBarangMasuk.Location = New System.Drawing.Point(6, 2)
         Me.grpTambahBarangMasuk.Name = "grpTambahBarangMasuk"
         Me.grpTambahBarangMasuk.Padding = New System.Windows.Forms.Padding(6, 3, 6, 3)
-        Me.grpTambahBarangMasuk.Size = New System.Drawing.Size(1032, 169)
+        Me.grpTambahBarangMasuk.Size = New System.Drawing.Size(1032, 172)
         Me.grpTambahBarangMasuk.TabIndex = 0
         Me.grpTambahBarangMasuk.TabStop = False
         '
@@ -1303,7 +1303,7 @@ Partial Class formUtamaAdmin
         Me.tlpTambahBarangMasuk.Controls.Add(Me.txtHargaJualTerdaftar, 2, 4)
         Me.tlpTambahBarangMasuk.Controls.Add(Me.lblSubtotalTerdaftarValue, 3, 4)
         Me.tlpTambahBarangMasuk.Dock = System.Windows.Forms.DockStyle.Top
-        Me.tlpTambahBarangMasuk.Location = New System.Drawing.Point(6, 22)
+        Me.tlpTambahBarangMasuk.Location = New System.Drawing.Point(6, 19)
         Me.tlpTambahBarangMasuk.Name = "tlpTambahBarangMasuk"
         Me.tlpTambahBarangMasuk.RowCount = 5
         Me.tlpTambahBarangMasuk.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
@@ -1355,7 +1355,7 @@ Partial Class formUtamaAdmin
         Me.txtCariBarangMasuk.Location = New System.Drawing.Point(4, 24)
         Me.txtCariBarangMasuk.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtCariBarangMasuk.Name = "txtCariBarangMasuk"
-        Me.txtCariBarangMasuk.Size = New System.Drawing.Size(217, 26)
+        Me.txtCariBarangMasuk.Size = New System.Drawing.Size(217, 23)
         Me.txtCariBarangMasuk.TabIndex = 0
         '
         'cmbBarangMasuk
@@ -1369,7 +1369,7 @@ Partial Class formUtamaAdmin
         Me.cmbBarangMasuk.Location = New System.Drawing.Point(228, 24)
         Me.cmbBarangMasuk.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.cmbBarangMasuk.Name = "cmbBarangMasuk"
-        Me.cmbBarangMasuk.Size = New System.Drawing.Size(788, 28)
+        Me.cmbBarangMasuk.Size = New System.Drawing.Size(788, 25)
         Me.cmbBarangMasuk.TabIndex = 1
         '
         'lblInfoBarangDiterima
@@ -1458,7 +1458,7 @@ Partial Class formUtamaAdmin
         Me.nudJumlahMasuk.Maximum = New Decimal(New Integer() {1000000, 0, 0, 0})
         Me.nudJumlahMasuk.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.nudJumlahMasuk.Name = "nudJumlahMasuk"
-        Me.nudJumlahMasuk.Size = New System.Drawing.Size(217, 26)
+        Me.nudJumlahMasuk.Size = New System.Drawing.Size(217, 23)
         Me.nudJumlahMasuk.TabIndex = 2
         Me.nudJumlahMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.nudJumlahMasuk.ThousandsSeparator = True
@@ -1474,7 +1474,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliMasuk.Location = New System.Drawing.Point(228, 93)
         Me.txtHargaBeliMasuk.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtHargaBeliMasuk.Name = "txtHargaBeliMasuk"
-        Me.txtHargaBeliMasuk.Size = New System.Drawing.Size(318, 26)
+        Me.txtHargaBeliMasuk.Size = New System.Drawing.Size(318, 23)
         Me.txtHargaBeliMasuk.TabIndex = 3
         Me.txtHargaBeliMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -1488,7 +1488,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaJualTerdaftar.Location = New System.Drawing.Point(553, 93)
         Me.txtHargaJualTerdaftar.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtHargaJualTerdaftar.Name = "txtHargaJualTerdaftar"
-        Me.txtHargaJualTerdaftar.Size = New System.Drawing.Size(237, 26)
+        Me.txtHargaJualTerdaftar.Size = New System.Drawing.Size(237, 23)
         Me.txtHargaJualTerdaftar.TabIndex = 4
         Me.txtHargaJualTerdaftar.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -1513,7 +1513,7 @@ Partial Class formUtamaAdmin
         Me.flpAksiTerdaftar.Controls.Add(Me.btnBatalUbahTerdaftar)
         Me.flpAksiTerdaftar.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.flpAksiTerdaftar.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft
-        Me.flpAksiTerdaftar.Location = New System.Drawing.Point(6, 134)
+        Me.flpAksiTerdaftar.Location = New System.Drawing.Point(6, 137)
         Me.flpAksiTerdaftar.Name = "flpAksiTerdaftar"
         Me.flpAksiTerdaftar.Size = New System.Drawing.Size(1020, 32)
         Me.flpAksiTerdaftar.TabIndex = 1
@@ -1545,10 +1545,10 @@ Partial Class formUtamaAdmin
         Me.tabBaru.BackColor = System.Drawing.SystemColors.Control
         Me.tabBaru.Controls.Add(Me.grpFormPenerimaan)
         Me.tabBaru.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.tabBaru.Location = New System.Drawing.Point(4, 29)
+        Me.tabBaru.Location = New System.Drawing.Point(4, 26)
         Me.tabBaru.Name = "tabBaru"
         Me.tabBaru.Padding = New System.Windows.Forms.Padding(6, 2, 6, 4)
-        Me.tabBaru.Size = New System.Drawing.Size(1044, 175)
+        Me.tabBaru.Size = New System.Drawing.Size(1044, 178)
         Me.tabBaru.TabIndex = 1
         Me.tabBaru.Text = "Barang Baru"
         '
@@ -1561,7 +1561,7 @@ Partial Class formUtamaAdmin
         Me.grpFormPenerimaan.Location = New System.Drawing.Point(6, 2)
         Me.grpFormPenerimaan.Name = "grpFormPenerimaan"
         Me.grpFormPenerimaan.Padding = New System.Windows.Forms.Padding(6, 3, 6, 3)
-        Me.grpFormPenerimaan.Size = New System.Drawing.Size(1032, 169)
+        Me.grpFormPenerimaan.Size = New System.Drawing.Size(1032, 172)
         Me.grpFormPenerimaan.TabIndex = 0
         Me.grpFormPenerimaan.TabStop = False
         '
@@ -1591,7 +1591,7 @@ Partial Class formUtamaAdmin
         Me.tlpFormPenerimaan.Controls.Add(Me.txtHargaJualMasukForm, 2, 3)
         Me.tlpFormPenerimaan.Controls.Add(Me.lblTotalHargaBeliValue, 3, 3)
         Me.tlpFormPenerimaan.Dock = System.Windows.Forms.DockStyle.Top
-        Me.tlpFormPenerimaan.Location = New System.Drawing.Point(6, 22)
+        Me.tlpFormPenerimaan.Location = New System.Drawing.Point(6, 19)
         Me.tlpFormPenerimaan.Name = "tlpFormPenerimaan"
         Me.tlpFormPenerimaan.RowCount = 4
         Me.tlpFormPenerimaan.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
@@ -1672,7 +1672,7 @@ Partial Class formUtamaAdmin
         Me.cmbKategoriMasuk.Location = New System.Drawing.Point(4, 24)
         Me.cmbKategoriMasuk.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.cmbKategoriMasuk.Name = "cmbKategoriMasuk"
-        Me.cmbKategoriMasuk.Size = New System.Drawing.Size(217, 28)
+        Me.cmbKategoriMasuk.Size = New System.Drawing.Size(217, 25)
         Me.cmbKategoriMasuk.TabIndex = 0
         '
         'txtKodeBarangMasukForm
@@ -1686,7 +1686,7 @@ Partial Class formUtamaAdmin
         Me.txtKodeBarangMasukForm.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtKodeBarangMasukForm.Name = "txtKodeBarangMasukForm"
         Me.txtKodeBarangMasukForm.ReadOnly = True
-        Me.txtKodeBarangMasukForm.Size = New System.Drawing.Size(217, 26)
+        Me.txtKodeBarangMasukForm.Size = New System.Drawing.Size(217, 23)
         Me.txtKodeBarangMasukForm.TabIndex = 1
         Me.txtKodeBarangMasukForm.TabStop = False
         '
@@ -1700,7 +1700,7 @@ Partial Class formUtamaAdmin
         Me.txtNamaBarangMasukForm.Location = New System.Drawing.Point(452, 24)
         Me.txtNamaBarangMasukForm.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtNamaBarangMasukForm.Name = "txtNamaBarangMasukForm"
-        Me.txtNamaBarangMasukForm.Size = New System.Drawing.Size(339, 26)
+        Me.txtNamaBarangMasukForm.Size = New System.Drawing.Size(339, 23)
         Me.txtNamaBarangMasukForm.TabIndex = 2
         '
         'txtSatuanMasukForm
@@ -1713,7 +1713,7 @@ Partial Class formUtamaAdmin
         Me.txtSatuanMasukForm.Location = New System.Drawing.Point(798, 24)
         Me.txtSatuanMasukForm.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtSatuanMasukForm.Name = "txtSatuanMasukForm"
-        Me.txtSatuanMasukForm.Size = New System.Drawing.Size(218, 26)
+        Me.txtSatuanMasukForm.Size = New System.Drawing.Size(218, 23)
         Me.txtSatuanMasukForm.TabIndex = 3
         '
         'lblJumlahDiterimaForm
@@ -1788,7 +1788,7 @@ Partial Class formUtamaAdmin
         Me.nudJumlahDiterimaForm.Maximum = New Decimal(New Integer() {1000000, 0, 0, 0})
         Me.nudJumlahDiterimaForm.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.nudJumlahDiterimaForm.Name = "nudJumlahDiterimaForm"
-        Me.nudJumlahDiterimaForm.Size = New System.Drawing.Size(217, 26)
+        Me.nudJumlahDiterimaForm.Size = New System.Drawing.Size(217, 23)
         Me.nudJumlahDiterimaForm.TabIndex = 4
         Me.nudJumlahDiterimaForm.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.nudJumlahDiterimaForm.ThousandsSeparator = True
@@ -1804,7 +1804,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliMasukForm.Location = New System.Drawing.Point(228, 72)
         Me.txtHargaBeliMasukForm.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtHargaBeliMasukForm.Name = "txtHargaBeliMasukForm"
-        Me.txtHargaBeliMasukForm.Size = New System.Drawing.Size(217, 26)
+        Me.txtHargaBeliMasukForm.Size = New System.Drawing.Size(217, 23)
         Me.txtHargaBeliMasukForm.TabIndex = 5
         Me.txtHargaBeliMasukForm.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -1818,7 +1818,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaJualMasukForm.Location = New System.Drawing.Point(452, 72)
         Me.txtHargaJualMasukForm.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtHargaJualMasukForm.Name = "txtHargaJualMasukForm"
-        Me.txtHargaJualMasukForm.Size = New System.Drawing.Size(339, 26)
+        Me.txtHargaJualMasukForm.Size = New System.Drawing.Size(339, 23)
         Me.txtHargaJualMasukForm.TabIndex = 6
         Me.txtHargaJualMasukForm.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -1841,7 +1841,7 @@ Partial Class formUtamaAdmin
         '
         Me.pnlButtonsPenerimaan.Controls.Add(Me.flpAksiBaru)
         Me.pnlButtonsPenerimaan.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.pnlButtonsPenerimaan.Location = New System.Drawing.Point(6, 134)
+        Me.pnlButtonsPenerimaan.Location = New System.Drawing.Point(6, 137)
         Me.pnlButtonsPenerimaan.Name = "pnlButtonsPenerimaan"
         Me.pnlButtonsPenerimaan.Size = New System.Drawing.Size(1020, 32)
         Me.pnlButtonsPenerimaan.TabIndex = 1
@@ -2215,7 +2215,7 @@ Partial Class formUtamaAdmin
         Me.txtKodeBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtKodeBarangMasuk.Location = New System.Drawing.Point(3, 63)
         Me.txtKodeBarangMasuk.Name = "txtKodeBarangMasuk"
-        Me.txtKodeBarangMasuk.Size = New System.Drawing.Size(334, 34)
+        Me.txtKodeBarangMasuk.Size = New System.Drawing.Size(334, 30)
         Me.txtKodeBarangMasuk.TabIndex = 0
         '
         'lblNamaBarangMasuk
@@ -2234,7 +2234,7 @@ Partial Class formUtamaAdmin
         Me.txtNamaBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtNamaBarangMasuk.Location = New System.Drawing.Point(3, 121)
         Me.txtNamaBarangMasuk.Name = "txtNamaBarangMasuk"
-        Me.txtNamaBarangMasuk.Size = New System.Drawing.Size(334, 34)
+        Me.txtNamaBarangMasuk.Size = New System.Drawing.Size(334, 30)
         Me.txtNamaBarangMasuk.TabIndex = 1
         '
         'lblKategoriBarangMasuk
@@ -2253,7 +2253,7 @@ Partial Class formUtamaAdmin
         Me.cmbKategoriBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.cmbKategoriBarangMasuk.Location = New System.Drawing.Point(3, 179)
         Me.cmbKategoriBarangMasuk.Name = "cmbKategoriBarangMasuk"
-        Me.cmbKategoriBarangMasuk.Size = New System.Drawing.Size(334, 36)
+        Me.cmbKategoriBarangMasuk.Size = New System.Drawing.Size(334, 31)
         Me.cmbKategoriBarangMasuk.TabIndex = 2
         '
         'lblSatuanBarangMasuk
@@ -2272,7 +2272,7 @@ Partial Class formUtamaAdmin
         Me.txtSatuanBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtSatuanBarangMasuk.Location = New System.Drawing.Point(3, 237)
         Me.txtSatuanBarangMasuk.Name = "txtSatuanBarangMasuk"
-        Me.txtSatuanBarangMasuk.Size = New System.Drawing.Size(334, 34)
+        Me.txtSatuanBarangMasuk.Size = New System.Drawing.Size(334, 30)
         Me.txtSatuanBarangMasuk.TabIndex = 3
         '
         'lblHargaBeliBarangMasuk
@@ -2291,7 +2291,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtHargaBeliBarangMasuk.Location = New System.Drawing.Point(3, 295)
         Me.txtHargaBeliBarangMasuk.Name = "txtHargaBeliBarangMasuk"
-        Me.txtHargaBeliBarangMasuk.Size = New System.Drawing.Size(334, 34)
+        Me.txtHargaBeliBarangMasuk.Size = New System.Drawing.Size(334, 30)
         Me.txtHargaBeliBarangMasuk.TabIndex = 4
         Me.txtHargaBeliBarangMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -2311,7 +2311,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaJualBarangMasuk.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtHargaJualBarangMasuk.Location = New System.Drawing.Point(3, 353)
         Me.txtHargaJualBarangMasuk.Name = "txtHargaJualBarangMasuk"
-        Me.txtHargaJualBarangMasuk.Size = New System.Drawing.Size(334, 34)
+        Me.txtHargaJualBarangMasuk.Size = New System.Drawing.Size(334, 30)
         Me.txtHargaJualBarangMasuk.TabIndex = 5
         Me.txtHargaJualBarangMasuk.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -2332,7 +2332,7 @@ Partial Class formUtamaAdmin
         Me.cmbStatusBarangMasuk.Items.AddRange(New Object() {"Aktif", "Nonaktif"})
         Me.cmbStatusBarangMasuk.Location = New System.Drawing.Point(3, 411)
         Me.cmbStatusBarangMasuk.Name = "cmbStatusBarangMasuk"
-        Me.cmbStatusBarangMasuk.Size = New System.Drawing.Size(334, 36)
+        Me.cmbStatusBarangMasuk.Size = New System.Drawing.Size(334, 31)
         Me.cmbStatusBarangMasuk.TabIndex = 6
         '
         'tlpTombolDaftarBarangMasuk
@@ -2584,7 +2584,7 @@ Partial Class formUtamaAdmin
         Me.txtCariDataStok.Location = New System.Drawing.Point(3, 27)
         Me.txtCariDataStok.Margin = New System.Windows.Forms.Padding(3, 3, 12, 3)
         Me.txtCariDataStok.Name = "txtCariDataStok"
-        Me.txtCariDataStok.Size = New System.Drawing.Size(616, 34)
+        Me.txtCariDataStok.Size = New System.Drawing.Size(616, 30)
         Me.txtCariDataStok.TabIndex = 0
         '
         'cmbKondisiStok
@@ -2595,7 +2595,7 @@ Partial Class formUtamaAdmin
         Me.cmbKondisiStok.Items.AddRange(New Object() {"Semua kondisi", "Tersedia (lebih dari 10)", "Menipis (1–10)", "Habis (0)"})
         Me.cmbKondisiStok.Location = New System.Drawing.Point(634, 27)
         Me.cmbKondisiStok.Name = "cmbKondisiStok"
-        Me.cmbKondisiStok.Size = New System.Drawing.Size(415, 36)
+        Me.cmbKondisiStok.Size = New System.Drawing.Size(415, 31)
         Me.cmbKondisiStok.TabIndex = 1
         '
         'pnlTabelDataStok
@@ -2925,7 +2925,7 @@ Partial Class formUtamaAdmin
         Me.txtKodeBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtKodeBarang.Name = "txtKodeBarang"
         Me.txtKodeBarang.ReadOnly = True
-        Me.txtKodeBarang.Size = New System.Drawing.Size(194, 26)
+        Me.txtKodeBarang.Size = New System.Drawing.Size(194, 23)
         Me.txtKodeBarang.TabIndex = 5
         Me.txtKodeBarang.TabStop = False
         '
@@ -2939,7 +2939,7 @@ Partial Class formUtamaAdmin
         Me.txtNamaBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtNamaBarang.MaxLength = 100
         Me.txtNamaBarang.Name = "txtNamaBarang"
-        Me.txtNamaBarang.Size = New System.Drawing.Size(348, 26)
+        Me.txtNamaBarang.Size = New System.Drawing.Size(348, 23)
         Me.txtNamaBarang.TabIndex = 6
         '
         'cmbKategoriBarang
@@ -2950,7 +2950,7 @@ Partial Class formUtamaAdmin
         Me.cmbKategoriBarang.Location = New System.Drawing.Point(567, 54)
         Me.cmbKategoriBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.cmbKategoriBarang.Name = "cmbKategoriBarang"
-        Me.cmbKategoriBarang.Size = New System.Drawing.Size(245, 28)
+        Me.cmbKategoriBarang.Size = New System.Drawing.Size(245, 25)
         Me.cmbKategoriBarang.TabIndex = 7
         '
         'txtSatuanBarang
@@ -2962,7 +2962,7 @@ Partial Class formUtamaAdmin
         Me.txtSatuanBarang.Location = New System.Drawing.Point(823, 54)
         Me.txtSatuanBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtSatuanBarang.Name = "txtSatuanBarang"
-        Me.txtSatuanBarang.Size = New System.Drawing.Size(195, 26)
+        Me.txtSatuanBarang.Size = New System.Drawing.Size(195, 23)
         Me.txtSatuanBarang.TabIndex = 8
         '
         'lblStokBarang
@@ -3027,7 +3027,7 @@ Partial Class formUtamaAdmin
         Me.txtStokBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtStokBarang.Name = "txtStokBarang"
         Me.txtStokBarang.ReadOnly = True
-        Me.txtStokBarang.Size = New System.Drawing.Size(194, 26)
+        Me.txtStokBarang.Size = New System.Drawing.Size(194, 23)
         Me.txtStokBarang.TabIndex = 13
         Me.txtStokBarang.TabStop = False
         Me.txtStokBarang.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -3042,7 +3042,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaBeliBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtHargaBeliBarang.Name = "txtHargaBeliBarang"
         Me.txtHargaBeliBarang.ReadOnly = True
-        Me.txtHargaBeliBarang.Size = New System.Drawing.Size(348, 26)
+        Me.txtHargaBeliBarang.Size = New System.Drawing.Size(348, 23)
         Me.txtHargaBeliBarang.TabIndex = 14
         Me.txtHargaBeliBarang.TabStop = False
         Me.txtHargaBeliBarang.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -3056,7 +3056,7 @@ Partial Class formUtamaAdmin
         Me.txtHargaJualBarang.Location = New System.Drawing.Point(567, 106)
         Me.txtHargaJualBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.txtHargaJualBarang.Name = "txtHargaJualBarang"
-        Me.txtHargaJualBarang.Size = New System.Drawing.Size(245, 26)
+        Me.txtHargaJualBarang.Size = New System.Drawing.Size(245, 23)
         Me.txtHargaJualBarang.TabIndex = 15
         Me.txtHargaJualBarang.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -3069,7 +3069,7 @@ Partial Class formUtamaAdmin
         Me.cmbStatusBarang.Location = New System.Drawing.Point(823, 106)
         Me.cmbStatusBarang.Margin = New System.Windows.Forms.Padding(3, 2, 8, 3)
         Me.cmbStatusBarang.Name = "cmbStatusBarang"
-        Me.cmbStatusBarang.Size = New System.Drawing.Size(195, 28)
+        Me.cmbStatusBarang.Size = New System.Drawing.Size(195, 25)
         Me.cmbStatusBarang.TabIndex = 16
         '
         'tlpTombolEditBarang
@@ -3222,7 +3222,7 @@ Partial Class formUtamaAdmin
         Me.txtCariDataBarang.Location = New System.Drawing.Point(48, 6)
         Me.txtCariDataBarang.Margin = New System.Windows.Forms.Padding(8, 6, 8, 6)
         Me.txtCariDataBarang.Name = "txtCariDataBarang"
-        Me.txtCariDataBarang.Size = New System.Drawing.Size(390, 26)
+        Me.txtCariDataBarang.Size = New System.Drawing.Size(390, 23)
         Me.txtCariDataBarang.TabIndex = 1
         '
         'btnClearSearchBarang
@@ -3245,9 +3245,9 @@ Partial Class formUtamaAdmin
         Me.cmbFilterKategoriBarang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cmbFilterKategoriBarang.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
         Me.cmbFilterKategoriBarang.Items.AddRange(New Object() {"Semua kategori"})
-        Me.cmbFilterKategoriBarang.Location = New System.Drawing.Point(485, 6)
+        Me.cmbFilterKategoriBarang.Location = New System.Drawing.Point(485, 7)
         Me.cmbFilterKategoriBarang.Name = "cmbFilterKategoriBarang"
-        Me.cmbFilterKategoriBarang.Size = New System.Drawing.Size(197, 28)
+        Me.cmbFilterKategoriBarang.Size = New System.Drawing.Size(197, 25)
         Me.cmbFilterKategoriBarang.TabIndex = 3
         '
         'cmbFilterStatusBarang
@@ -3256,9 +3256,9 @@ Partial Class formUtamaAdmin
         Me.cmbFilterStatusBarang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cmbFilterStatusBarang.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
         Me.cmbFilterStatusBarang.Items.AddRange(New Object() {"Semua status", "Aktif", "Nonaktif"})
-        Me.cmbFilterStatusBarang.Location = New System.Drawing.Point(688, 6)
+        Me.cmbFilterStatusBarang.Location = New System.Drawing.Point(688, 7)
         Me.cmbFilterStatusBarang.Name = "cmbFilterStatusBarang"
-        Me.cmbFilterStatusBarang.Size = New System.Drawing.Size(197, 28)
+        Me.cmbFilterStatusBarang.Size = New System.Drawing.Size(197, 25)
         Me.cmbFilterStatusBarang.TabIndex = 5
         '
         'btnRefreshBarang
@@ -3809,7 +3809,7 @@ Partial Class formUtamaAdmin
         '
         Me.nudStokBarang.Location = New System.Drawing.Point(0, 0)
         Me.nudStokBarang.Name = "nudStokBarang"
-        Me.nudStokBarang.Size = New System.Drawing.Size(120, 26)
+        Me.nudStokBarang.Size = New System.Drawing.Size(120, 22)
         Me.nudStokBarang.TabIndex = 0
         '
         'tlpTombolDataBarang
@@ -3854,7 +3854,7 @@ Partial Class formUtamaAdmin
         '
         'formUtamaAdmin
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 25.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(247, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(1320, 800)

@@ -34,8 +34,8 @@
                         Me.Show()
                     End Try
                 Case "Owner"
-                    Dim frmLap As New FrmLaporanOwner()
-                    frmLap.Show()
+                    Dim ownerForm As New FrmUtamaOwner()
+                    ownerForm.Show()
                 Case Else
                     MessageBox.Show("Peran pengguna tidak dikenali!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                     Me.Show()
