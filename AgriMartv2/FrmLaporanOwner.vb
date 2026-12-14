@@ -7,9 +7,10 @@ Public Class FrmLaporanOwner
     ' Menu yang sedang aktif: Penjualan, Terlaris, Metode, Persediaan
     Private menuAktif As String = "Penjualan"
     Private rptAktif As ReportDocument
+    Private sedangRefresh As Boolean = False
 
     ' =====================================================
-    ' Form dibuka
+    ' Form dibuka & otomatis refresh saat kembali aktif
     ' =====================================================
     Private Sub FrmLaporanOwner_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         crvLaporan.ToolPanelView = CrystalDecisions.Windows.Forms.ToolPanelViewType.None
@@ -19,6 +20,14 @@ Public Class FrmLaporanOwner
 
     Private Sub FrmLaporanOwner_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
         TampilkanLaporan()
+    End Sub
+
+    Private Sub FrmLaporanOwner_Activated(sender As Object, e As EventArgs) Handles MyBase.Activated
+        If Not sedangRefresh AndAlso rptAktif IsNot Nothing Then
+            sedangRefresh = True
+            TampilkanLaporan()
+            sedangRefresh = False
+        End If
     End Sub
 
     Private Sub FrmLaporanOwner_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
@@ -117,11 +126,17 @@ Public Class FrmLaporanOwner
     End Sub
 
     ' =====================================================
-    ' Ambil data dari MySQL
+    ' Ambil data dari MySQL (tersambung ke Database.ConnString)
     ' =====================================================
     Private Function AmbilData(sql As String, namaTabel As String) As DataTable
         Dim dt As New DataTable(namaTabel)
-        Dim cs As String = ConfigurationManager.ConnectionStrings("DbToko").ConnectionString
+
+        ' Prioritaskan ConnString dari Module Database agar 100% sama dengan Kasir & Admin
+        Dim cs As String = Database.ConnString
+        If String.IsNullOrWhiteSpace(cs) AndAlso ConfigurationManager.ConnectionStrings("DbToko") IsNot Nothing Then
+            cs = ConfigurationManager.ConnectionStrings("DbToko").ConnectionString
+        End If
+
         Using conn As New MySqlConnection(cs)
             Using cmd As New MySqlCommand(sql, conn)
                 If sql.Contains("@awal") Then
@@ -138,7 +153,6 @@ Public Class FrmLaporanOwner
 
     ' =====================================================
     ' Tampilkan report sesuai menu aktif
-    ' Pengelompokan, penjumlahan, dan pengurutan dikerjakan di query MySQL
     ' =====================================================
     Private Sub TampilkanLaporan()
         If menuAktif <> "Persediaan" AndAlso dtpAwal.Value.Date > dtpAkhir.Value.Date Then
@@ -193,8 +207,6 @@ Public Class FrmLaporanOwner
                     rpt = New rptPenjualan()
             End Select
 
-            ' Nama DataTable harus sama dengan nama tabel di dsToko.xsd.
-            ' SetParameterValue dipanggil setelah SetDataSource.
             rpt.SetDataSource(dt)
             If pakaiParameter Then
                 rpt.SetParameterValue("TglAwal", dtpAwal.Value.Date)
