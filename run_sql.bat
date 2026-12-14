@@ -1,0 +1,1 @@
+"C:\xampp\mysql\bin\mysql.exe" -u root -e "SOURCE 'C:/Code/Visual Studio/AgriMartv2/AgriMart.sql'"
