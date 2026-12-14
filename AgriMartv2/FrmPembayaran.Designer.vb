@@ -241,7 +241,7 @@ Partial Class FrmPembayaran
         Me.dgvRingkasan.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dgvRingkasan.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.dgvRingkasan.Location = New System.Drawing.Point(12, 84)
-        Me.dgvRingkasan.Margin = New System.Windows.Forms.Padding(12, 12, 12, 12)
+        Me.dgvRingkasan.Margin = New System.Windows.Forms.Padding(12)
         Me.dgvRingkasan.MultiSelect = False
         Me.dgvRingkasan.Name = "dgvRingkasan"
         Me.dgvRingkasan.ReadOnly = True
@@ -579,7 +579,7 @@ Partial Class FrmPembayaran
         Me.btnKembali.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
         Me.btnKembali.ForeColor = System.Drawing.SystemColors.ControlText
         Me.btnKembali.Location = New System.Drawing.Point(8, 8)
-        Me.btnKembali.Margin = New System.Windows.Forms.Padding(8, 8, 8, 8)
+        Me.btnKembali.Margin = New System.Windows.Forms.Padding(8)
         Me.btnKembali.Name = "btnKembali"
         Me.btnKembali.Size = New System.Drawing.Size(264, 112)
         Me.btnKembali.TabIndex = 1
@@ -593,7 +593,7 @@ Partial Class FrmPembayaran
         Me.btnSimpanCetak.Font = New System.Drawing.Font("Segoe UI", 11.0!, System.Drawing.FontStyle.Bold)
         Me.btnSimpanCetak.ForeColor = System.Drawing.SystemColors.ControlText
         Me.btnSimpanCetak.Location = New System.Drawing.Point(288, 8)
-        Me.btnSimpanCetak.Margin = New System.Windows.Forms.Padding(8, 8, 8, 8)
+        Me.btnSimpanCetak.Margin = New System.Windows.Forms.Padding(8)
         Me.btnSimpanCetak.Name = "btnSimpanCetak"
         Me.btnSimpanCetak.Size = New System.Drawing.Size(844, 112)
         Me.btnSimpanCetak.TabIndex = 0
@@ -627,7 +627,7 @@ Partial Class FrmPembayaran
         Me.ClientSize = New System.Drawing.Size(2560, 1440)
         Me.Controls.Add(Me.tlpRoot)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.Margin = New System.Windows.Forms.Padding(6, 6, 6, 6)
+        Me.Margin = New System.Windows.Forms.Padding(6)
         Me.MinimumSize = New System.Drawing.Size(1894, 1169)
         Me.Name = "FrmPembayaran"
         Me.Text = "AgriMart - Pembayaran"
