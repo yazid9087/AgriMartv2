@@ -17,7 +17,7 @@ Partial Class FrmPembayaran
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPembayaran))
         Me.tlpRoot = New System.Windows.Forms.TableLayoutPanel()
         Me.lblBrand = New System.Windows.Forms.Label()
@@ -231,18 +231,18 @@ Partial Class FrmPembayaran
         Me.dgvRingkasan.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells
         Me.dgvRingkasan.BackgroundColor = System.Drawing.SystemColors.Window
         Me.dgvRingkasan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle2.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        DataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvRingkasan.DefaultCellStyle = DataGridViewCellStyle2
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        DataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvRingkasan.DefaultCellStyle = DataGridViewCellStyle1
         Me.dgvRingkasan.Dock = System.Windows.Forms.DockStyle.Fill
         Me.dgvRingkasan.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.dgvRingkasan.Location = New System.Drawing.Point(8, 53)
-        Me.dgvRingkasan.Margin = New System.Windows.Forms.Padding(8, 8, 8, 8)
+        Me.dgvRingkasan.Margin = New System.Windows.Forms.Padding(8)
         Me.dgvRingkasan.MultiSelect = False
         Me.dgvRingkasan.Name = "dgvRingkasan"
         Me.dgvRingkasan.ReadOnly = True
@@ -580,7 +580,7 @@ Partial Class FrmPembayaran
         Me.btnKembali.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold)
         Me.btnKembali.ForeColor = System.Drawing.SystemColors.ControlText
         Me.btnKembali.Location = New System.Drawing.Point(5, 5)
-        Me.btnKembali.Margin = New System.Windows.Forms.Padding(5, 5, 5, 5)
+        Me.btnKembali.Margin = New System.Windows.Forms.Padding(5)
         Me.btnKembali.Name = "btnKembali"
         Me.btnKembali.Size = New System.Drawing.Size(165, 70)
         Me.btnKembali.TabIndex = 1
@@ -594,7 +594,7 @@ Partial Class FrmPembayaran
         Me.btnSimpanCetak.Font = New System.Drawing.Font("Segoe UI", 11.0!, System.Drawing.FontStyle.Bold)
         Me.btnSimpanCetak.ForeColor = System.Drawing.SystemColors.ControlText
         Me.btnSimpanCetak.Location = New System.Drawing.Point(180, 5)
-        Me.btnSimpanCetak.Margin = New System.Windows.Forms.Padding(5, 5, 5, 5)
+        Me.btnSimpanCetak.Margin = New System.Windows.Forms.Padding(5)
         Me.btnSimpanCetak.Name = "btnSimpanCetak"
         Me.btnSimpanCetak.Size = New System.Drawing.Size(348, 70)
         Me.btnSimpanCetak.TabIndex = 0
@@ -629,7 +629,7 @@ Partial Class FrmPembayaran
         Me.Controls.Add(Me.tlpRoot)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.MinimumSize = New System.Drawing.Size(1190, 654)
         Me.Name = "FrmPembayaran"
         Me.Text = "AgriMart - Pembayaran"

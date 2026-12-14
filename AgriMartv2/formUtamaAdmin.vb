@@ -1502,8 +1502,8 @@ Public Class formUtamaAdmin
 
             If sidebarPics.Count > 1 Then
                 Dim minPicX As Integer = sidebarPics.Min(Function(p) p.Left)
-                For Each pb In sidebarPics
-                    pb.Left = minPicX
+                For Each picSidebar As PictureBox In sidebarPics
+                    picSidebar.Left = minPicX
                 Next
             End If
         End If
