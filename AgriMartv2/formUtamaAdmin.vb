@@ -1494,16 +1494,16 @@ Public Class formUtamaAdmin
         If sidebarContainer IsNot Nothing Then
             Dim sidebarPics As New List(Of PictureBox)
             For Each ctrl As Control In sidebarContainer.Controls
-                Dim pb = TryCast(ctrl, PictureBox)
-                If pb IsNot Nothing AndAlso pb.Top >= btnDashboard.Top AndAlso pb.Bottom <= btnRiwayatPenerimaan.Bottom + 20 Then
-                    sidebarPics.Add(pb)
+                Dim picBox = TryCast(ctrl, PictureBox)
+                If picBox IsNot Nothing AndAlso picBox.Top >= btnDashboard.Top AndAlso picBox.Bottom <= btnRiwayatPenerimaan.Bottom + 20 Then
+                    sidebarPics.Add(picBox)
                 End If
             Next
 
             If sidebarPics.Count > 1 Then
                 Dim minPicX As Integer = sidebarPics.Min(Function(p) p.Left)
-                For Each pb In sidebarPics
-                    pb.Left = minPicX
+                For Each picBox In sidebarPics
+                    picBox.Left = minPicX
                 Next
             End If
         End If
