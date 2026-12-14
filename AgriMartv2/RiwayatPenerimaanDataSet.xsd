@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="RiwayatPenerimaanDataSet" targetNamespace="http://tempuri.org/RiwayatPenerimaanDataSet.xsd" xmlns:mstns="http://tempuri.org/RiwayatPenerimaanDataSet.xsd" xmlns="http://tempuri.org/RiwayatPenerimaanDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="RiwayatPenerimaanDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="RiwayatPenerimaanDataSet" msprop:Generator_DataSetName="RiwayatPenerimaanDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Detail" msprop:Generator_RowEvHandlerName="DetailRowChangeEventHandler" msprop:Generator_RowDeletedName="DetailRowDeleted" msprop:Generator_RowDeletingName="DetailRowDeleting" msprop:Generator_RowEvArgName="DetailRowChangeEvent" msprop:Generator_TablePropName="Detail" msprop:Generator_RowChangedName="DetailRowChanged" msprop:Generator_RowChangingName="DetailRowChanging" msprop:Generator_TableClassName="DetailDataTable" msprop:Generator_RowClassName="DetailRow" msprop:Generator_TableVarName="tableDetail" msprop:Generator_UserTableName="Detail">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NoPenerimaan" msprop:Generator_ColumnPropNameInRow="NoPenerimaan" msprop:Generator_ColumnPropNameInTable="NoPenerimaanColumn" msprop:Generator_ColumnVarNameInTable="columnNoPenerimaan" msprop:Generator_UserColumnName="NoPenerimaan" type="xs:string" minOccurs="0" />
+              <xs:element name="Tanggal" msprop:Generator_ColumnPropNameInRow="Tanggal" msprop:Generator_ColumnPropNameInTable="TanggalColumn" msprop:Generator_ColumnVarNameInTable="columnTanggal" msprop:Generator_UserColumnName="Tanggal" type="xs:string" minOccurs="0" />
+              <xs:element name="Petugas" msprop:Generator_ColumnPropNameInRow="Petugas" msprop:Generator_ColumnPropNameInTable="PetugasColumn" msprop:Generator_ColumnVarNameInTable="columnPetugas" msprop:Generator_UserColumnName="Petugas" type="xs:string" minOccurs="0" />
+              <xs:element name="KodeBarang" msprop:Generator_ColumnPropNameInRow="KodeBarang" msprop:Generator_ColumnPropNameInTable="KodeBarangColumn" msprop:Generator_ColumnVarNameInTable="columnKodeBarang" msprop:Generator_UserColumnName="KodeBarang" type="xs:string" minOccurs="0" />
+              <xs:element name="NamaBarang" msprop:Generator_ColumnPropNameInRow="NamaBarang" msprop:Generator_ColumnPropNameInTable="NamaBarangColumn" msprop:Generator_ColumnVarNameInTable="columnNamaBarang" msprop:Generator_UserColumnName="NamaBarang" type="xs:string" minOccurs="0" />
+              <xs:element name="Jumlah" msprop:Generator_ColumnPropNameInRow="Jumlah" msprop:Generator_ColumnPropNameInTable="JumlahColumn" msprop:Generator_ColumnVarNameInTable="columnJumlah" msprop:Generator_UserColumnName="Jumlah" type="xs:int" minOccurs="0" />
+              <xs:element name="Satuan" msprop:Generator_ColumnPropNameInRow="Satuan" msprop:Generator_ColumnPropNameInTable="SatuanColumn" msprop:Generator_ColumnVarNameInTable="columnSatuan" msprop:Generator_UserColumnName="Satuan" type="xs:string" minOccurs="0" />
+              <xs:element name="HargaBeli" msprop:Generator_ColumnPropNameInRow="HargaBeli" msprop:Generator_ColumnPropNameInTable="HargaBeliColumn" msprop:Generator_ColumnVarNameInTable="columnHargaBeli" msprop:Generator_UserColumnName="HargaBeli" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Subtotal" msprop:Generator_ColumnPropNameInRow="Subtotal" msprop:Generator_ColumnPropNameInTable="SubtotalColumn" msprop:Generator_ColumnVarNameInTable="columnSubtotal" msprop:Generator_UserColumnName="Subtotal" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
