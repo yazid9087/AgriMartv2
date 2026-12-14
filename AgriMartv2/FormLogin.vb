@@ -23,8 +23,16 @@
                     Dim adminForm As New formUtamaAdmin()
                     adminForm.Show()
                 Case "Kasir"
-                    Dim kasirForm As New AgriMartv2.FrmUtamaKasir()
-                    kasirForm.Show()
+                    Try
+                        Using kasirForm As New FrmUtamaKasir With {
+            .UserMySql = user,
+            .PasswordMySql = pass
+        }
+                            kasirForm.ShowDialog()
+                        End Using
+                    Finally
+                        Me.Show()
+                    End Try
                 Case "Owner"
                     Dim ownerForm As New FrmUtamaOwner()
                     ownerForm.Show()
