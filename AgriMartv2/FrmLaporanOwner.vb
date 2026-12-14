@@ -107,11 +107,12 @@ Public Class FrmLaporanOwner
     ' Logout
     ' =====================================================
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
-        Dim jawab As DialogResult = MessageBox.Show("Keluar dari akun ini?",
-                                                    "Konfirmasi Logout",
-                                                    MessageBoxButtons.YesNo,
-                                                    MessageBoxIcon.Question)
-        If jawab = DialogResult.Yes Then
+        Dim result = MessageBox.Show("Keluar dari sesi Owner dan kembali ke halaman Login?", "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If result = DialogResult.Yes Then
+            Database.SesiIdPengguna = 0
+            Database.SesiNamaPengguna = ""
+            Dim frmLogin As New FormLogin()
+            frmLogin.Show()
             Me.Close()
         End If
     End Sub

@@ -17,6 +17,7 @@ Public Class FrmUtamaKasir
     Private idKasir As Integer
     Private nama As String
     Private editItem As Produk
+    Private _kembaliKeLogin As Boolean = False
     Private Const Petunjuk As String = "F2  Cari barang     F3  Ubah jumlah     Del  Hapus item     Enter  Pilih     Esc  Batal"
     Private ReadOnly katalog As New List(Of Produk)
     Private ReadOnly keranjang As New List(Of Produk)
@@ -403,12 +404,37 @@ Public Class FrmUtamaKasir
     End Sub
 
     Private Sub Keluar(sender As Object, e As EventArgs) Handles btnKeluar.Click
-        Close()
+        Dim pesan As String = If(keranjang.Count > 0,
+            "Keluar dari sesi Kasir, membuang isi keranjang, dan kembali ke halaman Login?",
+            "Keluar dari sesi Kasir dan kembali ke halaman Login?")
+
+        Dim result As DialogResult = MessageBox.Show(Me, pesan, "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If result = DialogResult.Yes Then
+            _kembaliKeLogin = True
+            koneksi = Nothing
+            Database.SesiIdPengguna = 0
+            Database.SesiNamaPengguna = ""
+            Dim frmLogin As New FormLogin()
+            frmLogin.Show()
+            Me.Close()
+        End If
     End Sub
 
     Private Sub Tutup(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
-        If keranjang.Count > 0 Then e.Cancel = MessageBox.Show("Keluar dan membuang isi keranjang?", "Kasir", MessageBoxButtons.YesNo) <> DialogResult.Yes
-        If Not e.Cancel Then koneksi = Nothing
+        If Not _kembaliKeLogin AndAlso keranjang.Count > 0 Then
+            If MessageBox.Show(Me, "Keluar dan membuang isi keranjang?", "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+                e.Cancel = True
+                Return
+            End If
+        End If
+
+        If Not e.Cancel Then
+            koneksi = Nothing
+            If Not _kembaliKeLogin AndAlso Application.OpenForms.OfType(Of FormLogin)().Count() = 0 Then
+                Dim frmLogin As New FormLogin()
+                frmLogin.Show()
+            End If
+        End If
     End Sub
 
     Private Sub dgvKeranjang_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvKeranjang.CellContentClick

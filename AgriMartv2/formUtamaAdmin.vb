@@ -61,6 +61,15 @@ Public Class formUtamaAdmin
         ' Initialize UI components
         InitializeDataBarangUI()
         InitializeBarangMasukUI()
+        ConfigureRiwayatPenerimaanGrid()
+
+        ' Set default filter Riwayat 30 hari terakhir agar data langsung tampil
+        dtpDariTanggal.Value = DateTime.Today.AddDays(-30)
+        dtpSampaiTanggal.Value = DateTime.Today
+        _riwayatFilterDari = dtpDariTanggal.Value.Date
+        _riwayatFilterSampai = dtpSampaiTanggal.Value.Date
+        AddHandler txtCariNomor.TextChanged, AddressOf txtCariNomor_TextChanged
+
         _viewerDashboard = TryCast(tlpDashboard.GetControlFromPosition(0, 1), CrystalReportViewer)
         If _viewerDashboard IsNot Nothing Then _viewerDashboard.ShowPrintButton = False
         btnCetakDashboard.Text = "Cetak Laporan"
@@ -778,7 +787,6 @@ Public Class formUtamaAdmin
 
     Private Sub ConfigureDataBarangGrid()
         With dgvDataBarang
-            ' Classic lightweight look - use system defaults, minimal custom styling
             .EnableHeadersVisualStyles = True
             .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Raised
             .ColumnHeadersHeight = 23
@@ -795,7 +803,7 @@ Public Class formUtamaAdmin
             .DefaultCellStyle.SelectionForeColor = SystemColors.HighlightText
             .DefaultCellStyle.Font = New Font("Microsoft Sans Serif", 8.25F)
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.Empty ' No alternating colors
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.Empty
 
             .RowTemplate.Height = 20
             .RowHeadersVisible = False
@@ -865,18 +873,15 @@ Public Class formUtamaAdmin
         colBarangStatus.FillWeight = 11
         colBarangStatus.MinimumWidth = 85
 
-        ' Edit column (image column - no DataPropertyName)
         colBarangUbah.Width = 75
         colBarangUbah.MinimumWidth = 75
         colBarangUbah.AutoSizeMode = DataGridViewAutoSizeColumnMode.None
 
-        ' Only essential handlers - no custom painting for performance
         AddHandler dgvDataBarang.CellClick, AddressOf dgvDataBarang_CellClick
     End Sub
 
     ' ========== DATA BARANG DATABASE METHODS ==========
 
-    ' Load Data Barang from database
     Private Sub LoadDataBarang()
         Try
             Using conn As New MySqlConnection(Database.ConnString)
@@ -904,7 +909,6 @@ Public Class formUtamaAdmin
                 End Using
             End Using
 
-            ' Add computed columns
             If Not _dtDataBarang.Columns.Contains("kondisi_stok") Then
                 _dtDataBarang.Columns.Add("kondisi_stok", GetType(String))
             End If
@@ -912,7 +916,6 @@ Public Class formUtamaAdmin
                 _dtDataBarang.Columns.Add("status", GetType(String))
             End If
 
-            ' Populate computed columns
             For Each row As DataRow In _dtDataBarang.Rows
                 Dim statusAktif = Convert.ToBoolean(row("status_aktif"))
                 Dim stok = Convert.ToInt32(row("stok"))
@@ -942,15 +945,12 @@ Public Class formUtamaAdmin
         MuatSaranBarangMasuk()
     End Sub
 
-    ' Bind DataTable to DataGridView with filtering support
     Private Sub BindDataBarangGrid()
         If _dtDataBarang Is Nothing Then Return
         _dvDataBarang = New DataView(_dtDataBarang)
         dgvDataBarang.DataSource = _dvDataBarang
     End Sub
 
-    ' Update kondisi_stok column based on stok and status values
-    ' Used by Data Barang and Barang Masuk when stock/status changes
     Private Sub UpdateStockConditionColumn()
         If _dtDataBarang Is Nothing Then Return
         For Each row As DataRow In _dtDataBarang.Rows
@@ -970,30 +970,25 @@ Public Class formUtamaAdmin
         Next
     End Sub
 
-    ' Apply all filters to DataView
     Private Sub ApplyDataBarangFilters()
         If _dvDataBarang Is Nothing Then Return
 
         Dim filters As New List(Of String)()
 
-        ' Search filter (kode or nama)
         Dim searchText = txtCariDataBarang.Text.Trim()
         If searchText.Length > 0 Then
             filters.Add($"(kode LIKE '%{searchText.Replace("'", "''")}%' OR nama LIKE '%{searchText.Replace("'", "''")}%')")
         End If
 
-        ' Category filter
         If cmbFilterKategoriBarang.SelectedIndex > 0 Then
             Dim kategori = cmbFilterKategoriBarang.SelectedItem.ToString()
             filters.Add($"kategori = '{kategori.Replace("'", "''")}'")
         End If
 
-        ' Status filter (Aktif/Nonaktif/Semua)
         If _currentStatusFilter <> "Semua" Then
             filters.Add($"status = '{_currentStatusFilter}'")
         End If
 
-        ' Stock condition filter (Tersedia/Menipis/Habis/Semua)
         If _currentStockConditionFilter <> "Semua" Then
             filters.Add($"kondisi_stok = '{_currentStockConditionFilter}'")
         End If
@@ -1011,7 +1006,6 @@ Public Class formUtamaAdmin
         Dim dgv = DirectCast(sender, DataGridView)
         Dim colName = dgv.Columns(e.ColumnIndex).Name
 
-        ' Harga columns - format as Indonesian Rp currency
         If (colName = "colBarangHargaBeliTerakhir" OrElse colName = "colBarangHargaJual") AndAlso e.Value IsNot Nothing Then
             If Decimal.TryParse(e.Value.ToString(), Nothing) Then
                 Dim val As Decimal = Convert.ToDecimal(e.Value)
@@ -1020,7 +1014,6 @@ Public Class formUtamaAdmin
             End If
         End If
 
-        ' Stok column - format as positive number
         If colName = "colBarangStok" AndAlso e.Value IsNot Nothing Then
             If Integer.TryParse(e.Value.ToString(), Nothing) Then
                 Dim stok As Integer = Convert.ToInt32(e.Value)
@@ -1036,7 +1029,6 @@ Public Class formUtamaAdmin
         Dim dgv = DirectCast(sender, DataGridView)
         Dim colName = dgv.Columns(e.ColumnIndex).Name
 
-        ' Edit button clicked
         If colName = "colBarangUbah" Then
             Dim kode = dgv.Rows(e.RowIndex).Cells("colBarangKode").Value
             If kode IsNot Nothing Then
@@ -1075,7 +1067,6 @@ Public Class formUtamaAdmin
     End Sub
 
     Private Sub UpdateStatusFilterButtons(activeFilter As String)
-        Dim activeColor = Color.FromArgb(23, 82, 44)
         Dim activeBack = Color.FromArgb(23, 82, 44)
         Dim activeHover = Color.FromArgb(43, 106, 64)
         Dim inactiveBack = Color.FromArgb(231, 241, 233)
@@ -1178,11 +1169,9 @@ Public Class formUtamaAdmin
 
     ' Refresh Button
     Private Sub btnRefreshBarang_Click(sender As Object, e As EventArgs) Handles btnRefreshBarang.Click
-        ' Reload data from database
         LoadDataBarang()
         PopulateCategoryComboBoxes()
 
-        ' Reset all filters
         _currentStatusFilter = "Semua"
         UpdateStatusFilterButtons("Semua")
         _currentStockConditionFilter = "Semua"
@@ -1193,7 +1182,6 @@ Public Class formUtamaAdmin
     End Sub
 
     Private Sub BukaFormUbahBarang(kodeBarang As String)
-        ' Load data from DataTable
         If _dtDataBarang Is Nothing Then Return
 
         Dim rows = _dtDataBarang.Select($"kode = '{kodeBarang.Replace("'", "''")}'")
@@ -1209,17 +1197,13 @@ Public Class formUtamaAdmin
         txtHargaJualBarang.Text = Convert.ToDecimal(row("harga_jual")).ToString("N0")
         cmbStatusBarang.SelectedIndex = If(row("status").ToString() = "Aktif", 0, 1)
 
-        ' Store the id_barang in Tag for save/update
         txtKodeBarang.Tag = Convert.ToInt32(row("id_barang"))
 
-        ' Disable kode input for edit
         txtKodeBarang.ReadOnly = True
         txtKodeBarang.BackColor = Color.FromArgb(247, 250, 247)
 
-        ' Update form title
         lblFormEditTitle.Text = "Edit Data Barang"
 
-        ' Show Batal button in edit mode
         btnBatalBarang.Visible = True
         btnBatalBarang.Enabled = True
         btnSimpanBarang.Enabled = True
@@ -1228,12 +1212,10 @@ Public Class formUtamaAdmin
     End Sub
 
     Private Sub btnBatalBarang_Click(sender As Object, e As EventArgs) Handles btnBatalBarang.Click
-        ' Clear form but keep panel visible
         ResetFormBarangToEditMode()
     End Sub
 
     Private Sub ResetFormBarangToEditMode()
-        ' Clear form fields
         txtKodeBarang.Clear()
         txtNamaBarang.Clear()
         cmbKategoriBarang.SelectedIndex = -1
@@ -1243,26 +1225,21 @@ Public Class formUtamaAdmin
         txtHargaJualBarang.Clear()
         cmbStatusBarang.SelectedIndex = -1
 
-        ' Enable kode input for new entry
         txtKodeBarang.ReadOnly = False
         txtKodeBarang.BackColor = Color.White
         txtKodeBarang.Tag = Nothing
 
-        ' Update form title
         lblFormEditTitle.Text = "Edit Data Barang"
 
-        ' Hide Batal button when no row selected
         btnBatalBarang.Visible = False
         btnBatalBarang.Enabled = True
         btnSimpanBarang.Enabled = True
 
-        ' Focus on first input field
         txtKodeBarang.Focus()
     End Sub
 
     ' CRUD Buttons (database implementation)
     Private Sub btnSimpanBarang_Click(sender As Object, e As EventArgs) Handles btnSimpanBarang.Click
-        ' Validate
         If String.IsNullOrWhiteSpace(txtKodeBarang.Text) Then
             MessageBox.Show("Kode barang wajib diisi.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             txtKodeBarang.Focus()
@@ -1284,7 +1261,6 @@ Public Class formUtamaAdmin
             Return
         End If
 
-        ' Validate harga jual
         Dim hargaJual As Decimal = 0
         If Not Decimal.TryParse(txtHargaJualBarang.Text.Replace(".", "").Replace(",", ""), hargaJual) OrElse hargaJual < 0 Then
             MessageBox.Show("Harga jual harus berupa angka valid.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -1301,7 +1277,6 @@ Public Class formUtamaAdmin
             End If
         End If
 
-        ' Validate stok (read-only info, but parse if present)
         Dim stok As Integer = 0
         If Not String.IsNullOrWhiteSpace(txtStokBarang.Text) Then
             If Not Integer.TryParse(txtStokBarang.Text.Replace(".", "").Replace(",", ""), stok) OrElse stok < 0 Then
@@ -1311,7 +1286,6 @@ Public Class formUtamaAdmin
             End If
         End If
 
-        ' Get barang ID from Tag (for edit mode)
         Dim barangId As Integer = 0
         Dim isEditMode As Boolean = txtKodeBarang.Tag IsNot Nothing AndAlso Integer.TryParse(txtKodeBarang.Tag.ToString(), barangId)
 
@@ -1326,7 +1300,6 @@ Public Class formUtamaAdmin
                 conn.Open()
 
                 If isEditMode Then
-                    ' UPDATE existing barang
                     Dim query As String = "
                         UPDATE BARANG SET
                             kode_barang = @kode,
@@ -1359,7 +1332,6 @@ Public Class formUtamaAdmin
 
                     MessageBox.Show("Data barang berhasil diubah.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
                 Else
-                    ' INSERT new barang - check for duplicate kode first
                     Dim checkQuery As String = "SELECT COUNT(*) FROM BARANG WHERE kode_barang = @kode"
                     Using cmd As New MySqlCommand(checkQuery, conn)
                         cmd.Parameters.AddWithValue("@kode", kodeBarang)
@@ -1396,20 +1368,14 @@ Public Class formUtamaAdmin
                 End If
             End Using
 
-            ' Reload data from database
             LoadDataBarang()
             PopulateCategoryComboBoxes()
-
-            ' Also update Barang Masuk combo box data
             LoadBarangMasukComboBox()
-
-            ' Refresh Dashboard
             RefreshDashboard()
-
             ResetFormBarangToEditMode()
 
         Catch ex As MySqlException
-            If ex.Number = 1062 Then ' Duplicate entry
+            If ex.Number = 1062 Then
                 MessageBox.Show("Kode barang sudah terdaftar. Gunakan kode lain.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 txtKodeBarang.Focus()
             Else
@@ -1427,26 +1393,21 @@ Public Class formUtamaAdmin
         tombolAktif As Button,
         judul As String
     )
-        ' Sembunyikan semua panel.
         pnlDashboard.Visible = False
         pnlDataBarang.Visible = False
         pnlBarangMasuk.Visible = False
         If pnlRiwayatPenerimaan IsNot Nothing Then pnlRiwayatPenerimaan.Visible = False
 
-        ' Tampilkan panel yang dipilih.
         panelTujuan.Visible = True
         panelTujuan.BringToFront()
 
-        ' Perbarui judul halaman.
         lblJudulHalaman.Text = judul
 
-        ' Kembalikan warna semua menu.
         btnDashboard.BackColor = Color.FromArgb(23, 82, 44)
         btnDataBarang.BackColor = Color.FromArgb(23, 82, 44)
         btnBarangMasuk.BackColor = Color.FromArgb(23, 82, 44)
         If btnRiwayatPenerimaan IsNot Nothing Then btnRiwayatPenerimaan.BackColor = Color.FromArgb(23, 82, 44)
 
-        ' Tandai menu aktif.
         tombolAktif.BackColor = Color.FromArgb(43, 106, 64)
 
     End Sub
@@ -1464,7 +1425,7 @@ Public Class formUtamaAdmin
         Dim menuButtons = {btnDashboard, btnDataBarang, btnBarangMasuk, btnRiwayatPenerimaan}
         Dim targetLeft As Integer = btnDashboard.Left
         Dim targetWidth As Integer = btnDashboard.Width
-        Dim iconBoxWidth As Integer = 32 ' Kanvas seragam untuk semua ikon
+        Dim iconBoxWidth As Integer = 32
 
         For Each btn In menuButtons
             If btn IsNot Nothing Then
@@ -1476,7 +1437,6 @@ Public Class formUtamaAdmin
                 btn.Padding = New Padding(24, 0, 0, 0)
                 btn.Text = "   " & btn.Text.Trim()
 
-                ' Normalisasi lebar gambar ikon agar semua teks mulai di titik X yang sama
                 If btn.Image IsNot Nothing AndAlso btn.Image.Width <> iconBoxWidth Then
                     Dim normalizedBmp As New Bitmap(iconBoxWidth, btn.Image.Height)
                     Using g As Graphics = Graphics.FromImage(normalizedBmp)
@@ -1489,7 +1449,6 @@ Public Class formUtamaAdmin
             End If
         Next
 
-        ' Jika ikon/teks ternyata dibuat menggunakan PictureBox atau Label terpisah di dalam sidebar
         Dim sidebarContainer As Control = btnDashboard.Parent
         If sidebarContainer IsNot Nothing Then
             Dim sidebarPics As New List(Of PictureBox)
@@ -1541,10 +1500,17 @@ Public Class formUtamaAdmin
     ) Handles btnRiwayatPenerimaan.Click
 
         TampilkanPanel(pnlRiwayatPenerimaan, btnRiwayatPenerimaan, "Riwayat Penerimaan")
+        _riwayatFilterDari = dtpDariTanggal.Value.Date
+        _riwayatFilterSampai = dtpSampaiTanggal.Value.Date
         LoadRiwayatPenerimaanGrid()
     End Sub
 
     ' ========== RIWAYAT PENERIMAAN EVENT HANDLERS ==========
+
+    Private Sub txtCariNomor_TextChanged(sender As Object, e As EventArgs)
+        _riwayatFilterNomor = txtCariNomor.Text.Trim()
+        LoadRiwayatPenerimaanGrid()
+    End Sub
 
     Private Sub btnTerapkanFilter_Click(sender As Object, e As EventArgs) Handles btnTerapkanFilter.Click
         _riwayatFilterNomor = txtCariNomor.Text.Trim()
@@ -1561,11 +1527,11 @@ Public Class formUtamaAdmin
 
     Private Sub btnResetFilter_Click(sender As Object, e As EventArgs) Handles btnResetFilter.Click
         _riwayatFilterNomor = ""
-        _riwayatFilterDari = Nothing
-        _riwayatFilterSampai = Nothing
         txtCariNomor.Clear()
-        dtpDariTanggal.Value = DateTime.Today
+        dtpDariTanggal.Value = DateTime.Today.AddDays(-30)
         dtpSampaiTanggal.Value = DateTime.Today
+        _riwayatFilterDari = dtpDariTanggal.Value.Date
+        _riwayatFilterSampai = dtpSampaiTanggal.Value.Date
         LoadRiwayatPenerimaanGrid()
     End Sub
 
@@ -1584,25 +1550,27 @@ Public Class formUtamaAdmin
 
     Private Sub btnCetakRiwayat_Click(sender As Object, e As EventArgs) Handles btnCetakRiwayat.Click
         Try
-            Dim rptPath As String = GenerateRiwayatPenerimaanRpt()
-            If Not String.IsNullOrEmpty(rptPath) AndAlso IO.File.Exists(rptPath) Then
-                Dim viewerForm As New Form() With {
-                    .Text = "Laporan Riwayat Penerimaan",
-                    .WindowState = FormWindowState.Maximized,
-                    .StartPosition = FormStartPosition.CenterParent
-                }
-                Dim viewer As New CrystalDecisions.Windows.Forms.CrystalReportViewer() With {.Dock = DockStyle.Fill}
-                Dim rpt As New ReportDocument()
-                rpt.Load(rptPath)
-                viewer.ReportSource = rpt
-                viewer.Refresh()
-                viewerForm.Controls.Add(viewer)
-                viewerForm.ShowDialog(Me)
-                rpt.Close()
-                rpt.Dispose()
-            Else
-                MessageBox.Show("Gagal membuat file laporan.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End If
+            Dim rpt As ReportDocument = BuatLaporanRiwayatDocument()
+            If rpt Is Nothing Then Return
+
+            Dim viewerForm As New Form() With {
+                .Text = "AgriMart - Laporan Riwayat Penerimaan Barang",
+                .WindowState = FormWindowState.Maximized,
+                .StartPosition = FormStartPosition.CenterParent
+            }
+            Dim viewer As New CrystalReportViewer() With {
+                .Dock = DockStyle.Fill,
+                .ToolPanelView = ToolPanelViewType.None,
+                .ShowGroupTreeButton = False,
+                .ShowParameterPanelButton = False,
+                .ReportSource = rpt
+            }
+            viewerForm.Controls.Add(viewer)
+            viewerForm.ShowDialog(Me)
+
+            viewer.ReportSource = Nothing
+            rpt.Close()
+            rpt.Dispose()
         Catch ex As Exception
             MessageBox.Show("Gagal mencetak laporan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
@@ -1633,16 +1601,20 @@ Public Class formUtamaAdmin
         pnlFormPenerimaanStok.BringToFront()
         ResetPenerimaan()
     End Sub
-
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
-        Dim result = MessageBox.Show("Keluar dari aplikasi?", "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-        If result = DialogResult.Yes Then Application.Exit()
+        Dim result = MessageBox.Show("Keluar dari sesi Administrator dan kembali ke halaman Login?", "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If result = DialogResult.Yes Then
+            Database.SesiIdPengguna = 0
+            Database.SesiNamaPengguna = ""
+            Dim frmLogin As New FormLogin()
+            frmLogin.Show()
+            Me.Close()
+        End If
     End Sub
 
 #End Region
 
     Private Sub ConfigureRiwayatPenerimaanGrid()
-        ' Standard desktop table styling for both grids
         Dim headerBack As Color = Color.FromArgb(230, 230, 230)
         Dim headerFore As Color = Color.FromArgb(51, 51, 51)
         Dim rowFore As Color = Color.FromArgb(51, 51, 51)
@@ -1657,14 +1629,12 @@ Public Class formUtamaAdmin
         ConfigureGrid(dgvRiwayatPenerimaan, headerBack, headerFore, rowFore, gridLine, selBack, selFore, fontStd, fontBold, padStd, padHeader)
         ConfigureGrid(dgvRiwayatDetail, headerBack, headerFore, rowFore, gridLine, selBack, selFore, fontStd, fontBold, padStd, padHeader)
 
-        ' dgvRiwayatPenerimaan column alignment
         colRiwayatNomor.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
         colRiwayatTanggal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
         colRiwayatPetugas.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
         colRiwayatJenisBarang.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
         colRiwayatTotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
 
-        ' dgvRiwayatDetail column alignment
         colDetailKode.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
         colDetailNama.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
         colDetailJumlah.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
@@ -1695,7 +1665,7 @@ Public Class formUtamaAdmin
             .DefaultCellStyle.SelectionBackColor = selBack
             .DefaultCellStyle.SelectionForeColor = selFore
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 248)
 
             .RowTemplate.Height = 30
             .RowTemplate.MinimumHeight = 30
@@ -1784,8 +1754,10 @@ Public Class formUtamaAdmin
             MessageBox.Show("Gagal memuat riwayat penerimaan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
-        ' Clear detail view when grid reloads
         ClearRiwayatDetail()
+        If dgvRiwayatPenerimaan.Rows.Count > 0 Then
+            dgvRiwayatPenerimaan.Rows(0).Selected = True
+        End If
     End Sub
 
     Private Sub ClearRiwayatDetail()
@@ -1837,7 +1809,6 @@ Public Class formUtamaAdmin
                     End Using
                 End Using
 
-                ' Also fetch header info for detail panel
                 Dim headerQuery As String = "
                     SELECT no_penerimaan, tanggal_masuk
                     FROM BARANG_MASUK
@@ -1868,14 +1839,6 @@ Public Class formUtamaAdmin
 
 #Region "Crystal Report Generation"
 
-    ' ============================================================
-    ' CRYSTAL REPORT GENERATION - Dashboard Report (3 Charts)
-    ' DataSet: 
-    '   - KondisiStokChart (Kondisi, JumlahJenis, Urutan, WarnaHex)
-    '   - TopProdukChart (NamaBarang, JumlahNota, Urutan)
-    '   - TrenTransaksiChart (Bulan, JumlahTransaksi, Urutan, IsCurrentMonth, IsFutureMonth)
-    '   - Summary (ReportTitle, ReportDate, ReportTime, TopProdukPeriod, TrenTransaksiYear)
-    ' ============================================================
     Private Function MuatLaporanDashboardJikaPerlu() As Boolean
         If Not _dashboardPerluDimuat Then Return True
 
@@ -1906,7 +1869,6 @@ Public Class formUtamaAdmin
                     Dim sublaporan As SubreportObject = TryCast(objek, SubreportObject)
                     If sublaporan Is Nothing Then Continue For
 
-                    ' Trim to handle trailing spaces in template subreport names
                     Dim srName As String = sublaporan.SubreportName.Trim()
 
                     Dim namaTabel As String
@@ -1924,14 +1886,10 @@ Public Class formUtamaAdmin
                     Try
                         Dim srpt = laporanBaru.OpenSubreport(srName)
                         If srpt IsNot Nothing AndAlso dataBaru.Tables.Contains(namaTabel) Then
-                            ' Clear wrong RecordSelectionFormula from template (filters out all data)
                             If srName = "TopProdukSubreport" OrElse srName = "TrenTransaksiSubreport" Then
                                 srpt.RecordSelectionFormula = ""
                             End If
                             srpt.SetDataSource(dataBaru.Tables(namaTabel))
-                            System.Diagnostics.Debug.WriteLine("Subreport bound: " & srName & " -> " & namaTabel & " (" & dataBaru.Tables(namaTabel).Rows.Count & " rows)")
-                        Else
-                            System.Diagnostics.Debug.WriteLine("Subreport NOT bound: " & srName & " -> " & namaTabel & " (srpt=" & If(srpt Is Nothing, "null", "ok") & ", table exists=" & dataBaru.Tables.Contains(namaTabel) & ")")
                         End If
                     Catch ex As Exception
                         System.Diagnostics.Debug.WriteLine("Subreport BIND ERROR: " & srName & " -> " & ex.Message)
@@ -2069,7 +2027,6 @@ Public Class formUtamaAdmin
                     End Using
                 Catch ex As MySqlException When ex.Number = 1044 OrElse ex.Number = 1142 OrElse ex.Number = 1143
                     peringatan.Add("Top 5 Produk memerlukan akses baca data transaksi dan detail transaksi.")
-                    System.Diagnostics.Debug.WriteLine(ex.ToString())
                 End Try
                 ds.Tables.Add(dtChart2)
 
@@ -2113,7 +2070,6 @@ Public Class formUtamaAdmin
                     End Using
                 Catch ex As MySqlException When ex.Number = 1044 OrElse ex.Number = 1142 OrElse ex.Number = 1143
                     peringatan.Add("Tren Transaksi memerlukan akses baca data transaksi.")
-                    System.Diagnostics.Debug.WriteLine(ex.ToString())
                 End Try
                 ds.Tables.Add(dtChart3)
 
@@ -2141,30 +2097,17 @@ Public Class formUtamaAdmin
         End Try
     End Function
 
-    ' Bind a DataTable to a subreport by name
-    Private Sub BindSubreport(rpt As ReportDocument, subreportName As String, dt As DataTable)
-        Try
-            Dim subreportObj = rpt.Subreports(subreportName)
-            If subreportObj IsNot Nothing Then
-                subreportObj.SetDataSource(dt)
-            End If
-        Catch
-            ' Subreport not found or binding failed - template may not have it yet
-        End Try
-    End Sub
-
     ' ============================================================
     ' CRYSTAL REPORT GENERATION - Riwayat Penerimaan Report
-    ' Loads template .rpt, binds DataSet, exports populated report
     ' ============================================================
-    Public Function GenerateRiwayatPenerimaanRpt() As String
+    Public Function BuatLaporanRiwayatDocument() As ReportDocument
         Dim ds As New DataSet("RiwayatPenerimaanDataSet")
+        Dim budayaId = Globalization.CultureInfo.GetCultureInfo("id-ID")
 
         Try
             Using conn As New MySqlConnection(Database.ConnString)
                 conn.Open()
 
-                ' DETAIL TABLE - All rows matching current filter
                 Dim dtDetail As New DataTable("Detail")
                 dtDetail.Columns.Add("NoPenerimaan", GetType(String))
                 dtDetail.Columns.Add("Tanggal", GetType(String))
@@ -2221,93 +2164,74 @@ Public Class formUtamaAdmin
                         cmd.Parameters.Add(param)
                     Next
 
-                    Using adapter As New MySqlDataAdapter(cmd)
-                        adapter.Fill(dtDetail)
+                    Using rd = cmd.ExecuteReader()
+                        While rd.Read()
+                            dtDetail.Rows.Add(
+                                rd("no_penerimaan").ToString(),
+                                Convert.ToDateTime(rd("tanggal_masuk")).ToString("dd/MM/yyyy HH:mm"),
+                                rd("petugas").ToString(),
+                                rd("kode_barang").ToString(),
+                                rd("nama_barang").ToString(),
+                                Convert.ToInt32(rd("jumlah")),
+                                rd("satuan").ToString(),
+                                Convert.ToDecimal(rd("harga_beli")),
+                                Convert.ToDecimal(rd("subtotal"))
+                            )
+                        End While
                     End Using
                 End Using
 
                 If dtDetail.Rows.Count = 0 Then
-                    MessageBox.Show("Tidak ada data untuk dicetak dengan filter saat ini.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                    Return ""
+                    MessageBox.Show("Tidak ada data riwayat penerimaan untuk dicetak pada filter saat ini.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Return Nothing
                 End If
 
                 ds.Tables.Add(dtDetail)
 
-                ' SUMMARY TABLE
-                Dim dtSummary As New DataTable("Summary")
-                dtSummary.Columns.Add("ReportTitle", GetType(String))
-                dtSummary.Columns.Add("ReportDate", GetType(String))
-                dtSummary.Columns.Add("ReportTime", GetType(String))
-                dtSummary.Columns.Add("TotalRecords", GetType(Integer))
-                dtSummary.Columns.Add("FilterNomor", GetType(String))
-                dtSummary.Columns.Add("FilterDari", GetType(String))
-                dtSummary.Columns.Add("FilterSampai", GetType(String))
-
-                Dim filterNomorText = If(String.IsNullOrWhiteSpace(_riwayatFilterNomor), "Semua", _riwayatFilterNomor)
-                Dim filterDariText = If(_riwayatFilterDari.HasValue, _riwayatFilterDari.Value.ToString("dd/MM/yyyy"), "Semua")
-                Dim filterSampaiText = If(_riwayatFilterSampai.HasValue, _riwayatFilterSampai.Value.ToString("dd/MM/yyyy"), "Semua")
-
-                dtSummary.Rows.Add("RIWAYAT PENERIMAAN STOK",
-                                   Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")),
-                                   DateTime.Now.ToString("HH:mm"),
-                                   dtDetail.Rows.Count,
-                                   filterNomorText,
-                                   filterDariText,
-                                   filterSampaiText)
-                ds.Tables.Add(dtSummary)
-
-                ' LOAD TEMPLATE AND SET DATA SOURCE
-                Dim rpt As New ReportDocument()
-                Dim rptPath = Path.Combine(Path.GetTempPath(), "RiwayatPenerimaanReport.rpt")
                 Dim templatePath = Path.Combine(Application.StartupPath, "CrystalReportRiwayat.rpt")
-
-                ' Fallback to existing templates if custom one doesn't exist
                 If Not File.Exists(templatePath) Then
-                    templatePath = Path.Combine(Application.StartupPath, "CrystalReportDashboard.rpt")
-                End If
-                If Not File.Exists(templatePath) Then
-                    templatePath = Path.Combine(Application.StartupPath, "CrystalReport2.rpt")
+                    Throw New FileNotFoundException("Template CrystalReportRiwayat.rpt tidak ditemukan di " & templatePath)
                 End If
 
-                If Not File.Exists(templatePath) Then
-                    rpt.Dispose()
-                    Throw New FileNotFoundException("Template laporan tidak ditemukan: CrystalReportRiwayat.rpt, CrystalReportDashboard.rpt, atau CrystalReport2.rpt")
-                End If
-
+                Dim rpt As New ReportDocument()
                 rpt.Load(templatePath)
+                rpt.SetDataSource(ds)
 
-                ' Set main report data source (Detail table)
-                rpt.SetDataSource(ds.Tables("Detail"))
+                Dim tglDari = If(_riwayatFilterDari.HasValue, _riwayatFilterDari.Value.Date, dtpDariTanggal.Value.Date)
+                Dim tglSampai = If(_riwayatFilterSampai.HasValue, _riwayatFilterSampai.Value.Date, dtpSampaiTanggal.Value.Date)
 
-                ' If template has Summary subreport, bind it
-                BindSubreport(rpt, "SummarySubreport", ds.Tables("Summary"))
+                ' Isi semua parameter yang terdaftar di CrystalReportRiwayat.rpt (FilterDari & FilterSampai)
+                For Each param As ParameterFieldDefinition In rpt.DataDefinition.ParameterFields
+                    If Not String.IsNullOrEmpty(param.ReportName) Then Continue For
 
-                ' Set parameter values for main report
-                Try
-                    rpt.SetParameterValue("ReportTitle", "RIWAYAT PENERIMAAN STOK")
-                    rpt.SetParameterValue("ReportDate", Date.Today.ToString("dd MMMM yyyy", New Globalization.CultureInfo("id-ID")))
-                    rpt.SetParameterValue("PrintTime", DateTime.Now.ToString("HH:mm"))
-                    rpt.SetParameterValue("TotalRecords", dtDetail.Rows.Count)
-                    rpt.SetParameterValue("FilterNomor", filterNomorText)
-                    rpt.SetParameterValue("FilterDari", filterDariText)
-                    rpt.SetParameterValue("FilterSampai", filterSampaiText)
-                Catch
-                    ' Parameters may not exist in template - ignore
-                End Try
+                    Select Case param.Name.ToLowerInvariant()
+                        Case "filterdari"
+                            If param.ValueType = FieldValueType.StringField Then
+                                rpt.SetParameterValue(param.Name, tglDari.ToString("dd MMMM yyyy", budayaId))
+                            Else
+                                rpt.SetParameterValue(param.Name, tglDari)
+                            End If
+                        Case "filtersampai"
+                            If param.ValueType = FieldValueType.StringField Then
+                                rpt.SetParameterValue(param.Name, tglSampai.ToString("dd MMMM yyyy", budayaId))
+                            Else
+                                rpt.SetParameterValue(param.Name, tglSampai)
+                            End If
+                        Case Else
+                            If param.ValueType = FieldValueType.DateField OrElse param.ValueType = FieldValueType.DateTimeField Then
+                                rpt.SetParameterValue(param.Name, DateTime.Today)
+                            ElseIf param.ValueType = FieldValueType.NumberField OrElse param.ValueType = FieldValueType.Int32sField Then
+                                rpt.SetParameterValue(param.Name, 0)
+                            Else
+                                rpt.SetParameterValue(param.Name, "-")
+                            End If
+                    End Select
+                Next
 
-                ' Save the populated report
-                rpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.CrystalReport, rptPath)
-                rpt.Close()
-                rpt.Dispose()
-
-                Return rptPath
-
+                Return rpt
             End Using
         Catch ex As Exception
-            Try
-                ds.Dispose()
-            Catch
-            End Try
+            ds.Dispose()
             Throw New Exception("Gagal membuat laporan riwayat penerimaan: " & ex.Message)
         End Try
     End Function
@@ -2319,7 +2243,7 @@ Public Class formUtamaAdmin
             .ShowGroupTreeButton = False
             .ShowCloseButton = False
             .ShowParameterPanelButton = False
-            .Zoom(1) ' 1 = page width, 2 = whole page
+            .Zoom(1)
         End With
     End Sub
 
@@ -2337,7 +2261,6 @@ End Class
 
 #Region "Helper Classes & Extensions"
 
-' Extension method for rounded rectangle drawing
 Module DrawingExtensions
     <System.Runtime.CompilerServices.Extension>
     Public Sub FillRoundedRectangle(g As Graphics, brush As Brush, rect As Rectangle, radius As Integer)
@@ -2352,7 +2275,6 @@ Module DrawingExtensions
     End Sub
 End Module
 
-' Helper class for combo box items
 Public Class BarangComboItem
     Public Property IdBarang As Integer
     Public Property Kode As String
