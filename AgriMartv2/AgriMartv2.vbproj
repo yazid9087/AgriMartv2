@@ -162,8 +162,20 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin.Designer.vb">
+      <DependentUpon>Admin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admin.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="CrystalReportBridge.vb">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Dashboard.Designer.vb">
+      <DependentUpon>Dashboard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.vb">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="DashboardDataSet.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -171,10 +183,24 @@
       <DependentUpon>DashboardDataSet.xsd</DependentUpon>
     </Compile>
     <Compile Include="Database.vb" />
+    <Compile Include="dsToko.Designer.vb">
+      <DependentUpon>dsToko.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="dsToko.vb">
+      <DependentUpon>dsToko.xsd</DependentUpon>
+    </Compile>
     <Compile Include="formUtamaAdmin.Designer.vb">
       <DependentUpon>formUtamaAdmin.vb</DependentUpon>
     </Compile>
     <Compile Include="formUtamaAdmin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBarangMasuk.Designer.vb">
+      <DependentUpon>FrmBarangMasuk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmBarangMasuk.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmPembayaran.Designer.vb">
@@ -258,11 +284,17 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Dashboard.resx">
+      <DependentUpon>Dashboard.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="formUtamaAdmin.resx">
       <DependentUpon>formUtamaAdmin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBarangMasuk.resx">
+      <DependentUpon>FrmBarangMasuk.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmLaporanOwner.resx">
       <DependentUpon>FrmLaporanOwner.vb</DependentUpon>
@@ -313,6 +345,17 @@
     </None>
     <None Include="DashboardDataSet.xss">
       <DependentUpon>DashboardDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="dsToko.xsc">
+      <DependentUpon>dsToko.xsd</DependentUpon>
+    </None>
+    <None Include="dsToko.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsToko.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsToko.xss">
+      <DependentUpon>dsToko.xsd</DependentUpon>
     </None>
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
