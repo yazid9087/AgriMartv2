@@ -122,7 +122,16 @@ Public Class FrmLaporanOwner
     ' =====================================================
     Private Function AmbilData(sql As String, namaTabel As String) As DataTable
         Dim dt As New DataTable(namaTabel)
-        Dim cs As String = ConfigurationManager.ConnectionStrings("DbToko").ConnectionString
+        Dim cs As String = Database.ConnString
+        If String.IsNullOrWhiteSpace(cs) Then
+            Dim cfg = ConfigurationManager.ConnectionStrings("DbToko")
+            If cfg IsNot Nothing Then
+                cs = cfg.ConnectionString
+            Else
+                Throw New InvalidOperationException("Koneksi database belum tersedia. Silakan login kembali.")
+            End If
+        End If
+
         Using conn As New MySqlConnection(cs)
             Using cmd As New MySqlCommand(sql, conn)
                 If sql.Contains("@awal") Then

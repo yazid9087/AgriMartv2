@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="AgriMartv2/AgriMartv2.vbproj" Id="74c51cc5-fed0-41f1-9913-357b621cb632" />
+  <Project Path="AgriMartv2/AgriMartv2.vbproj" Id="74c51cc5-fed0-41f1-9913-357b621cb632">
+    <BuildType Project="Release" />
+  </Project>
 </Solution>
