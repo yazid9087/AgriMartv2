@@ -18,6 +18,7 @@ Partial Class FrmLaporanOwner
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmLaporanOwner))
         Me.pnlKonten = New System.Windows.Forms.Panel()
         Me.crvLaporan = New CrystalDecisions.Windows.Forms.CrystalReportViewer()
         Me.statusBar = New System.Windows.Forms.StatusStrip()
@@ -371,6 +372,7 @@ Partial Class FrmLaporanOwner
         Me.Controls.Add(Me.pnlHeader)
         Me.Controls.Add(Me.pnlSidebar)
         Me.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.MinimumSize = New System.Drawing.Size(1024, 680)
         Me.Name = "FrmLaporanOwner"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
