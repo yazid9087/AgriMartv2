@@ -1,8 +1,8 @@
-﻿
-Imports System
+﻿Imports System
 Imports System.Data
 Imports System.IO
 Imports CrystalDecisions.CrystalReports.Engine
+Imports CrystalDecisions.Shared
 Imports CrystalDecisions.Windows.Forms
 
 Public NotInheritable Class CrystalReportBridge
@@ -48,6 +48,19 @@ Public NotInheritable Class CrystalReportBridge
 
     End Sub
 
+    ' Menghubungkan DataTable ke laporan utama
+    Public Sub BindMainDataTable(data As DataTable)
+
+        EnsureReportLoaded()
+
+        If data Is Nothing Then
+            Throw New ArgumentNullException(NameOf(data))
+        End If
+
+        _report.SetDataSource(data)
+
+    End Sub
+
     ' Menghubungkan DataTable ke subreport
     Public Sub BindSubreport(
         subreportName As String,
@@ -67,6 +80,57 @@ Public NotInheritable Class CrystalReportBridge
             _report.OpenSubreport(subreportName)
 
         subReportDocument.SetDataSource(data)
+
+    End Sub
+
+    ' Mengisi satu parameter laporan (panggil SETELAH BindMainData)
+    Public Sub SetParameter(parameterName As String, value As Object)
+
+        EnsureReportLoaded()
+
+        If String.IsNullOrWhiteSpace(parameterName) Then
+            Throw New ArgumentException("Nama parameter kosong.")
+        End If
+
+        _report.SetParameterValue(parameterName, value)
+
+    End Sub
+
+    ' Mengisi otomatis parameter FilterDari dan FilterSampai (serta sisa parameter agar tidak Missing parameter values)
+    Public Sub SetPeriodeFilter(dariTanggal As DateTime, sampaiTanggal As DateTime)
+
+        EnsureReportLoaded()
+
+        For Each param As ParameterFieldDefinition In _report.DataDefinition.ParameterFields
+            If Not param.IsLinked() Then
+                Select Case param.Name.ToLowerInvariant()
+                    Case "filterdari", "daritanggal", "tgl_awal"
+                        If param.ValueType = FieldValueType.StringField Then
+                            _report.SetParameterValue(param.Name, dariTanggal.ToString("dd/MM/yyyy"))
+                        Else
+                            _report.SetParameterValue(param.Name, dariTanggal.Date)
+                        End If
+
+                    Case "filtersampai", "sampaitanggal", "tgl_akhir"
+                        If param.ValueType = FieldValueType.StringField Then
+                            _report.SetParameterValue(param.Name, sampaiTanggal.ToString("dd/MM/yyyy"))
+                        Else
+                            _report.SetParameterValue(param.Name, sampaiTanggal.Date)
+                        End If
+
+                    Case Else
+                        If Not param.HasCurrentValue Then
+                            If param.ValueType = FieldValueType.DateField OrElse param.ValueType = FieldValueType.DateTimeField Then
+                                _report.SetParameterValue(param.Name, DateTime.Now.Date)
+                            ElseIf param.ValueType = FieldValueType.NumberField OrElse param.ValueType = FieldValueType.Int32sField Then
+                                _report.SetParameterValue(param.Name, 0)
+                            Else
+                                _report.SetParameterValue(param.Name, "-")
+                            End If
+                        End If
+                End Select
+            End If
+        Next
 
     End Sub
 

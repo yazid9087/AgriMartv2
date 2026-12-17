@@ -7,10 +7,9 @@ Public Class FrmLaporanOwner
     ' Menu yang sedang aktif: Penjualan, Terlaris, Metode, Persediaan
     Private menuAktif As String = "Penjualan"
     Private rptAktif As ReportDocument
-    Private sedangRefresh As Boolean = False
 
     ' =====================================================
-    ' Form dibuka & otomatis refresh saat kembali aktif
+    ' Form dibuka
     ' =====================================================
     Private Sub FrmLaporanOwner_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         crvLaporan.ToolPanelView = CrystalDecisions.Windows.Forms.ToolPanelViewType.None
@@ -20,14 +19,6 @@ Public Class FrmLaporanOwner
 
     Private Sub FrmLaporanOwner_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
         TampilkanLaporan()
-    End Sub
-
-    Private Sub FrmLaporanOwner_Activated(sender As Object, e As EventArgs) Handles MyBase.Activated
-        If Not sedangRefresh AndAlso rptAktif IsNot Nothing Then
-            sedangRefresh = True
-            TampilkanLaporan()
-            sedangRefresh = False
-        End If
     End Sub
 
     Private Sub FrmLaporanOwner_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
@@ -116,25 +107,29 @@ Public Class FrmLaporanOwner
     ' Logout
     ' =====================================================
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
-        Dim jawab As DialogResult = MessageBox.Show("Keluar dari akun ini?",
-                                                    "Konfirmasi Logout",
-                                                    MessageBoxButtons.YesNo,
-                                                    MessageBoxIcon.Question)
-        If jawab = DialogResult.Yes Then
+        Dim result = MessageBox.Show("Keluar dari sesi Owner dan kembali ke halaman Login?", "Konfirmasi Keluar", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If result = DialogResult.Yes Then
+            Database.SesiIdPengguna = 0
+            Database.SesiNamaPengguna = ""
+            Dim frmLogin As New FormLogin()
+            frmLogin.Show()
             Me.Close()
         End If
     End Sub
 
     ' =====================================================
-    ' Ambil data dari MySQL (tersambung ke Database.ConnString)
+    ' Ambil data dari MySQL
     ' =====================================================
     Private Function AmbilData(sql As String, namaTabel As String) As DataTable
         Dim dt As New DataTable(namaTabel)
-
-        ' Prioritaskan ConnString dari Module Database agar 100% sama dengan Kasir & Admin
         Dim cs As String = Database.ConnString
-        If String.IsNullOrWhiteSpace(cs) AndAlso ConfigurationManager.ConnectionStrings("DbToko") IsNot Nothing Then
-            cs = ConfigurationManager.ConnectionStrings("DbToko").ConnectionString
+        If String.IsNullOrWhiteSpace(cs) Then
+            Dim cfg = ConfigurationManager.ConnectionStrings("DbToko")
+            If cfg IsNot Nothing Then
+                cs = cfg.ConnectionString
+            Else
+                Throw New InvalidOperationException("Koneksi database belum tersedia. Silakan login kembali.")
+            End If
         End If
 
         Using conn As New MySqlConnection(cs)
@@ -153,6 +148,7 @@ Public Class FrmLaporanOwner
 
     ' =====================================================
     ' Tampilkan report sesuai menu aktif
+    ' Pengelompokan, penjumlahan, dan pengurutan dikerjakan di query MySQL
     ' =====================================================
     Private Sub TampilkanLaporan()
         If menuAktif <> "Persediaan" AndAlso dtpAwal.Value.Date > dtpAkhir.Value.Date Then
@@ -207,6 +203,8 @@ Public Class FrmLaporanOwner
                     rpt = New rptPenjualan()
             End Select
 
+            ' Nama DataTable harus sama dengan nama tabel di dsToko.xsd.
+            ' SetParameterValue dipanggil setelah SetDataSource.
             rpt.SetDataSource(dt)
             If pakaiParameter Then
                 rpt.SetParameterValue("TglAwal", dtpAwal.Value.Date)
