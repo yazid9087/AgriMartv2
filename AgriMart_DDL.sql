@@ -122,30 +122,67 @@ JOIN TRANSAKSI t ON t.id_transaksi = d.id_transaksi
 JOIN BARANG    b ON b.id_barang    = d.id_barang;
 
 
--- Aplikasi memakai akun MySQL untuk login. Kata sandi contoh ini khusus untuk simulasi.
 CREATE USER IF NOT EXISTS 'admin'@'localhost' IDENTIFIED BY 'Admin123';
 CREATE USER IF NOT EXISTS 'kasir'@'localhost' IDENTIFIED BY 'Kasir123';
 CREATE USER IF NOT EXISTS 'owner'@'localhost' IDENTIFIED BY 'Owner123';
 
--- Ketiga akun membaca identitas dan peran pengguna.
+-- Kelola barang (CRUD penuh)
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON AgriMart.BARANG TO 'admin'@'localhost';
+
+-- Penerimaan barang (header + detail)
+GRANT SELECT, INSERT
+ON AgriMart.BARANG_MASUK TO 'admin'@'localhost';
+GRANT SELECT, INSERT
+ON AgriMart.DETAIL_BARANG_MASUK TO 'admin'@'localhost';
+
+-- Akses transaksi untuk Crystal Report Dashboard (Top 5 Produk, Tren Transaksi)
+GRANT SELECT
+ON AgriMart.TRANSAKSI TO 'admin'@'localhost';
+GRANT SELECT
+ON AgriMart.DETAIL_TRANSAKSI TO 'admin'@'localhost';
+
+-- Identitas pengguna (login & sesi)
 GRANT SELECT (id_pengguna, nama_pengguna, peran, status_aktif)
-ON PENGGUNA TO 'admin'@'localhost', 'kasir'@'localhost', 'owner'@'localhost';
+ON AgriMart.PENGGUNA
+TO 'admin'@'localhost';
 
--- Admin mengelola barang dan mencatat barang masuk.
-GRANT SELECT, INSERT, UPDATE ON BARANG TO 'admin'@'localhost';
-GRANT SELECT, INSERT ON BARANG_MASUK TO 'admin'@'localhost';
-GRANT SELECT, INSERT ON DETAIL_BARANG_MASUK TO 'admin'@'localhost';
+-- Baca barang aktif + ubah stok saat penjualan
+GRANT SELECT
+ON AgriMart.BARANG TO 'kasir'@'localhost';
+GRANT UPDATE (stok)
+ON AgriMart.BARANG TO 'kasir'@'localhost';
 
--- Aplikasi mengurangi stok saat kasir menyimpan penjualan.
-GRANT SELECT ON BARANG TO 'kasir'@'localhost';
-GRANT UPDATE (stok) ON BARANG TO 'kasir'@'localhost';
-GRANT SELECT, INSERT ON TRANSAKSI TO 'kasir'@'localhost';
-GRANT SELECT, INSERT ON DETAIL_TRANSAKSI TO 'kasir'@'localhost';
+-- Catat penjualan (header + detail)
+GRANT SELECT, INSERT
+ON AgriMart.TRANSAKSI TO 'kasir'@'localhost';
+GRANT SELECT, INSERT
+ON AgriMart.DETAIL_TRANSAKSI TO 'kasir'@'localhost';
 
--- Owner dapat melihat persediaan dan dua laporan penjualan.
+-- Identitas pengguna (login & sesi)
+GRANT SELECT (id_pengguna, nama_pengguna, peran, status_aktif)
+ON AgriMart.PENGGUNA
+TO 'kasir'@'localhost';
+
+GRANT SELECT
+ON AgriMart.v_laporan_penjualan TO 'owner'@'localhost';
+
+-- Laporan omzet/laba per nota
+GRANT SELECT
+ON AgriMart.v_laporan_omzet TO 'owner'@'localhost';
+
+-- Persediaan (read-only kolom terbatas)
 GRANT SELECT (id_barang, kode_barang, nama_barang, kategori, satuan, stok, status_aktif)
-ON BARANG TO 'owner'@'localhost';
-GRANT SELECT ON v_laporan_penjualan TO 'owner'@'localhost';
-GRANT SELECT ON v_laporan_omzet TO 'owner'@'localhost';
-GRANT SELECT ON agrimart.v_omzet_harian     TO 'owner'@'localhost';
-GRANT SELECT ON agrimart.v_penjualan_barang TO 'owner'@'localhost';
+ON AgriMart.BARANG TO 'owner'@'localhost';
+
+-- Identitas pengguna (login & sesi)
+GRANT SELECT (id_pengguna, nama_pengguna, peran, status_aktif)
+ON AgriMart.PENGGUNA
+TO 'owner'@'localhost';
+
+FLUSH PRIVILEGES;
+
+-- Verifikasi hak akses
+SHOW GRANTS FOR 'admin'@'localhost';
+SHOW GRANTS FOR 'kasir'@'localhost';
+SHOW GRANTS FOR 'owner'@'localhost';
